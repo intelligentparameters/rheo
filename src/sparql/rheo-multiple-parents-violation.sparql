@@ -1,0 +1,20 @@
+# RHEO one-parent rule (audit round 1 L14). A RHEO class may have more than one asserted named parent only if it is
+# listed, with its reason, in src/ontology/multiple-parents.tsv. Keep the VALUES list below in step with that file.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?entity ?property ?value WHERE {
+  ?entity rdfs:subClassOf ?p1, ?p2 .
+  ?p1 a owl:Class . ?p2 a owl:Class .
+  FILTER (isIRI(?p1) && isIRI(?p2) && STR(?p1) < STR(?p2))
+  FILTER (STRSTARTS(STR(?entity), "http://purl.obolibrary.org/obo/RHEO_"))
+  FILTER NOT EXISTS { ?entity owl:deprecated true }
+  FILTER (?entity NOT IN (
+    <http://purl.obolibrary.org/obo/RHEO_0000060>, <http://purl.obolibrary.org/obo/RHEO_0000174>,
+    <http://purl.obolibrary.org/obo/RHEO_0000150>,
+    <http://purl.obolibrary.org/obo/RHEO_0000151>, <http://purl.obolibrary.org/obo/RHEO_0000178>,
+    <http://purl.obolibrary.org/obo/RHEO_0000153>, <http://purl.obolibrary.org/obo/RHEO_0000154>,
+    <http://purl.obolibrary.org/obo/RHEO_0000167>))
+  BIND (rdfs:subClassOf AS ?property)
+  BIND (CONCAT(STR(?p1), " and ", STR(?p2)) AS ?value)
+}
+ORDER BY ?entity

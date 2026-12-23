@@ -1,0 +1,11 @@
+# CQ31: Who paid for social care, and how much?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?payer (SUM(?amount) AS ?paid) WHERE {
+  ?pay a rheo:0000077 ; rheo:1000062 ?proc ; rheo:1000053 ?payer ; obo:OBI_0001938/obo:OBI_0001937 ?amount .
+  ?proc a/rdfs:subClassOf* rheo:0000054 .
+}
+GROUP BY ?payer ORDER BY ?payer

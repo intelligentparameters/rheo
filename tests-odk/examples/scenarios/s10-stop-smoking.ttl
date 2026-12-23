@@ -1,0 +1,211 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:SCH_SMK a rheo:0000110 ;
+    rdfs:label "Smoking status (all versions)" .
+
+ex:SMK_v1 a rheo:0000065 ;
+    rdfs:label "Smoking status (smoker, quit at four weeks)" ;
+    rheo:1000080 ex:SCH_SMK .
+
+ex:SMK_Y a rheo:0000064 ;
+    rdfs:label "Smoker" ;
+    rheo:1000044 ex:SMK_v1 .
+
+ex:SMK_Q a rheo:0000064 ;
+    rdfs:label "Quit at four weeks (carbon monoxide verified)" ;
+    rheo:1000044 ex:SMK_v1 .
+
+ex:Q01 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q01 (fictional)" .
+
+ex:OBS_Q01a a rheo:0000066 ;
+    rheo:1000040 ex:Q01 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q01b a rheo:0000066 ;
+    rheo:1000040 ex:Q01 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Q ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q01 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q01a ;
+    rheo:1000046 ex:OBS_Q01b .
+
+ex:Q02 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q02 (fictional)" .
+
+ex:OBS_Q02a a rheo:0000066 ;
+    rheo:1000040 ex:Q02 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q02b a rheo:0000066 ;
+    rheo:1000040 ex:Q02 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Q ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q02 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q02a ;
+    rheo:1000046 ex:OBS_Q02b .
+
+ex:Q03 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q03 (fictional)" .
+
+ex:OBS_Q03a a rheo:0000066 ;
+    rheo:1000040 ex:Q03 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q03b a rheo:0000066 ;
+    rheo:1000040 ex:Q03 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q03 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q03a ;
+    rheo:1000046 ex:OBS_Q03b .
+
+ex:Q04 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q04 (fictional)" .
+
+ex:OBS_Q04a a rheo:0000066 ;
+    rheo:1000040 ex:Q04 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q04b a rheo:0000066 ;
+    rheo:1000040 ex:Q04 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Q ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q04 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q04a ;
+    rheo:1000046 ex:OBS_Q04b .
+
+ex:Q05 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q05 (fictional)" .
+
+ex:OBS_Q05a a rheo:0000066 ;
+    rheo:1000040 ex:Q05 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q05b a rheo:0000066 ;
+    rheo:1000040 ex:Q05 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q05 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q05a ;
+    rheo:1000046 ex:OBS_Q05b .
+
+ex:Q06 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q06 (fictional)" .
+
+ex:OBS_Q06a a rheo:0000066 ;
+    rheo:1000040 ex:Q06 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q06b a rheo:0000066 ;
+    rheo:1000040 ex:Q06 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q06 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q06a ;
+    rheo:1000046 ex:OBS_Q06b .
+
+ex:Q07 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q07 (fictional)" .
+
+ex:OBS_Q07a a rheo:0000066 ;
+    rheo:1000040 ex:Q07 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q07b a rheo:0000066 ;
+    rheo:1000040 ex:Q07 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:TR_Q07 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_Q07a ;
+    rheo:1000046 ex:OBS_Q07b .
+
+ex:Q08 a obo:NCBITaxon_9606 ;
+    rdfs:label "Stop smoking service client Q08 (fictional)" .
+
+ex:OBS_Q08a a rheo:0000066 ;
+    rheo:1000040 ex:Q08 ;
+    rheop:observationDate "2025-05-01"^^xsd:date ;
+    rheo:1000042 ex:SMK_Y ;
+    rheo:1000043 ex:SMK_v1 .
+
+ex:OBS_Q08b a rheo:0000066 ;
+    rheo:1000040 ex:Q08 ;
+    rheop:observationDate "2025-05-29"^^xsd:date ;
+    rheo:1000043 ex:SMK_v1 ;
+    rheop:missingnessReason "not reported" .
+
+ex:SMOKING_Q01 a rheo:0000061 ;
+    rdfs:label "Smoking by client Q01 before quitting (fictional)" ;
+    obo:RO_0000057 ex:Q01 .
+
+ex:SSS1 a rheo:0000053 ;
+    rdfs:label "Stop smoking group programme, May 2025, four weekly sessions (fictional)" ;
+    obo:RO_0000057 ex:Q01, ex:Q02, ex:Q03, ex:Q04, ex:Q05, ex:Q06, ex:Q07, ex:Q08, ex:ORG_SSS .
+
+ex:PSP_PUBLIC rheo:1000050 ex:CT_ssssession, ex:CT_nrt .
+
+ex:RU_S1 a rheo:0000071 ;
+    rheo:1000041 ex:SSS1 ;
+    rheo:1000004 ex:CT_ssssession ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 32.0 ] ;
+    rheop:unitLabel "session attendances" ;
+    rheop:observationDate "2025-05-29"^^xsd:date .
+
+ex:RU_S2 a rheo:0000071 ;
+    rheo:1000041 ex:SSS1 ;
+    rheo:1000004 ex:CT_nrt ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 16.0 ] ;
+    rheop:unitLabel "weekly supplies" ;
+    rheop:observationDate "2025-05-29"^^xsd:date .
+
+ex:CRP_S1 a rheo:0000172 ;
+    rheo:1000047 ex:RU_S1 ;
+    rheo:1000048 ex:UC_sess ;
+    rheo:1000049 ex:PSP_PUBLIC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 960.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRP_S2 a rheo:0000172 ;
+    rheo:1000047 ex:RU_S2 ;
+    rheo:1000048 ex:UC_nrt ;
+    rheo:1000049 ex:PSP_PUBLIC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .

@@ -1,0 +1,16 @@
+# CQ40: Two registry patients stayed in stable disease through 2024. Both transitions are replacements (state persistence); for which is the state maintenance resource use recorded, so that it is also an actively reproduced replacement? (RNI module)
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?transition ?person ?actively_reproduced ?maintenance WHERE {
+  VALUES ?person { ex:K01 ex:K02 }
+  ?transition a rheo:0000068 ; rheo:1000045 ?a . ?a rheo:1000040 ?person ; rheop:observationDate "2024-01-15"^^xsd:date .
+  BIND (IF(EXISTS { ?transition a rheo:0000133 }, "yes", "no") AS ?actively_reproduced)
+  OPTIONAL { ?transition rheo:1000110 ?maintenance . ?maintenance a rheo:0000071 }
+}
+ORDER BY ?person

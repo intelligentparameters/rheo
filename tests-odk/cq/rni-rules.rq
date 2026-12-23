@@ -1,0 +1,51 @@
+# RNI rule (RHEO 0.3.0 RNI module, rheo-rni.ttl): the reading of Darrin Baines's typology adopted for version 0.3.0.
+# RNI classifies changes in the entity, judged against the states open to it. It does not classify revisions of a classification
+# or changes in what observers know: the first are neutralised, the second leave a transition unclassified.
+#   replacement  state persistence: the later state, related back through refinements, renamings and mergers, is the earlier state
+#                  - actively reproduced replacement (optional subclass): state maintenance resource use is linked and
+#                    dated between the two observations (has state maintenance resource use)
+#   innovation   a recorded possibility change opened the later state after the earlier observation and by the later one
+#                (a new category in a classification is not enough; a state already listed can still open later)
+#   novation     the later state was already open at the earlier observation: opened by then, or listed in that scheme
+#                version with no recorded opening dated after the later observation
+#   (an opening that names an area counts only for entities located in that area)
+#   unclassified the later state is new to the classification and no possibility change is recorded; or it is listed but
+#                its recorded opening is dated after the later observation; or a knowledge change record says the later
+#                observation records what was learnt (rheop:rniExclusionReason gives the reason)
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+CONSTRUCT { ?t a ?computed . ?t a ?reading . ?t rheop:rniExclusionReason ?why } WHERE {
+  ?t rheo:1000045 ?a ; rheo:1000046 ?b .   # a transition record (the domain of both relations), however it is typed
+  ?a rheo:1000043 ?sa ; rheo:1000042 ?xa ; rheop:observationDate ?da ; rheo:1000040 ?ent . ?b rheo:1000042 ?xb ; rheop:observationDate ?db .
+  # the later state related back to the earlier one through recorded refinements, renamings and mergers (a classification revision is neutralised);
+  # the comparison is made at the coarser of the two levels of detail
+  BIND (?xb = ?xa || EXISTS { ?xb (rheo:1000081|rheo:1000082|rheo:1000087)+ ?xa } || EXISTS { ?xa (rheo:1000081|rheo:1000082|rheo:1000087)+ ?xb } AS ?same)
+  BIND (?same && ?xa != ?xb AS ?coarse)
+  # recorded openings of the later state (or a state it refines or renames) for this entity, by an institutional act: an opening
+  # that names an area counts only for entities located in it
+  BIND (EXISTS { ?xb (rheo:1000081|rheo:1000082|rheo:1000087)* ?o1 . ?pc1 rheo:1000122 ?o1 ; rheop:effectiveDate ?e1 ; a/rdfs:subClassOf* ?k1 . FILTER (?k1 IN (rheo:0000096, rheo:0000108, rheo:0000083, rheo:0000109, rheo:0000103, rheo:0000174))
+        FILTER NOT EXISTS { ?pc1 rheo:1000123 ?ar1 . FILTER NOT EXISTS { ?ent obo:RO_0001025 ?ar1 } } FILTER (STR(?e1) > STR(?da) && STR(?e1) <= STR(?db)) } AS ?opened)
+  BIND (EXISTS { ?xb (rheo:1000081|rheo:1000082|rheo:1000087)* ?o2 . ?pc2 rheo:1000122 ?o2 ; rheop:effectiveDate ?e2 ; a/rdfs:subClassOf* ?k2 . FILTER (?k2 IN (rheo:0000096, rheo:0000108, rheo:0000083, rheo:0000109, rheo:0000103, rheo:0000174))
+        FILTER NOT EXISTS { ?pc2 rheo:1000123 ?ar2 . FILTER NOT EXISTS { ?ent obo:RO_0001025 ?ar2 } } FILTER (STR(?e2) <= STR(?da)) } AS ?openedBefore)
+  BIND (EXISTS { ?xb (rheo:1000081|rheo:1000082|rheo:1000087)* ?o3 . ?pc3 rheo:1000122 ?o3 ; rheop:effectiveDate ?e3 ; a/rdfs:subClassOf* ?k3 . FILTER (?k3 IN (rheo:0000096, rheo:0000108, rheo:0000083, rheo:0000109, rheo:0000103, rheo:0000174))
+        FILTER NOT EXISTS { ?pc3 rheo:1000123 ?ar3 . FILTER NOT EXISTS { ?ent obo:RO_0001025 ?ar3 } } FILTER (STR(?e3) > STR(?db)) } AS ?openedLater)
+  # listed in the scheme version of the earlier observation (or refines a state that was); listing counts as open only if
+  # no recorded opening of the state is dated after the later observation
+  BIND (EXISTS { ?xb rheo:1000044 ?sa } || EXISTS { ?xb (rheo:1000081|rheo:1000082|rheo:1000087)+ ?ante . ?ante rheo:1000044 ?sa } AS ?listed)
+  BIND (?openedBefore || (?listed && !?openedLater) AS ?wasOpen)
+  # the later observation records a change in knowledge, not in the entity
+  BIND (EXISTS { ?k a rheo:0000130 ; rheo:1000095 ?b } AS ?known)
+  # state maintenance resource use whose date, or period, overlaps the interval between the two observations
+  BIND (EXISTS { ?t rheo:1000110 ?ev . ?ev rheop:observationDate ?de . FILTER (STR(?de) >= STR(?da) && STR(?de) <= STR(?db)) }
+        || EXISTS { ?t rheo:1000110 ?ev2 . ?ev2 rheop:periodStart ?ps . FILTER (STR(?ps) <= STR(?db))
+                     FILTER NOT EXISTS { ?ev2 rheop:periodEnd ?pe . FILTER (STR(?pe) < STR(?da)) } } AS ?maintained)
+  BIND (IF(?same, rheo:0000068, IF(?known, rheo:0000131, IF(?opened, rheo:0000070, IF(?wasOpen, rheo:0000069, rheo:0000131)))) AS ?computed)
+  BIND (IF(?computed = rheo:0000068 && ?maintained, rheo:0000133, ?none) AS ?reading)
+  BIND (IF(?computed = rheo:0000131, IF(?known, "knowledge change: the later observation records what was learnt, not a change in the entity",
+           IF(?listed && ?openedLater, "entered before the recorded opening: the state is listed, but the change in possibilities that opened it is dated after the later observation",
+              "classification only: the later state is new to the classification and no change in possibilities is recorded")), ?none) AS ?why)
+}

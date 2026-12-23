@@ -1,0 +1,10 @@
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+## Labels of the external classes that RHEO disjointness axioms name, merged into rheo-base.owl so that OBO format does
+## not write unlabelled stub terms for them (audit round 2, A4). Labels copied from the committed import modules.
+Ontology(<http://purl.obolibrary.org/obo/rheo/rheo-external-labels.owl>
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000109>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000109> "measurement datum"@en)
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000929>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000929> "household income"@en)
+)

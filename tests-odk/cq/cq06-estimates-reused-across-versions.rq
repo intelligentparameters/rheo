@@ -1,0 +1,11 @@
+# CQ6: Which estimates are used by more than one model version?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?estimate (COUNT(DISTINCT ?version) AS ?versions) WHERE {
+  ?assignment rheo:1000010 ?estimate ; rheo:1000013 ?version .
+}
+GROUP BY ?estimate
+HAVING (COUNT(DISTINCT ?version) > 1)
+ORDER BY ?estimate

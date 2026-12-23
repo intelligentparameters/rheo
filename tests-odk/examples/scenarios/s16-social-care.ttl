@@ -1,0 +1,154 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:ORG_LA a obo:OBI_0000245 ;
+    rdfs:label "Fictional local authority" .
+
+ex:ORG_CAREHOME a obo:OBI_0000245 ;
+    rdfs:label "Fictional care home" .
+
+ex:ORG_HOMECARE a obo:OBI_0000245 ;
+    rdfs:label "Fictional home care agency" .
+
+ex:HH_K09 a obo:OMRSE_00000076 ;
+    rdfs:label "Household of registry patient K09 (fictional)" .
+
+ex:CT_carehome_week a rheo:0000123 ;
+    rdfs:label "Week in a care home (resource type, fictional)" .
+
+ex:CT_homecare_hour a rheo:0000123 ;
+    rdfs:label "Hour of home care (resource type, fictional)" .
+
+ex:PSP_NHS rheo:1000050 ex:CT_carehome_week, ex:CT_homecare_hour .
+ex:PSP_SOC rheo:1000050 ex:CT_carehome_week, ex:CT_homecare_hour .
+
+ex:UC_chw a rheo:0000014 ;
+    rdfs:label "Unit cost: week in a care home (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1000.0 ] ;
+    rheop:unitLabel "GBP per week" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_carehome_week ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Social care table 2" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_chw .
+ex:UNC_UC_chw a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 60.0 ] ] .
+
+ex:UC_hch a rheo:0000014 ;
+    rdfs:label "Unit cost: hour of home care (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 28.0 ] ;
+    rheop:unitLabel "GBP per hour" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_homecare_hour ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Social care table 5" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_hch .
+ex:UNC_UC_hch a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] ] .
+
+ex:CHS09 a rheo:0000101 ;
+    rdfs:label "Care home stay of K09, 2025 (fictional)" ;
+    obo:RO_0000057 ex:K09, ex:ORG_CAREHOME .
+
+ex:HCV10 a rheo:0000102 ;
+    rdfs:label "Home care visits for K10, 2025 (fictional)" ;
+    obo:RO_0000057 ex:K10, ex:ORG_HOMECARE .
+
+ex:RU_S16a a rheo:0000071 ;
+    rheo:1000041 ex:CHS09 ;
+    rheo:1000004 ex:CT_carehome_week ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40.0 ] ;
+    rheop:unitLabel "weeks" ;
+    rheop:observationDate "2025-12-31"^^xsd:date .
+
+ex:CRN_RU_S16a a rheo:0000172 ;
+    rheo:1000047 ex:RU_S16a ;
+    rheo:1000048 ex:UC_chw ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40000.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000120 ex:ORG_LA .
+
+ex:RU_S16b a rheo:0000071 ;
+    rheo:1000041 ex:HCV10 ;
+    rheo:1000004 ex:CT_homecare_hour ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 100.0 ] ;
+    rheop:unitLabel "hours" ;
+    rheop:observationDate "2025-12-31"^^xsd:date .
+
+ex:CRN_RU_S16b a rheo:0000172 ;
+    rheo:1000047 ex:RU_S16b ;
+    rheo:1000048 ex:UC_hch ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2800.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000120 ex:ORG_LA .
+
+ex:RU_S16c a rheo:0000071 ;
+    rheo:1000041 ex:CHS09 ;
+    rheo:1000004 ex:CT_carehome_week ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.0 ] ;
+    rheop:unitLabel "weeks" ;
+    rheop:observationDate "2025-12-31"^^xsd:date .
+
+ex:PSP_NHS rheo:1000121 ex:ORG_LA .
+
+ex:CRS_RU_S16c a rheo:0000172 ;
+    rheo:1000047 ex:RU_S16c ;
+    rheo:1000048 ex:UC_chw ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12000.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000120 ex:HH_K09 .
+
+ex:RU_S16a rdfs:comment "Weeks of the stay funded by the local authority." .
+ex:RU_S16c rdfs:comment "Weeks of the stay paid for by the household itself: outside the NHS and personal social services perspective, so not costed in it." .
+
+ex:PAY_LA1 a rheo:0000077 ;
+    rheo:1000053 ex:ORG_LA ;
+    rheo:1000054 ex:ORG_CAREHOME ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40000.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2025-12-31"^^xsd:date ;
+    rheo:1000062 ex:CHS09 ;
+    rheo:1000056 ex:MECH_FFS .
+
+ex:PAY_HH09 a rheo:0000077 ;
+    rheo:1000053 ex:HH_K09 ;
+    rheo:1000054 ex:ORG_CAREHOME ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12000.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2025-12-31"^^xsd:date ;
+    rheo:1000062 ex:CHS09 ;
+    rheo:1000041 ex:OOP_HH09 .
+
+ex:OOP_HH09 a rheo:0000160 ;
+    rdfs:label "Out-of-pocket payment by household HH_K09 to the care home, 2025 (fictional)" .
+
+ex:PAY_LA2 a rheo:0000077 ;
+    rheo:1000053 ex:ORG_LA ;
+    rheo:1000054 ex:ORG_HOMECARE ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2800.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2025-12-31"^^xsd:date ;
+    rheo:1000062 ex:HCV10 ;
+    rheo:1000056 ex:MECH_FFS .

@@ -1,0 +1,38 @@
+http://purl.obolibrary.org/obo/BFO_0000054 # has realization
+http://purl.obolibrary.org/obo/BFO_0000056 # participates in
+http://purl.obolibrary.org/obo/BFO_0000057 # has participant
+http://purl.obolibrary.org/obo/BFO_0000058 # is concretized by
+http://purl.obolibrary.org/obo/BFO_0000059 # concretizes
+http://purl.obolibrary.org/obo/BFO_0000062 # preceded by
+http://purl.obolibrary.org/obo/BFO_0000063 # precedes
+http://purl.obolibrary.org/obo/BFO_0000084 # generically depends on
+http://purl.obolibrary.org/obo/BFO_0000101 # is carrier of
+http://purl.obolibrary.org/obo/BFO_0000108 # exists at
+http://purl.obolibrary.org/obo/BFO_0000115 # has member part
+http://purl.obolibrary.org/obo/BFO_0000117 # has occurrent part
+http://purl.obolibrary.org/obo/BFO_0000121 # has temporal part
+http://purl.obolibrary.org/obo/BFO_0000124 # location of
+http://purl.obolibrary.org/obo/BFO_0000127 # material basis of
+http://purl.obolibrary.org/obo/BFO_0000129 # member part of
+http://purl.obolibrary.org/obo/BFO_0000132 # occurrent part of
+http://purl.obolibrary.org/obo/BFO_0000139 # temporal part of
+http://purl.obolibrary.org/obo/BFO_0000153 # temporally projects onto
+http://purl.obolibrary.org/obo/BFO_0000171 # located in
+http://purl.obolibrary.org/obo/BFO_0000176 # continuant part of
+http://purl.obolibrary.org/obo/BFO_0000178 # has continuant part
+http://purl.obolibrary.org/obo/BFO_0000183 # environs
+http://purl.obolibrary.org/obo/BFO_0000184 # history of
+http://purl.obolibrary.org/obo/BFO_0000185 # has history
+http://purl.obolibrary.org/obo/BFO_0000194 # specifically depended on by
+http://purl.obolibrary.org/obo/BFO_0000195 # specifically depends on
+http://purl.obolibrary.org/obo/BFO_0000196 # bearer of
+http://purl.obolibrary.org/obo/BFO_0000197 # inheres in
+http://purl.obolibrary.org/obo/BFO_0000199 # occupies temporal region
+http://purl.obolibrary.org/obo/BFO_0000200 # occupies spatiotemporal region
+http://purl.obolibrary.org/obo/BFO_0000210 # occupies spatial region
+http://purl.obolibrary.org/obo/BFO_0000216 # spatially projects onto
+http://purl.obolibrary.org/obo/BFO_0000218 # has material basis
+http://purl.obolibrary.org/obo/BFO_0000221 # first instant of
+http://purl.obolibrary.org/obo/BFO_0000222 # has first instant
+http://purl.obolibrary.org/obo/BFO_0000223 # last instant of
+http://purl.obolibrary.org/obo/BFO_0000224 # has last instant

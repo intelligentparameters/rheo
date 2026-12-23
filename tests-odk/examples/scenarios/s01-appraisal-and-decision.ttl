@@ -1,0 +1,43 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:PRA_list a rheo:0000158 ;
+    rdfs:label "List price of zelvatrine (fictional)" ;
+    rheo:1000059 ex:I001 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1200.0 ] ;
+    rheop:unitLabel "GBP per 28-day pack" ;
+    rheop:currencyCode "GBP" ;
+    rheo:1000057 ex:ORG_MAH ;
+    rheop:periodStart "2026-01-01"^^xsd:date .
+
+ex:PRA_net a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine under the managed access agreement (fictional)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 900.0 ] ;
+    rheop:unitLabel "GBP per 28-day pack" ;
+    rheop:currencyCode "GBP" ;
+    rheo:1000057 ex:ORG_COMM ;
+    rheop:periodStart "2026-04-01"^^xsd:date ;
+    rheop:periodEnd "2028-03-31"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:HTAD1 a rheo:0000062 ;
+    rdfs:label "Appraisal of zelvatrine for moderate Merrow's disease (fictional)" ;
+    obo:RO_0000057 ex:ORG_HTA ;
+    obo:OBI_0000293 ex:R005 ;
+    obo:OBI_0000299 ex:REC1 .
+
+ex:REC1 a rheo:0000083 ;
+    rdfs:label "Recommendation on zelvatrine (fictional)" ;
+    rheo:1000057 ex:ORG_HTA ;
+    rheo:1000059 ex:I001 ;
+    rheop:decision "recommended with managed access" ;
+    rheo:1000061 ex:R005 ;
+    rheop:observationDate "2026-03-15"^^xsd:date .

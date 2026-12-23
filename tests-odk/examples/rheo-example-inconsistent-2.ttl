@@ -1,0 +1,10 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# NEGATIVE TEST CASE FOR MEANING (fictional). Two versions each recorded as the previous version of the other.
+# 'Has previous version' is asymmetric, so reasoning must find a contradiction.
+ex:V001 rheo:1000015 ex:V002 .

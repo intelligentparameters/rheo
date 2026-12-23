@@ -1,0 +1,132 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:HH1 a obo:OMRSE_00000076 ;
+    rdfs:label "Household HH1, country XA (fictional)" ;
+    rheop:householdSize 4.0 .
+
+ex:HER_HH1 a rheo:0000175 ;
+    rheo:1000040 ex:HH1 ;
+    rheop:measuredQuantity "total household consumption expenditure" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheop:jurisdictionCode "XA" .
+
+ex:PAY_OOP_HH1 a rheo:0000077 ;
+    rheo:1000053 ex:HH1 ;
+    rheo:1000054 ex:ORG_CLINIC_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-08-01"^^xsd:date ;
+    rheo:1000041 ex:OOP_HH1 .
+
+ex:OOP_HH1 a rheo:0000160 ;
+    rdfs:label "Out-of-pocket payment by household HH1 at the clinic, August 2025 (fictional)" .
+
+ex:HH2 a obo:OMRSE_00000076 ;
+    rdfs:label "Household HH2, country XA (fictional)" ;
+    rheop:householdSize 5.0 .
+
+ex:HER_HH2 a rheo:0000175 ;
+    rheo:1000040 ex:HH2 ;
+    rheop:measuredQuantity "total household consumption expenditure" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheop:jurisdictionCode "XA" .
+
+ex:PAY_OOP_HH2 a rheo:0000077 ;
+    rheo:1000053 ex:HH2 ;
+    rheo:1000054 ex:ORG_CLINIC_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 18000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-08-01"^^xsd:date ;
+    rheo:1000041 ex:OOP_HH2 .
+
+ex:OOP_HH2 a rheo:0000160 ;
+    rdfs:label "Out-of-pocket payment by household HH2 at the clinic, August 2025 (fictional)" .
+
+ex:HH3 a obo:OMRSE_00000076 ;
+    rdfs:label "Household HH3, country XA (fictional)" ;
+    rheop:householdSize 2.0 .
+
+ex:HER_HH3 a rheo:0000175 ;
+    rheo:1000040 ex:HH3 ;
+    rheop:measuredQuantity "total household consumption expenditure" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 400000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheop:jurisdictionCode "XA" .
+
+ex:PAY_OOP_HH3 a rheo:0000077 ;
+    rheo:1000053 ex:HH3 ;
+    rheo:1000054 ex:ORG_CLINIC_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 8000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-08-01"^^xsd:date ;
+    rheo:1000041 ex:OOP_HH3 .
+
+ex:OOP_HH3 a rheo:0000160 ;
+    rdfs:label "Out-of-pocket payment by household HH3 at the clinic, August 2025 (fictional)" .
+
+ex:HH4 a obo:OMRSE_00000076 ;
+    rdfs:label "Household HH4, country XA (fictional)" ;
+    rheop:householdSize 3.0 .
+
+ex:HER_HH4 a rheo:0000175 ;
+    rheo:1000040 ex:HH4 ;
+    rheop:measuredQuantity "total household consumption expenditure" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 60000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheop:jurisdictionCode "XA" .
+
+ex:PAY_OOP_HH4 a rheo:0000077 ;
+    rheo:1000053 ex:HH4 ;
+    rheo:1000054 ex:ORG_CLINIC_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 9000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-08-01"^^xsd:date ;
+    rheo:1000041 ex:OOP_HH4 .
+
+ex:OOP_HH4 a rheo:0000160 ;
+    rdfs:label "Out-of-pocket payment by household HH4 at the clinic, August 2025 (fictional)" .
+
+ex:PAY_PREM_HH3 a rheo:0000077 ;
+    rdfs:label "Health insurance premium paid by household HH3 (fictional)" ;
+    rheo:1000053 ex:HH3 ;
+    rheo:1000054 ex:ORG_INS_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 6000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-01-31"^^xsd:date ;
+    rheo:1000041 ex:PREM_HH3 .
+
+ex:PREM_HH3 a rheo:0000059 ;
+    rdfs:label "Payment of a health insurance premium by household HH3, January 2025 (fictional)" .
+
+ex:CONV1 a rheo:0000082 ;
+    rdfs:label "Purchasing power parity conversion, XTS to international dollars at US dollar parity, 2025 (CONV1)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.025 ] ;
+    rheop:unitLabel "international dollars (PPP) per XTS" ;
+    rheop:currencyCode "XTS" ;
+    rheop:targetCurrencyCode "USD" ;
+    rheop:conversionYear "2025"^^xsd:gYear ;
+    rheop:jurisdictionCode "XA" ;
+    rheo:1000025 ex:S012 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Purchasing power parity conversion factor for private consumption" ;
+    rheo:1000006 ex:UNC_CONV1 .
+
+ex:UNC_CONV1 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.001 ] ] .

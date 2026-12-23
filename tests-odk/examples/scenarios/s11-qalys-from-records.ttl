@@ -1,0 +1,168 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:UM_K01_0 a rheo:0000090 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheop:timePoint 0.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.8 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K01_1 a rheo:0000090 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.78 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K01_2 a rheo:0000090 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheop:timePoint 2.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.76 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K03_0 a rheo:0000090 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheop:timePoint 0.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.75 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K03_1 a rheo:0000090 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.55 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K03_2 a rheo:0000090 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheop:timePoint 2.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.4 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K05_0 a rheo:0000090 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheop:timePoint 0.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.82 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K05_1 a rheo:0000090 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.8 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:UM_K05_2 a rheo:0000090 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheop:timePoint 2.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.62 ] ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" .
+
+ex:DISC1 a rheo:0000093 ;
+    rdfs:label "Discounting specification: 3.5% a year for costs and outcomes, base year 2024 (first year undiscounted; year k discounted by 1/1.035^(k-1))" ;
+    rheop:outcomeDiscountRate 0.035 ;
+    rheop:costDiscountRate 0.035 .
+
+ex:QR_K01_u a rheo:0000092 ;
+    rheo:1000040 ex:K01 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.56 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "false"^^xsd:boolean ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QR_K01_d a rheo:0000092 ;
+    rheo:1000040 ex:K01 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.534 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "true"^^xsd:boolean ;
+    rheop:outcomeDiscountRate 0.035 ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QR_K03_u a rheo:0000092 ;
+    rheo:1000040 ex:K03 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.125 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "false"^^xsd:boolean ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QR_K03_d a rheo:0000092 ;
+    rheo:1000040 ex:K03 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.1089 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "true"^^xsd:boolean ;
+    rheop:outcomeDiscountRate 0.035 ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QR_K05_u a rheo:0000092 ;
+    rheo:1000040 ex:K05 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.52 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "false"^^xsd:boolean ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QR_K05_d a rheo:0000092 ;
+    rheo:1000040 ex:K05 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.496 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:isDiscounted "true"^^xsd:boolean ;
+    rheop:outcomeDiscountRate 0.035 ;
+    rheop:periodStart "2024-01-15"^^xsd:date ;
+    rheop:periodEnd "2026-01-15"^^xsd:date .
+
+ex:QC1 a rheo:0000091 ;
+    rdfs:label "QALY calculation for registry patients K01, K03 and K05 (fictional)" ;
+    obo:OBI_0000293 ex:UM_K01_0, ex:UM_K01_1, ex:UM_K01_2, ex:UM_K03_0, ex:UM_K03_1, ex:UM_K03_2, ex:UM_K05_0, ex:UM_K05_1, ex:UM_K05_2, ex:DISC1 ;
+    obo:OBI_0000299 ex:QR_K01_u, ex:QR_K01_d, ex:QR_K03_u, ex:QR_K03_d, ex:QR_K05_u, ex:QR_K05_d .

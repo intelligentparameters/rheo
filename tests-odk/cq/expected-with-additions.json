@@ -1,0 +1,191 @@
+{
+ "cq13-payment-versus-cost": {
+  "added": "a top-up payment for the same spell",
+  "rows": [
+   [
+    "PAY03",
+    "IPS03",
+    "CT_admission",
+    "3410",
+    "2080",
+    "1330"
+   ]
+  ]
+ },
+ "cq19-catastrophic-spending": {
+  "added": "an income record for the same household and period",
+  "rows": [
+   [
+    "HH2",
+    "5",
+    "18000",
+    "0.15",
+    "450"
+   ],
+   [
+    "HH4",
+    "3",
+    "9000",
+    "0.15",
+    "225"
+   ]
+  ]
+ },
+ "cq25-qalys-from-records": {
+  "added": "a second QALY record for one person",
+  "rows": [
+   [
+    "K01",
+    "1.56",
+    "1.56"
+   ],
+   [
+    "K01",
+    "0.79",
+    "0.79"
+   ],
+   [
+    "K03",
+    "1.125",
+    "1.125"
+   ],
+   [
+    "K05",
+    "1.52",
+    "1.52"
+   ]
+  ]
+ },
+ "cq27-cost-per-daly-averted": {
+  "added": "a second payment tranche",
+  "rows": [
+   [
+    "150",
+    "50000",
+    "333.333333"
+   ]
+  ]
+ },
+ "cq28-donor-funding-share": {
+  "added": "a second payment tranche",
+  "rows": [
+   [
+    "30000",
+    "50000",
+    "0.6"
+   ]
+  ]
+ },
+ "cq29-workforce-balance": {
+  "added": "a quarter with leavers only",
+  "rows": [
+   [
+    "2025-06-30",
+    "26",
+    "2",
+    "3",
+    "25",
+    "25"
+   ],
+   [
+    "2025-09-30",
+    "25",
+    "0",
+    "1",
+    "24",
+    "24"
+   ]
+  ]
+ },
+ "cq30-outcomes-based-payments": {
+  "added": "a tariff payment about a responder",
+  "rows": [
+   [
+    "OB1",
+    "paid",
+    "2700"
+   ],
+   [
+    "OB3",
+    "paid",
+    "2700"
+   ],
+   [
+    "OB4",
+    "not paid",
+    "2700"
+   ]
+  ]
+ },
+ "cq33-vaccine-wastage": {
+  "added": "a second month of doses",
+  "rows": [
+   [
+    "2025-09-30",
+    "380",
+    "40",
+    "0.095238",
+    "480"
+   ],
+   [
+    "2025-10-31",
+    "100",
+    "10",
+    "0.090909",
+    "120"
+   ]
+  ]
+ },
+ "cq36-options-open-to-decision-maker": {
+  "added": "a later negative re-review",
+  "rows": [],
+  "must_not_include": [
+   "I001",
+   "I003"
+  ]
+ },
+ "cq37-staff-time-and-cost": {
+  "added": "the same staff time costed from a second perspective",
+  "rows": [
+   [
+    "CT_consultant_hour",
+    "0.5",
+    "60"
+   ],
+   [
+    "CT_nurse_hour",
+    "0.25",
+    "11.25"
+   ]
+  ]
+ },
+ "cq38-results-against-threshold": {
+  "added": "a dominated option with a negative ICER, and an ICER without its components",
+  "rows": [
+   [
+    "ADD_R_DOM",
+    "dominated",
+    "-4500",
+    "not cost-effective at the threshold"
+   ],
+   [
+    "R005",
+    "more effective, more costly",
+    "-52664",
+    "not cost-effective at the threshold"
+   ],
+   [
+    "R007",
+    "more effective, more costly",
+    "-53235",
+    "not cost-effective at the threshold"
+   ],
+   [
+    "ADD_R_ONLY",
+    "",
+    "",
+    "cannot judge: incremental cost or QALYs missing"
+   ]
+  ]
+ }
+}

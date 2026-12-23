@@ -1,0 +1,12 @@
+# CQ35: How did the number of hospital trusts prescribing the new medicine grow, quarter by quarter?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?quarter_end ?adopters ?new_adopters WHERE {
+  ?m rheo:1000060 ex:GRP_ADOPTERS ; rheop:observationDate ?quarter_end ; obo:OBI_0001938/obo:OBI_0001937 ?adopters .
+  ?f a rheo:0000080 ; rheo:1000052 ex:GRP_ADOPTERS ; rheop:periodEnd ?quarter_end ; obo:OBI_0001938/obo:OBI_0001937 ?new_adopters .
+}
+ORDER BY ?quarter_end

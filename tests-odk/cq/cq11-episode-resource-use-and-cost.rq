@@ -1,0 +1,15 @@
+# CQ11: What resources did a care episode use, and what did each cost from a stated perspective?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?resource ?quantity ?unit_cost ?cost WHERE {
+  VALUES (?episode ?perspective) { (ex:EP03 ex:PSP_NHS) }
+  ?c a rheo:0000172 ; rheo:1000049 ?perspective ; rheo:1000047 ?r ; rheo:1000048 ?u ; obo:OBI_0001938/obo:OBI_0001937 ?cost .
+  ?r rheo:1000004 ?resource ; obo:OBI_0001938/obo:OBI_0001937 ?quantity .
+  ?u obo:OBI_0001938/obo:OBI_0001937 ?unit_cost .
+  FILTER EXISTS { ?r rheo:1000041 ?p . ?p obo:BFO_0000050* ?episode }
+}
+ORDER BY ?resource

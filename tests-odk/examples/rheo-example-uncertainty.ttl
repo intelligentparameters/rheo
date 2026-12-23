@@ -1,0 +1,80 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# FICTIONAL EXAMPLE DATA for the RHEO 0.3.0 uncertainty extension module (rheo-uncertainty.ttl). It adds, to the u017
+# example and scenario S8, what two marginal distributions cannot say:
+#   - structured distribution parameters (authoritative; the text in has distribution parameters is a copy for display);
+#   - the probabilistic analysis of model version 2.0 (RUN002P) and its draw set (1,000 iterations, seed 20260120);
+#   - a joint specification: PR002 and HR001 are drawn independently in the same draw set, and PR005 is calculated from
+#     them in each draw, so PR005 is not drawn on its own;
+#   - a rank correlation of 0.5 imposed between the two utilities, as a stated modelling choice.
+
+# ---------------- structured distribution parameters
+ex:UNC_U017 rheo:1000111 ex:DP_U017_a, ex:DP_U017_b .
+ex:DP_U017_a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 333.8 ] .
+ex:DP_U017_b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 94.2 ] .
+ex:UNC_PR002 rheo:1000111 ex:DP_PR002_a, ex:DP_PR002_b .
+ex:DP_PR002_a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 48.0 ] .
+ex:DP_PR002_b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 352.0 ] .
+ex:UNC_PR005 rheo:1000111 ex:DP_PR005_a, ex:DP_PR005_b .
+ex:DP_PR005_a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.5 ] .
+ex:DP_PR005_b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 320.8 ] .
+ex:UNC_HR001 rheo:1000111 ex:DP_HR001_m, ex:DP_HR001_s .
+ex:DP_HR001_m a rheo:0000140 ; rheop:parameterName "meanlog" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -0.3425 ] .
+ex:DP_HR001_s a rheo:0000140 ; rheop:parameterName "sdlog" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.1034 ] .
+ex:UNC_PR010 rheo:1000111 ex:DP_PR010_a, ex:DP_PR010_b .
+ex:UNC_U020 rheo:1000111 ex:DP_U020_a, ex:DP_U020_b .
+ex:DP_U020_a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 80.6 ] .
+ex:DP_U020_b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 74.4 ] .
+ex:UNC_C004 rheo:1000111 ex:DP_C004_k, ex:DP_C004_t .
+ex:DP_C004_k a rheo:0000140 ; rheop:parameterName "shape" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 263.7 ] .
+ex:DP_C004_t a rheo:0000140 ; rheop:parameterName "scale" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.93 ] .
+ex:DP_PR010_a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] .
+ex:DP_PR010_b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 8.0 ] .
+
+# ---------------- the probabilistic analysis of version 2.0 and its draw set
+ex:A012 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A013 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A014 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A015 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A016 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A017 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A018 rheop:analysisLabel "probabilistic sensitivity analysis" ; rheop:fixedValueReason "Held fixed: the list price is set by the manufacturer and is not uncertain." .
+ex:A019 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A020 rheop:analysisLabel "probabilistic sensitivity analysis" .
+ex:A0M2 rheop:analysisLabel "probabilistic sensitivity analysis" ; rheop:fixedValueReason "Held fixed: national life tables are based on the whole population, so sampling error is negligible." .
+ex:RUN002P a rheo:0000031 ; rdfs:label "Version 2.0 probabilistic sensitivity analysis, 1,000 iterations (fictional)" ;
+    rheo:1000017 ex:V002 ; rheop:analysisLabel "probabilistic sensitivity analysis" ;
+    rheo:1000018 ex:A012, ex:A013, ex:A014, ex:A015, ex:A016, ex:A017, ex:A018, ex:A019, ex:A020, ex:A0M2 .
+ex:DRAWS_V002 a rheo:0000143 ; rdfs:label "Draw set of the version 2.0 probabilistic sensitivity analysis (fictional)" ;
+    rheop:drawCount "1000"^^xsd:positiveInteger ; rheop:randomSeed "20260120" ; rheo:1000115 ex:RUN002P .
+ex:A017 rheop:fixedValueReason "Held fixed in the probabilistic analysis: the duration of effect is a structural assumption, tested in scenarios." .
+ex:R011 a rheo:0000032 ; rdfs:label "Probability that zelvatrine is cost-effective at GBP 25,000 per QALY, version 2.0 probabilistic analysis (R011)" ;
+    rheop:measuredQuantity "probability cost-effective at the threshold" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.000 ] ; rheop:unitLabel "probability" ; rheo:1000019 ex:RUN002P ; rheo:1000031 ex:I001, ex:I002 .
+ex:UNC_U017 rheo:1000114 ex:DRAWS_V002 .
+ex:UNC_U020 rheo:1000114 ex:DRAWS_V002 .
+ex:UNC_C004 rheo:1000114 ex:DRAWS_V002 .
+ex:UNC_PR002 rheo:1000114 ex:DRAWS_V002 .
+ex:UNC_HR001 rheo:1000114 ex:DRAWS_V002 .
+ex:UNC_C007 rheo:1000114 ex:DRAWS_V002 ; rheo:1000111 ex:DP_C007_k, ex:DP_C007_t .
+ex:DP_C007_k a rheo:0000140 ; rheop:parameterName "shape" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 106.78 ] .
+ex:DP_C007_t a rheo:0000140 ; rheop:parameterName "scale" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11.613 ] .
+ex:UNC_C008 rheo:1000114 ex:DRAWS_V002 ; rheo:1000111 ex:DP_C008_k, ex:DP_C008_t .
+ex:DP_C008_k a rheo:0000140 ; rheop:parameterName "shape" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 140.51 ] .
+ex:DP_C008_t a rheo:0000140 ; rheop:parameterName "scale" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 34.588 ] .
+
+# ---------------- dependence between the uncertain quantities
+ex:JOINT_PROG a rheo:0000141 ; rdfs:label "Joint uncertainty of the progression inputs, version 2.0 (fictional)" ;
+    rheo:1000112 ex:UNC_PR002, ex:UNC_HR001 ; rheop:jointForm "independent" ; rheop:dependenceMethod "independent sampling" ;
+    rheop:rationale "PR002 and HR001 come from different studies and are drawn independently, in the same draw set; in each draw PR005 is calculated from them, so its own beta distribution is not sampled." .
+ex:JOINT_U a rheo:0000141 ; rdfs:label "Joint uncertainty of the two utilities, version 2.0 (fictional)" ;
+    rheo:1000112 ex:UNC_U017, ex:UNC_U020 ; rheop:jointForm "rank-correlated" ; rheop:dependenceMethod "Gaussian copula" ;
+    rheop:rationale "The two utilities are drawn from their own beta distributions, joined by a Gaussian copula set to the stated rank correlation, in the shared draw set (src/u017_model.py does this)." .
+ex:CORR_U a rheo:0000142 ; rdfs:label "Rank correlation between the utilities of stable and progressed disease (fictional)" ;
+    rheo:1000113 ex:UNC_U017, ex:UNC_U020 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000201> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.5 ] ] ; rheo:1000118 ex:JOINT_U ;
+    rheop:rationale "Imposed by the modellers because both utilities come from people with the same condition; tested at 0 and 0.8 (a stated modelling choice, not an estimate). A rank correlation does not guarantee that stable disease is valued above progressed disease in every draw; a model that needs that ordering should sample the utility decrement instead." .

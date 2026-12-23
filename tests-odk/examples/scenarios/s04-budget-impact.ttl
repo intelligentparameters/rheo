@@ -1,0 +1,279 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:ET_diagnosis a rheo:0000005 ;
+    rdfs:label "New diagnosis of moderate Merrow's disease (event type)" .
+
+ex:PSP_COMM a rheo:0000072 ;
+    rdfs:label "Commissioner's budget perspective: the budget holder for zelvatrine (fictional example)" ;
+    rheo:1000050 ex:CT_zelpack, ex:CT_outpatient ;
+    rheo:1000121 ex:ORG_COMM .
+
+ex:INC1 a rheo:0000011 ;
+    rdfs:label "New patients eligible for zelvatrine per year (INC1)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 400.0 ] ;
+    rheop:unitLabel "patients per year" ;
+    rheop:unitCode "{patient}/a" ;
+    rheo:1000003 ex:ET_diagnosis ;
+    rheo:1000001 ex:P003 ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S015 ;
+    rheop:sourceLocation "Table 2" ;
+    rheop:estimationMethod "Registered new diagnoses, 2024" ;
+    rheo:1000006 ex:UNC_INC1 .
+
+ex:UNC_INC1 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 20.0 ] ] .
+
+ex:AS301 a rheo:0000020 ;
+    rdfs:label "Uptake of zelvatrine among eligible new patients is 60%" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.6 ] ;
+    rheop:unitLabel "proportion" ;
+    rheop:unitCode "1" ;
+    rheop:rationale "Clinical advisers' estimate for the first two years; tested from 40% to 80%." .
+
+ex:C301 a rheo:0000014 ;
+    rdfs:label "Annual cost of zelvatrine per treated patient at the net price (C301)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11700.0 ] ;
+    rheop:unitLabel "GBP per patient-year" ;
+    rheop:unitCode "/({patient}.a)" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2026" ;
+    rheo:1000004 ex:CT_zelpack ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S011 ;
+    rheop:sourceLocation "Schedule 1" ;
+    rheop:estimationMethod "13 packs per year at the confidential net price" ;
+    rheop:perspectiveLabel "Commissioner's budget" ;
+    rheo:1000049 ex:PSP_COMM ;
+    rheo:1000006 ex:UNC_C301 ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:C302 a rheo:0000014 ;
+    rdfs:label "Annual cost of standard care displaced per treated patient (C302)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1500.0 ] ;
+    rheop:unitLabel "GBP per patient-year" ;
+    rheop:unitCode "/({patient}.a)" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2026" ;
+    rheo:1000004 ex:CT_outpatient ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line OP-21 (scaled to a year)" ;
+    rheop:estimationMethod "Twenty-five standard care visits every three years (8.33 a year) at the national unit cost of GBP 180 a visit" ;
+    rheop:perspectiveLabel "Commissioner's budget" ;
+    rheo:1000049 ex:PSP_COMM ;
+    rheo:1000006 ex:UNC_C302 .
+
+ex:UNC_C302 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 150.0 ] ] .
+
+ex:AS303 a rheo:0000020 ;
+    rdfs:label "20% of treated patients stop zelvatrine each year" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.2 ] ;
+    rheop:unitLabel "proportion per year" ;
+    rheop:unitCode "/a" ;
+    rheop:rationale "Clinical advisers' estimate; no long-term data yet." .
+
+ex:S011 rheop:isConfidential true .
+
+ex:UNC_C301 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500.0 ] ] .
+
+ex:DP003 a rheo:0000025 ;
+    rdfs:label "Budget impact of zelvatrine, 2026 to 2027 (decision problem)" ;
+    rheo:1000022 ex:P003 ;
+    rheo:1000021 ex:I001 ;
+    rheo:1000023 ex:I002 ;
+    rheop:perspectiveLabel "Commissioner's budget" ;
+    rheo:1000049 ex:PSP_COMM ;
+    rheop:timeHorizon "P2Y"^^xsd:duration .
+
+ex:M003 a rheo:0000027 ;
+    rdfs:label "Zelvatrine budget impact model (fictional)" ;
+    rheo:1000020 ex:DP003 .
+
+ex:PAR_incidence a rheo:0000029 ;
+    rdfs:label "new eligible patients per year" ;
+    rheop:unitLabel "patients per year" ;
+    rheop:unitCode "{patient}/a" .
+
+ex:PAR_uptake a rheo:0000029 ;
+    rdfs:label "uptake among new eligible patients" ;
+    rheop:unitLabel "proportion" ;
+    rheop:unitCode "1" .
+
+ex:PAR_cost_py a rheo:0000029 ;
+    rdfs:label "annual drug cost per treated patient" ;
+    rheop:unitLabel "GBP per patient-year" ;
+    rheop:unitCode "/({patient}.a)" .
+
+ex:PAR_displaced_py a rheo:0000029 ;
+    rdfs:label "annual cost of standard care displaced per treated patient" ;
+    rheop:unitLabel "GBP per patient-year" ;
+    rheop:unitCode "/({patient}.a)" .
+
+ex:PAR_stop a rheo:0000029 ;
+    rdfs:label "annual rate of stopping treatment" ;
+    rheop:unitLabel "proportion per year" ;
+    rheop:unitCode "/a" .
+
+ex:V301 a rheo:0000028 ;
+    rdfs:label "Budget impact model version 1.0" ;
+    rheo:1000014 ex:M003 ;
+    rheop:versionLabel "1.0" ;
+    dcterms:issued "2026-04-01"^^xsd:date ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2026" ;
+    rheo:1000016 ex:PAR_incidence, ex:PAR_uptake, ex:PAR_cost_py, ex:PAR_displaced_py, ex:PAR_stop .
+
+ex:A301 a rheo:0000030 ;
+    rheo:1000013 ex:V301 ;
+    rheo:1000012 ex:PAR_incidence ;
+    rheo:1000010 ex:INC1 ;
+    rheop:rationale "Latest registry figure." ;
+    rheop:analysisLabel "base case" .
+
+ex:A302 a rheo:0000030 ;
+    rheo:1000013 ex:V301 ;
+    rheo:1000012 ex:PAR_uptake ;
+    rheo:1000011 ex:AS301 ;
+    rheop:rationale "No uptake data before launch." ;
+    rheop:analysisLabel "base case" .
+
+ex:A303 a rheo:0000030 ;
+    rheo:1000013 ex:V301 ;
+    rheo:1000012 ex:PAR_cost_py ;
+    rheo:1000010 ex:C301 ;
+    rheop:rationale "Net price under the managed access agreement." ;
+    rheop:analysisLabel "base case" .
+
+ex:A304 a rheo:0000030 ;
+    rheo:1000013 ex:V301 ;
+    rheo:1000012 ex:PAR_displaced_py ;
+    rheo:1000010 ex:C302 ;
+    rheop:rationale "Standard care that zelvatrine patients no longer need." ;
+    rheop:analysisLabel "base case" .
+
+ex:A305 a rheo:0000030 ;
+    rheo:1000013 ex:V301 ;
+    rheo:1000012 ex:PAR_stop ;
+    rheo:1000011 ex:AS303 ;
+    rheop:rationale "No long-term persistence data." ;
+    rheop:analysisLabel "base case" .
+
+ex:TREATED a rheo:0000064 ;
+    rdfs:label "On zelvatrine treatment (fictional)" .
+
+ex:GRP_TREATED a rheo:0000118 ;
+    rdfs:label "Patients on zelvatrine treatment (fictional)" ;
+    rheo:1000085 ex:TREATED .
+
+ex:STOPPED a rheo:0000064 ;
+    rdfs:label "Stopped zelvatrine (fictional)" .
+
+ex:GRP_STOPPED a rheo:0000118 ;
+    rdfs:label "Patients who have stopped zelvatrine (fictional)" ;
+    rheo:1000085 ex:STOPPED .
+
+ex:TS_V301 a rheo:0000134 ;
+    rdfs:label "Transition structure of the budget impact model 1.0: patients who stop zelvatrine do not restart (fictional)" ;
+    rheo:1000096 ex:V301 ;
+    rheo:1000097 ex:STOPPED .
+
+ex:PC_T0 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000060 ex:GRP_TREATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ;
+    rheop:observationDate "2025-12-31"^^xsd:date .
+
+ex:PC_T1 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000060 ex:GRP_TREATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240.0 ] ;
+    rheop:observationDate "2026-12-31"^^xsd:date .
+
+ex:PC_T2 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000060 ex:GRP_TREATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 432.0 ] ;
+    rheop:observationDate "2027-12-31"^^xsd:date .
+
+ex:PC_IN1 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000051 ex:SET_clinic ;
+    rheo:1000052 ex:GRP_TREATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240.0 ] ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:periodEnd "2026-12-31"^^xsd:date .
+
+ex:PC_IN2 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000051 ex:SET_clinic ;
+    rheo:1000052 ex:GRP_TREATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240.0 ] ;
+    rheop:periodStart "2027-01-01"^^xsd:date ;
+    rheop:periodEnd "2027-12-31"^^xsd:date .
+
+ex:PC_OUT2 a rheo:0000112 ;
+    rheop:unitLabel "patients" ;
+    rheo:1000051 ex:GRP_TREATED ;
+    rheo:1000052 ex:GRP_STOPPED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 48.0 ] ;
+    rheop:periodStart "2027-01-01"^^xsd:date ;
+    rheop:periodEnd "2027-12-31"^^xsd:date .
+
+ex:RUN301 a rheo:0000031 ;
+    rdfs:label "Budget impact base case" ;
+    rheo:1000017 ex:V301 ;
+    rheop:analysisLabel "base case" ;
+    rheo:1000018 ex:A301, ex:A302, ex:A303, ex:A304, ex:A305 ;
+    obo:OBI_0000299 ex:PC_T0, ex:PC_T1, ex:PC_T2, ex:PC_IN1, ex:PC_IN2, ex:PC_OUT2 .
+
+ex:R301 a rheo:0000032 ;
+    rdfs:label "Net budget impact, 2026 (R301)" ;
+    rheop:measuredQuantity "net budget impact" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1224000.0 ] ;
+    rheop:unitLabel "GBP per year" ;
+    rheo:1000019 ex:RUN301 ;
+    rheo:1000031 ex:I001 ;
+    rheop:periodEnd "2026-12-31"^^xsd:date ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2026" ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:R302 a rheo:0000032 ;
+    rdfs:label "Net budget impact, 2027 (R302)" ;
+    rheop:measuredQuantity "net budget impact" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3427200.0 ] ;
+    rheop:unitLabel "GBP per year" ;
+    rheo:1000019 ex:RUN301 ;
+    rheo:1000031 ex:I001 ;
+    rheop:periodEnd "2027-12-31"^^xsd:date ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2026" ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:R303 a rheo:0000032 ;
+    rdfs:label "Patient-years on treatment, 2026 (R303)" ;
+    rheop:measuredQuantity "patient-years on treatment" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ;
+    rheop:unitLabel "patient-years" ;
+    rheo:1000019 ex:RUN301 ;
+    rheo:1000031 ex:I001 ;
+    rheop:periodEnd "2026-12-31"^^xsd:date .
+
+ex:R304 a rheo:0000032 ;
+    rdfs:label "Patient-years on treatment, 2027 (R304)" ;
+    rheop:measuredQuantity "patient-years on treatment" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 336.0 ] ;
+    rheop:unitLabel "patient-years" ;
+    rheo:1000019 ex:RUN301 ;
+    rheo:1000031 ex:I001 ;
+    rheop:periodEnd "2027-12-31"^^xsd:date .

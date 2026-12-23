@@ -1,0 +1,242 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:SCH_SIR a rheo:0000110 ;
+    rdfs:label "Infection status (all versions)" .
+
+ex:SIR_v1 a rheo:0000065 ;
+    rdfs:label "Infection status, version 1 (susceptible, infected, recovered)" ;
+    rheo:1000080 ex:SCH_SIR .
+
+ex:SIR_v2 a rheo:0000065 ;
+    rdfs:label "Infection status, version 2 (adds vaccinated, after the vaccine was introduced; people who had recovered stay recovered)" ;
+    rheo:1000080 ex:SCH_SIR .
+
+ex:SIR_S a rheo:0000064 ;
+    rdfs:label "Susceptible" ;
+    rheo:1000044 ex:SIR_v1, ex:SIR_v2 .
+
+ex:SIR_I a rheo:0000064 ;
+    rdfs:label "Infected" ;
+    rheo:1000044 ex:SIR_v1, ex:SIR_v2 .
+
+ex:SIR_R a rheo:0000064 ;
+    rdfs:label "Recovered" ;
+    rheo:1000044 ex:SIR_v1, ex:SIR_v2 .
+
+ex:SIR_V a rheo:0000064 ;
+    rdfs:label "Vaccinated" ;
+    rheo:1000044 ex:SIR_v2 .
+
+ex:C01 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C01 (fictional)" .
+
+ex:OBS_C01a a rheo:0000066 ;
+    rheo:1000040 ex:C01 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C01b a rheo:0000066 ;
+    rheo:1000040 ex:C01 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_I ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C01c a rheo:0000066 ;
+    rheo:1000040 ex:C01 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C01_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C01a ;
+    rheo:1000046 ex:OBS_C01b .
+
+ex:TR_C01_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C01b ;
+    rheo:1000046 ex:OBS_C01c .
+
+ex:C02 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C02 (fictional)" .
+
+ex:OBS_C02a a rheo:0000066 ;
+    rheo:1000040 ex:C02 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C02b a rheo:0000066 ;
+    rheo:1000040 ex:C02 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C02c a rheo:0000066 ;
+    rheo:1000040 ex:C02 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_V ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C02_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C02a ;
+    rheo:1000046 ex:OBS_C02b .
+
+ex:TR_C02_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C02b ;
+    rheo:1000046 ex:OBS_C02c .
+
+ex:C03 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C03 (fictional)" .
+
+ex:OBS_C03a a rheo:0000066 ;
+    rheo:1000040 ex:C03 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C03b a rheo:0000066 ;
+    rheo:1000040 ex:C03 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_I ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C03c a rheo:0000066 ;
+    rheo:1000040 ex:C03 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C03_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C03a ;
+    rheo:1000046 ex:OBS_C03b .
+
+ex:TR_C03_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C03b ;
+    rheo:1000046 ex:OBS_C03c .
+
+ex:C04 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C04 (fictional)" .
+
+ex:OBS_C04a a rheo:0000066 ;
+    rheo:1000040 ex:C04 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C04b a rheo:0000066 ;
+    rheo:1000040 ex:C04 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C04c a rheo:0000066 ;
+    rheo:1000040 ex:C04 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C04_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C04a ;
+    rheo:1000046 ex:OBS_C04b .
+
+ex:TR_C04_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C04b ;
+    rheo:1000046 ex:OBS_C04c .
+
+ex:C05 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C05 (fictional)" .
+
+ex:OBS_C05a a rheo:0000066 ;
+    rheo:1000040 ex:C05 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C05b a rheo:0000066 ;
+    rheo:1000040 ex:C05 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C05c a rheo:0000066 ;
+    rheo:1000040 ex:C05 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_V ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C05_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C05a ;
+    rheo:1000046 ex:OBS_C05b .
+
+ex:TR_C05_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C05b ;
+    rheo:1000046 ex:OBS_C05c .
+
+ex:C06 a obo:NCBITaxon_9606 ;
+    rdfs:label "Community member C06 (fictional)" .
+
+ex:OBS_C06a a rheo:0000066 ;
+    rheo:1000040 ex:C06 ;
+    rheop:observationDate "2024-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_S ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C06b a rheo:0000066 ;
+    rheo:1000040 ex:C06 ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_I ;
+    rheo:1000043 ex:SIR_v1 .
+
+ex:OBS_C06c a rheo:0000066 ;
+    rheo:1000040 ex:C06 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:SIR_R ;
+    rheo:1000043 ex:SIR_v2 .
+
+ex:TR_C06_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C06a ;
+    rheo:1000046 ex:OBS_C06b .
+
+ex:TR_C06_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_C06b ;
+    rheo:1000046 ex:OBS_C06c .
+
+ex:TX1 a rheo:0000060 ;
+    rdfs:label "Transmission of infection from C01 to C03 (fictional)" ;
+    obo:RO_0000057 ex:C01, ex:C03 .
+
+ex:VAC_C02 a obo:VO_0000002 ;
+    rdfs:label "Vaccination of C02, September 2025 (fictional)" ;
+    obo:RO_0000057 ex:C02 .
+
+ex:VAC_C05 a obo:VO_0000002 ;
+    rdfs:label "Vaccination of C05, September 2025 (fictional)" ;
+    obo:RO_0000057 ex:C05 .
+
+ex:VPROG a rheo:0000096 ;
+    rdfs:label "Start of the community vaccination programme, September 2025 (fictional)" ;
+    obo:RO_0000057 ex:ORG_LA_PH ;
+    rheo:1000122 ex:SIR_V ;
+    rheop:effectiveDate "2025-09-01"^^xsd:date .
+
+ex:P_COMM a rheo:0000004 ;
+    rdfs:label "Residents of the community served by the fictional local authority public health team" ;
+    rheop:populationCriteria "All residents of the fictional community covered by the vaccination programme, 2025." .
+
+ex:PCH_VAC a obo:IAO_0000027 ;
+    rdfs:label "Record of the community vaccination programme, naming the community it serves (fictional)" ;
+    rheo:1000041 ex:VPROG ;
+    rheo:1000001 ex:P_COMM .
+
+ex:CRR_SIR a rheo:0000129 ;
+    rdfs:label "Infection status classification revised from version 1 to version 2: adds vaccinated (fictional)" ;
+    rheo:1000092 ex:SIR_v1 ;
+    rheo:1000093 ex:SIR_v2 ;
+    rheo:1000094 ex:SIR_V .

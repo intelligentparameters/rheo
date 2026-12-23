@@ -1,0 +1,113 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:S017 a rheo:0000022 ;
+    rdfs:label "Fictional carbon emission factors for health care 2025" ;
+    dcterms:bibliographicCitation "Fictional Sustainability Unit. Greenhouse gas emission factors for health care activities 2025 (fictional)." ;
+    dcterms:issued "2025-05-01"^^xsd:date .
+
+ex:EF_amb a rheo:0000105 ;
+    rdfs:label "Emission factor: ambulance (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.0 ] ;
+    rheop:unitLabel "kgCO2e per unit" ;
+    rheo:1000004 ex:CT_ambulance ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S017 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Activity-based emission factor" ;
+    rheo:1000006 ex:UNC_EF_amb .
+
+ex:UNC_EF_amb a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ] .
+
+ex:EM_RU1 a rheo:0000106 ;
+    rheo:1000072 ex:RU1 ;
+    rheo:1000073 ex:EF_amb ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.0 ] ;
+    rheop:unitLabel "kgCO2e" .
+
+ex:EF_ed a rheo:0000105 ;
+    rdfs:label "Emission factor: ed (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 15.0 ] ;
+    rheop:unitLabel "kgCO2e per unit" ;
+    rheo:1000004 ex:CT_ed ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S017 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Activity-based emission factor" ;
+    rheo:1000006 ex:UNC_EF_ed .
+
+ex:UNC_EF_ed a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.5 ] ] .
+
+ex:EM_RU2 a rheo:0000106 ;
+    rheo:1000072 ex:RU2 ;
+    rheo:1000073 ex:EF_ed ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 15.0 ] ;
+    rheop:unitLabel "kgCO2e" .
+
+ex:EF_bed a rheo:0000105 ;
+    rdfs:label "Emission factor: bedday (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40.0 ] ;
+    rheop:unitLabel "kgCO2e per unit" ;
+    rheo:1000004 ex:CT_bedday ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S017 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Activity-based emission factor" ;
+    rheo:1000006 ex:UNC_EF_bed .
+
+ex:UNC_EF_bed a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4.0 ] ] .
+
+ex:EM_RU3 a rheo:0000106 ;
+    rheo:1000072 ex:RU3 ;
+    rheo:1000073 ex:EF_bed ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 160.0 ] ;
+    rheop:unitLabel "kgCO2e" .
+
+ex:EF_zel a rheo:0000105 ;
+    rdfs:label "Emission factor: zelpack (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 6.0 ] ;
+    rheop:unitLabel "kgCO2e per unit" ;
+    rheo:1000004 ex:CT_zelpack ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S017 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Activity-based emission factor" ;
+    rheo:1000006 ex:UNC_EF_zel .
+
+ex:UNC_EF_zel a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.6 ] ] .
+
+ex:EM_RU4 a rheo:0000106 ;
+    rheo:1000072 ex:RU4 ;
+    rheo:1000073 ex:EF_zel ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 6.0 ] ;
+    rheop:unitLabel "kgCO2e" .
+
+ex:EF_opd a rheo:0000105 ;
+    rdfs:label "Emission factor: outpatient (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 8.0 ] ;
+    rheop:unitLabel "kgCO2e per unit" ;
+    rheo:1000004 ex:CT_outpatient ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S017 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Activity-based emission factor" ;
+    rheo:1000006 ex:UNC_EF_opd .
+
+ex:UNC_EF_opd a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.8 ] ] .
+
+ex:EM_RU5 a rheo:0000106 ;
+    rheo:1000072 ex:RU5 ;
+    rheo:1000073 ex:EF_opd ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 8.0 ] ;
+    rheop:unitLabel "kgCO2e" .

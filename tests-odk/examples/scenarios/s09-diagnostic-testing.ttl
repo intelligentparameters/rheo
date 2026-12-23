@@ -1,0 +1,242 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:P007 a rheo:0000004 ;
+    rdfs:label "People tested at the fictional Merrow screening clinic" ;
+    rheop:populationCriteria "Adults referred with symptoms suggesting Merrow's disease, fictional clinic, 2025." .
+
+ex:TA_sens a rheo:0000084 ;
+    rdfs:label "Sensitivity of MerrowScreen (TA_sens)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.9 ] ;
+    rheop:unitLabel "proportion" ;
+    rheo:1000001 ex:P007 ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S013 ;
+    rheop:sourceLocation "Table 2" ;
+    rheop:estimationMethod "Against specialist diagnosis as reference standard" ;
+    rheo:1000006 ex:UNC_TA_sens .
+
+ex:UNC_TA_sens a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.03 ] ] .
+
+ex:TA_spec a rheo:0000084 ;
+    rdfs:label "Specificity of MerrowScreen (TA_spec)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.95 ] ;
+    rheop:unitLabel "proportion" ;
+    rheo:1000001 ex:P007 ;
+    rheop:jurisdictionCode "GB" ;
+    rheo:1000025 ex:S013 ;
+    rheop:sourceLocation "Table 2" ;
+    rheop:estimationMethod "Against specialist diagnosis as reference standard" ;
+    rheo:1000006 ex:UNC_TA_spec .
+
+ex:UNC_TA_spec a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.03 ] ] .
+
+ex:SCH_TEST a rheo:0000110 ;
+    rdfs:label "MerrowScreen result (all versions)" .
+
+ex:SCH_REF a rheo:0000110 ;
+    rdfs:label "Reference standard diagnosis (all versions)" .
+
+ex:TEST_v1 a rheo:0000065 ;
+    rdfs:label "MerrowScreen result (positive, negative)" ;
+    rheo:1000080 ex:SCH_TEST .
+
+ex:REF_v1 a rheo:0000065 ;
+    rdfs:label "Reference standard diagnosis (Merrow's disease, no Merrow's disease)" ;
+    rheo:1000080 ex:SCH_REF .
+
+ex:TPOS a rheo:0000064 ;
+    rdfs:label "Test positive" ;
+    rheo:1000044 ex:TEST_v1 .
+
+ex:TNEG a rheo:0000064 ;
+    rdfs:label "Test negative" ;
+    rheo:1000044 ex:TEST_v1 .
+
+ex:RDIS a rheo:0000064 ;
+    rdfs:label "Has Merrow's disease (reference)" ;
+    rheo:1000044 ex:REF_v1 .
+
+ex:RNO a rheo:0000064 ;
+    rdfs:label "No Merrow's disease (reference)" ;
+    rheo:1000044 ex:REF_v1 .
+
+ex:D01 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D01 (fictional)" .
+
+ex:OBS_D01t a rheo:0000066 ;
+    rheo:1000040 ex:D01 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TPOS ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D01r a rheo:0000066 ;
+    rheo:1000040 ex:D01 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RDIS ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D02 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D02 (fictional)" .
+
+ex:OBS_D02t a rheo:0000066 ;
+    rheo:1000040 ex:D02 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TPOS ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D02r a rheo:0000066 ;
+    rheo:1000040 ex:D02 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RDIS ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D03 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D03 (fictional)" .
+
+ex:OBS_D03t a rheo:0000066 ;
+    rheo:1000040 ex:D03 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TPOS ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D03r a rheo:0000066 ;
+    rheo:1000040 ex:D03 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RDIS ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D04 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D04 (fictional)" .
+
+ex:OBS_D04t a rheo:0000066 ;
+    rheo:1000040 ex:D04 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D04r a rheo:0000066 ;
+    rheo:1000040 ex:D04 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RDIS ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D05 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D05 (fictional)" .
+
+ex:OBS_D05t a rheo:0000066 ;
+    rheo:1000040 ex:D05 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TPOS ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D05r a rheo:0000066 ;
+    rheo:1000040 ex:D05 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D06 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D06 (fictional)" .
+
+ex:OBS_D06t a rheo:0000066 ;
+    rheo:1000040 ex:D06 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D06r a rheo:0000066 ;
+    rheo:1000040 ex:D06 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D07 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D07 (fictional)" .
+
+ex:OBS_D07t a rheo:0000066 ;
+    rheo:1000040 ex:D07 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D07r a rheo:0000066 ;
+    rheo:1000040 ex:D07 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D08 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D08 (fictional)" .
+
+ex:OBS_D08t a rheo:0000066 ;
+    rheo:1000040 ex:D08 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D08r a rheo:0000066 ;
+    rheo:1000040 ex:D08 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D09 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D09 (fictional)" .
+
+ex:OBS_D09t a rheo:0000066 ;
+    rheo:1000040 ex:D09 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D09r a rheo:0000066 ;
+    rheo:1000040 ex:D09 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:D10 a obo:NCBITaxon_9606 ;
+    rdfs:label "Clinic attender D10 (fictional)" .
+
+ex:OBS_D10t a rheo:0000066 ;
+    rheo:1000040 ex:D10 ;
+    rheop:observationDate "2025-09-10"^^xsd:date ;
+    rheo:1000042 ex:TNEG ;
+    rheo:1000043 ex:TEST_v1 .
+
+ex:OBS_D10r a rheo:0000066 ;
+    rheo:1000040 ex:D10 ;
+    rheop:observationDate "2025-10-20"^^xsd:date ;
+    rheo:1000042 ex:RNO ;
+    rheo:1000043 ex:REF_v1 .
+
+ex:KITS1 a obo:COB_0001300 ;
+    rdfs:label "Ten MerrowScreen test kits used at the session (fictional)" .
+
+ex:TST_S1 a rheo:0000049 ;
+    rdfs:label "MerrowScreen clinic session, 10 tests (fictional)" ;
+    obo:RO_0000057 ex:D01, ex:D02, ex:D03, ex:D04, ex:D05, ex:D06, ex:D07, ex:D08, ex:D09, ex:D10, ex:KITS1 .
+
+ex:RU_T1 a rheo:0000071 ;
+    rheo:1000041 ex:TST_S1 ;
+    rheo:1000004 ex:CT_testkit ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ;
+    rheop:unitLabel "test kits" ;
+    rheop:observationDate "2025-09-10"^^xsd:date .
+
+ex:CRN_T1 a rheo:0000172 ;
+    rheo:1000047 ex:RU_T1 ;
+    rheo:1000048 ex:UC_kit ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 250.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .

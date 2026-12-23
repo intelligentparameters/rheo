@@ -1,0 +1,27 @@
+# CQ7: For each model version, which parameters changed their estimate or assumption since the previous version, were added or were removed, and why? (base-case assignments)
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?version ?parameter ?before ?after ?rationale WHERE {
+  {
+    ?version rheo:1000015 ?previous .
+    ?a1 rheo:1000013 ?previous ; rheo:1000012 ?parameter . { ?a1 rheo:1000010 ?before } UNION { ?a1 rheo:1000011 ?before }
+    ?a2 rheo:1000013 ?version ; rheo:1000012 ?parameter .  { ?a2 rheo:1000010 ?after } UNION { ?a2 rheo:1000011 ?after }
+    FILTER (?before != ?after) ?a1 rheop:analysisLabel "base case" . ?a2 rheop:analysisLabel "base case" .
+    OPTIONAL { ?a2 rheop:rationale ?rationale }
+  } UNION {
+    ?version rheo:1000015 ?previous .
+    ?a2 rheo:1000013 ?version ; rheo:1000012 ?parameter . { ?a2 rheo:1000010 ?after } UNION { ?a2 rheo:1000011 ?after }
+    FILTER NOT EXISTS { ?a1 rheo:1000013 ?previous ; rheo:1000012 ?parameter }
+    BIND("(added)" AS ?before) ?a2 rheop:analysisLabel "base case" .
+    OPTIONAL { ?a2 rheop:rationale ?rationale }
+  } UNION {
+    ?version rheo:1000015 ?previous .
+    ?a1 rheo:1000013 ?previous ; rheo:1000012 ?parameter . { ?a1 rheo:1000010 ?before } UNION { ?a1 rheo:1000011 ?before }
+    FILTER NOT EXISTS { ?a2 rheo:1000013 ?version ; rheo:1000012 ?parameter }
+    BIND("(removed)" AS ?after) ?a1 rheop:analysisLabel "base case" .
+  }
+}
+ORDER BY ?version ?parameter

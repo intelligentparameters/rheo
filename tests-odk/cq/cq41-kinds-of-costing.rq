@@ -1,0 +1,13 @@
+# CQ41: Beyond unit cost valuation, which kinds of costing process produced which cost records, with what value and for which alternative?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?record ?kind ?value ?alternative WHERE {
+  ?process a ?kind ; obo:OBI_0000299 ?record . ?record obo:OBI_0001938/obo:OBI_0001937 ?value .
+  FILTER (?kind IN (rheo:0000151, rheo:0000178, rheo:0000153, rheo:0000154))
+  OPTIONAL { ?record rheo:1000103 ?alternative }
+}
+ORDER BY ?kind ?record

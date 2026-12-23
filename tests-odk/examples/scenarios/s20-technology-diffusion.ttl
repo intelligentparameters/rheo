@@ -1,0 +1,215 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:SCH_TRT a rheo:0000110 ;
+    rdfs:label "Treatment for moderate Merrow's disease (all versions)" .
+
+ex:TRT_v1 a rheo:0000065 ;
+    rdfs:label "Treatment for moderate Merrow's disease, version 1 (standard care only)" ;
+    rheo:1000080 ex:SCH_TRT .
+
+ex:TRT_v2 a rheo:0000065 ;
+    rdfs:label "Treatment for moderate Merrow's disease, version 2 (adds zelvatrine after its recommendation)" ;
+    rheo:1000080 ex:SCH_TRT .
+
+ex:TRT_SC a rheo:0000064 ;
+    rdfs:label "On standard care" ;
+    rheo:1000044 ex:TRT_v1, ex:TRT_v2 .
+
+ex:TRT_Z a rheo:0000064 ;
+    rdfs:label "On zelvatrine" ;
+    rheo:1000044 ex:TRT_v2 .
+
+ex:OBS_TRT_K01a a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v1 .
+
+ex:OBS_TRT_K01b a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2026-05-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:OBS_TRT_K01c a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2026-11-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_Z ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:TR_TRT_K01_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K01a ;
+    rheo:1000046 ex:OBS_TRT_K01b .
+
+ex:TR_TRT_K01_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K01b ;
+    rheo:1000046 ex:OBS_TRT_K01c .
+
+ex:OBS_TRT_K02a a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v1 .
+
+ex:OBS_TRT_K02b a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2026-05-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:OBS_TRT_K02c a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2026-11-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:TR_TRT_K02_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K02a ;
+    rheo:1000046 ex:OBS_TRT_K02b .
+
+ex:TR_TRT_K02_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K02b ;
+    rheo:1000046 ex:OBS_TRT_K02c .
+
+ex:OBS_TRT_K04a a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v1 .
+
+ex:OBS_TRT_K04b a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2026-05-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_Z ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:OBS_TRT_K04c a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2026-11-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_Z ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:TR_TRT_K04_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K04a ;
+    rheo:1000046 ex:OBS_TRT_K04b .
+
+ex:TR_TRT_K04_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K04b ;
+    rheo:1000046 ex:OBS_TRT_K04c .
+
+ex:OBS_TRT_K06a a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2025-10-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v1 .
+
+ex:OBS_TRT_K06b a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2026-05-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_SC ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:OBS_TRT_K06c a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2026-11-01"^^xsd:date ;
+    rheo:1000042 ex:TRT_Z ;
+    rheo:1000043 ex:TRT_v2 .
+
+ex:TR_TRT_K06_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K06a ;
+    rheo:1000046 ex:OBS_TRT_K06b .
+
+ex:TR_TRT_K06_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_TRT_K06b ;
+    rheo:1000046 ex:OBS_TRT_K06c .
+
+ex:ZEL_AVAIL a obo:COB_0000082 ;
+    rdfs:label "Zelvatrine becomes available to the commissioner's patients under the managed access agreement (fictional)" ;
+    obo:RO_0000057 ex:ORG_COMM .
+
+# The managed access agreement of scenario S1 opened treatment with zelvatrine to the commissioner's patients from 1 April 2026
+ex:PRA_net rheo:1000122 ex:TRT_Z ;
+    rheop:effectiveDate "2026-04-01"^^xsd:date ;
+    rheo:1000001 ex:P003 .
+
+ex:CRR_TRT a rheo:0000129 ;
+    rdfs:label "Treatment classification revised from version 1 to version 2: adds on zelvatrine (fictional)" ;
+    rheo:1000092 ex:TRT_v1 ;
+    rheo:1000093 ex:TRT_v2 ;
+    rheo:1000094 ex:TRT_Z .
+
+ex:ADOPTERS a rheo:0000064 ;
+    rdfs:label "Trust prescribing zelvatrine" .
+
+ex:GRP_ADOPTERS a rheo:0000118 ;
+    rdfs:label "Hospital trusts in state: trust prescribing zelvatrine (fictional)" ;
+    rheo:1000085 ex:ADOPTERS .
+
+ex:NONADOPTERS a rheo:0000064 ;
+    rdfs:label "Trust not yet prescribing zelvatrine" .
+
+ex:GRP_NONADOPTERS a rheo:0000118 ;
+    rdfs:label "Hospital trusts in state: trust not yet prescribing zelvatrine (fictional)" ;
+    rheo:1000085 ex:NONADOPTERS .
+
+ex:SM_AD0 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_ADOPTERS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:observationDate "2026-03-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_AD1 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_ADOPTERS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:observationDate "2026-06-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_AD2 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_ADOPTERS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 7.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:observationDate "2026-09-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_AD3 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_ADOPTERS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 9.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:observationDate "2026-12-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_AD1 a rheo:0000080 ;
+    rheo:1000051 ex:GRP_NONADOPTERS ;
+    rheo:1000052 ex:GRP_ADOPTERS ;
+    rheop:periodStart "2026-04-01"^^xsd:date ;
+    rheop:periodEnd "2026-06-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_AD2 a rheo:0000080 ;
+    rheo:1000051 ex:GRP_NONADOPTERS ;
+    rheo:1000052 ex:GRP_ADOPTERS ;
+    rheop:periodStart "2026-07-01"^^xsd:date ;
+    rheop:periodEnd "2026-09-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_AD3 a rheo:0000080 ;
+    rheo:1000051 ex:GRP_NONADOPTERS ;
+    rheo:1000052 ex:GRP_ADOPTERS ;
+    rheop:periodStart "2026-10-01"^^xsd:date ;
+    rheop:periodEnd "2026-12-31"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] ;
+    rheop:unitLabel "hospital trusts" ;
+    rheop:measurementBasis "observed" .

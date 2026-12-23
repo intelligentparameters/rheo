@@ -1,0 +1,14 @@
+# CQ9: Which estimates used by a model version apply to, or were measured in, a different population from the decision population?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?version ?estimate ?relation ?estimate_population ?decision_population WHERE {
+  ?assignment rheo:1000013 ?version ; rheo:1000010 ?estimate .
+  ?version rheo:1000014 ?model . ?model rheo:1000020 ?dp . ?dp rheo:1000022 ?decision_population .
+  { ?estimate rheo:1000001 ?estimate_population . BIND("applies to" AS ?relation) }
+  UNION
+  { ?estimate rheo:1000024 ?estimate_population . BIND("measured in" AS ?relation) }
+  FILTER (?estimate_population != ?decision_population)
+}
+ORDER BY ?version ?estimate ?relation

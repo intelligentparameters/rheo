@@ -1,0 +1,125 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:WF_WARD a rheo:0000097 ;
+    rdfs:label "Registered nurses of the medical ward, fictional hospital trust" .
+
+ex:SM_WF0 a rheo:0000079 ;
+    rheo:1000060 ex:WF_WARD ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 26.0 ] ;
+    rheop:unitLabel "nurses (headcount)" ;
+    rheop:observationDate "2025-03-31"^^xsd:date ;
+    rheop:measurementBasis "observed" ;
+    rheop:fullTimeEquivalent 24.0 .
+
+ex:SM_WF1 a rheo:0000079 ;
+    rheo:1000060 ex:WF_WARD ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 25.0 ] ;
+    rheop:unitLabel "nurses (headcount)" ;
+    rheop:observationDate "2025-06-30"^^xsd:date ;
+    rheop:measurementBasis "observed" ;
+    rheop:fullTimeEquivalent 23.0 .
+
+ex:FM_WF_in a rheo:0000080 ;
+    rheo:1000052 ex:WF_WARD ;
+    rheop:periodStart "2025-04-01"^^xsd:date ;
+    rheop:periodEnd "2025-06-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] ;
+    rheop:unitLabel "nurses (headcount)" ;
+    rheop:measurementBasis "observed" ;
+    rheop:flowReason "joined" ;
+    rheop:fullTimeEquivalent 2.0 .
+
+ex:FM_WF_out a rheo:0000080 ;
+    rheo:1000051 ex:WF_WARD ;
+    rheop:periodStart "2025-04-01"^^xsd:date ;
+    rheop:periodEnd "2025-06-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ;
+    rheop:unitLabel "nurses (headcount)" ;
+    rheop:measurementBasis "observed" ;
+    rheop:flowReason "left" ;
+    rheop:fullTimeEquivalent 3.0 .
+
+ex:CT_consultant_hour a rheo:0000123 ;
+    rdfs:label "Hour of consultant time (resource type, fictional)" .
+
+ex:CT_nurse_hour a rheo:0000123 ;
+    rdfs:label "Hour of registered nurse time (resource type, fictional)" .
+
+ex:PSP_NHS rheo:1000050 ex:CT_consultant_hour, ex:CT_nurse_hour .
+ex:PSP_SOC rheo:1000050 ex:CT_consultant_hour, ex:CT_nurse_hour .
+
+ex:UC_cons a rheo:0000014 ;
+    rdfs:label "Unit cost: hour of consultant time (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ;
+    rheop:unitLabel "GBP per hour" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_consultant_hour ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Staff table 1" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_cons .
+ex:UNC_UC_cons a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ] .
+
+ex:UC_nurse a rheo:0000014 ;
+    rdfs:label "Unit cost: hour of registered nurse time (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 45.0 ] ;
+    rheop:unitLabel "GBP per hour" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_nurse_hour ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Staff table 3" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_nurse .
+ex:UNC_UC_nurse a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4.0 ] ] .
+
+ex:OPC13 a rheo:0000048 ;
+    rdfs:label "Specialist clinic consultation for K05 (fictional)" ;
+    obo:RO_0000057 ex:K05 ;
+    obo:BFO_0000066 ex:SET_clinic .
+
+ex:RU_S13a a rheo:0000071 ;
+    rheo:1000041 ex:OPC13 ;
+    rheo:1000004 ex:CT_consultant_hour ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.5 ] ;
+    rheop:unitLabel "hours" ;
+    rheop:observationDate "2025-07-10"^^xsd:date .
+
+ex:CRN_RU_S13a a rheo:0000172 ;
+    rheo:1000047 ex:RU_S13a ;
+    rheo:1000048 ex:UC_cons ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 60.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:RU_S13b a rheo:0000071 ;
+    rheo:1000041 ex:OPC13 ;
+    rheo:1000004 ex:CT_nurse_hour ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.25 ] ;
+    rheop:unitLabel "hours" ;
+    rheop:observationDate "2025-07-10"^^xsd:date .
+
+ex:CRN_RU_S13b a rheo:0000172 ;
+    rheo:1000047 ex:RU_S13b ;
+    rheo:1000048 ex:UC_nurse ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11.25 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .

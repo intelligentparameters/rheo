@@ -1,0 +1,10 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# NEGATIVE TEST CASE FOR MEANING (fictional). 'Selects estimate' points at an assumption. The ontology says its target
+# is an estimate and that estimates and assumptions are disjoint, so reasoning must find a contradiction.
+ex:BAD08 a rheo:0000030 ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000010 ex:AS002 .

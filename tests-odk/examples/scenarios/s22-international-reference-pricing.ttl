@@ -1,0 +1,224 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:S018 a rheo:0000022 ;
+    rdfs:label "World Bank, World Development Indicators: GDP per capita, PPP (current international $), NY.GDP.PCAP.PP.CD" ;
+    dcterms:bibliographicCitation "World Bank. World Development Indicators, series NY.GDP.PCAP.PP.CD, 2024 values (WDI updated 13 July 2026; retrieved 8 October 2026)." ;
+    dcterms:issued "2026-07-13"^^xsd:date .
+
+ex:IRP1 a rheo:0000120 ;
+    rdfs:label "Reference pricing rule: second-lowest GDP (PPP)-adjusted net price across the G7 other than the US, Denmark and Switzerland (fictional example of a most-favoured-nation benchmark)" ;
+    rheo:1000057 ex:ORG_COMM ;
+    rheo:1000089 ex:CTY_GB, ex:CTY_FR, ex:CTY_DE, ex:CTY_IT, ex:CTY_CA, ex:CTY_JP, ex:CTY_DK, ex:CTY_CH ;
+    rheop:benchmarkRank 2.0 .
+
+ex:CTY_US a rheo:0000116 ;
+    rdfs:label "United States (country)" ;
+    rheop:jurisdictionCode "US" .
+
+ex:GDP_US a rheo:0000119 ;
+    rheo:1000040 ex:CTY_US ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 86169.66 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:CTY_GB a rheo:0000116 ;
+    rdfs:label "United Kingdom (country)" ;
+    rheop:jurisdictionCode "GB" .
+
+ex:GDP_GB a rheo:0000119 ;
+    rheo:1000040 ex:CTY_GB ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 62839.47 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_GB a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in United Kingdom (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1170.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "GB" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_FR a rheo:0000116 ;
+    rdfs:label "France (country)" ;
+    rheop:jurisdictionCode "FR" .
+
+ex:GDP_FR a rheo:0000119 ;
+    rheo:1000040 ex:CTY_FR ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 62524.54 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_FR a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in France (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1056.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "FR" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_DE a rheo:0000116 ;
+    rdfs:label "Germany (country)" ;
+    rheop:jurisdictionCode "DE" .
+
+ex:GDP_DE a rheo:0000119 ;
+    rheo:1000040 ex:CTY_DE ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 73957.0 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_DE a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Germany (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1632.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "DE" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_IT a rheo:0000116 ;
+    rdfs:label "Italy (country)" ;
+    rheop:jurisdictionCode "IT" .
+
+ex:GDP_IT a rheo:0000119 ;
+    rheo:1000040 ex:CTY_IT ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 62292.9 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_IT a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Italy (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1008.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "IT" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_CA a rheo:0000116 ;
+    rdfs:label "Canada (country)" ;
+    rheop:jurisdictionCode "CA" .
+
+ex:GDP_CA a rheo:0000119 ;
+    rheo:1000040 ex:CTY_CA ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 65482.95 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_CA a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Canada (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1440.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "CA" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_JP a rheo:0000116 ;
+    rdfs:label "Japan (country)" ;
+    rheop:jurisdictionCode "JP" .
+
+ex:GDP_JP a rheo:0000119 ;
+    rheo:1000040 ex:CTY_JP ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 54156.27 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_JP a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Japan (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1200.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "JP" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_DK a rheo:0000116 ;
+    rdfs:label "Denmark (country)" ;
+    rheop:jurisdictionCode "DK" .
+
+ex:GDP_DK a rheo:0000119 ;
+    rheo:1000040 ex:CTY_DK ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 80937.8 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_DK a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Denmark (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1296.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "DK" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .
+
+ex:CTY_CH a rheo:0000116 ;
+    rdfs:label "Switzerland (country)" ;
+    rheop:jurisdictionCode "CH" .
+
+ex:GDP_CH a rheo:0000119 ;
+    rheo:1000040 ex:CTY_CH ;
+    rheop:measuredQuantity "GDP per capita, PPP" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 97467.74 ] ;
+    rheop:unitLabel "current international dollars" ;
+    rheop:periodStart "2024-01-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date ;
+    rheo:1000025 ex:S018 .
+
+ex:PRI_CH a rheo:0000174 ;
+    rdfs:label "Net price of zelvatrine in Switzerland (fictional, confidential)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1584.0 ] ;
+    rheop:unitLabel "USD per 28-day pack" ;
+    rheop:currencyCode "USD" ;
+    rheop:jurisdictionCode "CH" ;
+    rheop:periodStart "2026-01-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean .

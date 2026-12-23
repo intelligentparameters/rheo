@@ -1,0 +1,20 @@
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+## Declarations and labels of the IAO annotation properties that the lean core uses, merged into rheo-core.owl (audit
+## round 2, A3), as the synonym type declaration is. Labels copied from the committed IAO import module.
+Ontology(<http://purl.obolibrary.org/obo/rheo/rheo-annotation-property-labels.owl>
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000112>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000112> "example of usage"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000115> "definition"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000116>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000116> "editor note"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000117>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000117> "term editor"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000118>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000118> "alternative label"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000119>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000119> "definition source"@en)
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000233>))
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000233> "term tracker item"@en)
+)

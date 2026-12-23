@@ -1,0 +1,169 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# POSITIVE TEST CASES (fictional). Legitimate records that an over-strict design would wrongly reject. run_demo.py
+# checks that the record rules accept every one, and that reasoning over them finds no contradiction.
+
+# OK01: a value written as a whole number
+ex:OK01 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3250 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2023" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C003 .
+# OK02: a negative incremental cost (a cost offset)
+ex:OK02 a rheo:0000013 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -1200.0 ] ; rheop:unitLabel "GBP per patient" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S006 ; rheop:sourceLocation "Table 6" ; rheop:estimationMethod "Difference in mean admission costs between arms" ; rheo:1000006 ex:UNC_C004 .
+# OK03: a direct (time trade-off) utility, which has no value set
+ex:OK03 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.61 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_progressed ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "time trade-off" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 7" ; rheop:estimationMethod "Mean TTO value" ; rheo:1000006 ex:UNC_U020 .
+# OK04: a multinational estimate with several jurisdiction codes
+ex:OK04 a rheo:0000018 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.74 ] ; rheop:unitLabel "hazard ratio" ; rheo:1000003 ex:ET_progression ; rheo:1000001 ex:P003 ;
+    rheop:jurisdictionCode "DE", "FR", "GB" ; rheo:1000025 ex:S006 ; rheop:sourceLocation "Figure 3" ; rheop:estimationMethod "Cox model, per-protocol" ; rheo:1000006 ex:UNC_HR001 .
+# OK05: an assumption with an event type, a time interval and a range for sensitivity analysis
+ex:OK05 a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.05 ] ; rheop:unitLabel "probability per year" ; rheop:timeInterval "P1Y"^^xsd:duration ; rheo:1000003 ex:ET_progression ;
+    rheo:1000006 ex:UNC_OK05 ; rheop:rationale "Clinical opinion; varied from 0.02 to 0.10 in one-way sensitivity analysis." .
+ex:UNC_OK05 a rheo:0000019 ; rheop:lowerLimit 0.02 ; rheop:upperLimit 0.10 ; rheop:intervalLevel 0.95 .
+# OK06: a probability per event (per procedure), with no time interval
+ex:OK06 a rheo:0000016 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.015 ] ; rheop:unitLabel "probability per procedure" ; rheop:probabilityBasis "per event" ; rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 8" ; rheop:estimationMethod "Proportion of procedures" .
+# OK07: a utility worse than dead
+ex:OK07 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -0.2 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_progressed ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 9" ; rheop:estimationMethod "Mean in severe subgroup" .
+# OK09: a value not reported in the source, kept distinct from zero
+ex:OK09 a rheo:0000015 ; rheop:missingnessReason "not reported" ; rheop:unitLabel "bed days per admission" ; rheo:1000004 ex:CT_admission ;
+    rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 4" ; rheop:estimationMethod "Not reported by the authors" .
+# OK10: a utility valued directly, method written as an abbreviation
+ex:OK10 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.64 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_progressed ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "TTO" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 7" ; rheop:estimationMethod "Mean TTO value" .
+# OK11: an estimate calculated from a dataset rather than a document
+ex:DS001 a rheo:0000035 ; rdfs:label "ZEL-2 patient-level dataset (fictional)" .
+ex:OK11 a rheo:0000015 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.8 ] ; rheop:unitLabel "admissions per patient-year" ; rheo:1000004 ex:CT_admission ; rheop:timeInterval "P1Y"^^xsd:duration ;
+    rheo:1000001 ex:P003 ; rheop:jurisdictionCode "INT" ; rheo:1000025 ex:DS001 ; rheop:sourceLocation "Admissions table" ; rheop:estimationMethod "Poisson regression" .
+# OK12: a decision problem with a lifetime horizon
+ex:OK12 a rheo:0000025 ; rheo:1000022 ex:P003 ; rheo:1000021 ex:I001 ; rheo:1000023 ex:I002 ; rheop:perspectiveLabel "Payer" ; rheo:1000049 ex:PSP_NHS ; rheop:timeHorizon "Lifetime" .
+# OK13: an assumption that supersedes an earlier assumption
+ex:OK13 a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.48 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000027 ex:AS002 ;
+    rheop:rationale "Clinical advisers revised the value." .
+# OK08: a cost in a financial year
+ex:OK08 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3330.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2023/24" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C004 .
+
+# ---------- RHEO 0.2 legitimate edge cases
+# OK20: a resource use of zero (a planned dispensing that did not need any packs)
+ex:OK20 a rheo:0000071 ; rheo:1000041 ex:DSP03 ; rheo:1000004 ex:CT_zelpack ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ; rheop:unitLabel "28-day packs" .
+# OK21: a payment of zero made out of pocket, with no tariff
+ex:OK21 a rheo:0000077 ; rheo:1000053 ex:HH1 ; rheo:1000054 ex:ORG_CLINIC_XA ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ; rheop:currencyCode "XTS" ; rheop:observationDate "2025-09-01"^^xsd:date ; rheo:1000041 ex:OOP_OK21 .
+ex:OOP_OK21 a rheo:0000160 ; rdfs:label "Out-of-pocket payment of zero (fictional edge case)" .
+# OK22: a refund (negative payment)
+ex:OK22 a rheo:0000077 ; rheo:1000053 ex:ORG_TRUST ; rheo:1000054 ex:ORG_COMM ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -150.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-09-01"^^xsd:date ; rheo:1000056 ex:MECH_CASE .
+# OK23: a lost-to-follow-up observation (missing, with a reason)
+ex:OK23 a rheo:0000066 ; rheo:1000040 ex:K06 ; rheop:observationDate "2026-07-15"^^xsd:date ; rheo:1000043 ex:MD_v2 ; rheop:missingnessReason "not reported" .
+# OK24: weekly flows inside a month balance the monthly counts (flows need not end on the count date)
+ex:Z_GRP24 a rheo:0000118 ; rdfs:label "People on a fictional clinic list (OK24)" .
+ex:Z_SM24 a rheo:0000079 ; rheo:1000060 ex:Z_GRP24 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ; rheop:observationDate "2025-01-31"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:OK24 a rheo:0000079 ; rheo:1000060 ex:Z_GRP24 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 14.0 ] ; rheop:observationDate "2025-02-28"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:Z_FM24_1 a rheo:0000080 ; rheo:1000052 ex:Z_GRP24 ; rheop:flowReason "joined" ; rheop:periodStart "2025-02-01"^^xsd:date ; rheop:periodEnd "2025-02-07"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:measurementBasis "observed" .
+ex:Z_FM24_2 a rheo:0000080 ; rheo:1000052 ex:Z_GRP24 ; rheop:flowReason "joined" ; rheop:periodStart "2025-02-08"^^xsd:date ; rheop:periodEnd "2025-02-14"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:measurementBasis "observed" .
+ex:Z_FM24_3 a rheo:0000080 ; rheo:1000052 ex:Z_GRP24 ; rheop:flowReason "joined" ; rheop:periodStart "2025-02-15"^^xsd:date ; rheop:periodEnd "2025-02-21"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:measurementBasis "observed" .
+ex:Z_FM24_4 a rheo:0000080 ; rheo:1000052 ex:Z_GRP24 ; rheop:flowReason "joined" ; rheop:periodStart "2025-02-22"^^xsd:date ; rheop:periodEnd "2025-02-28"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:measurementBasis "observed" .
+# A third version of the disease classification (edge cases only): severe split again, and mild and severe merged
+ex:MD_v3 a rheo:0000065 ; rdfs:label "Merrow's disease state classification, version 3 (fictional edge case)" ; rheo:1000080 ex:SCH_MD .
+ex:MDS_stable rheo:1000044 ex:MD_v3 .
+ex:MDS_severe_a a rheo:0000064 ; rdfs:label "Progressed disease, severe, grade A" ; rheo:1000044 ex:MD_v3 ; rheo:1000081 ex:MDS_severe .
+ex:MDS_prog3 a rheo:0000064 ; rdfs:label "Progressed disease (version 3, mild and severe merged)" ; rheo:1000044 ex:MD_v3 ; rheo:1000087 ex:MDS_mild, ex:MDS_severe .
+ex:Z1 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z1 (edge case)" .
+ex:Z2 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z2 (edge case)" .
+ex:Z3 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z3 (edge case)" .
+ex:Z4 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z4 (edge case)" .
+# OK25: progressed (v1) to severe grade A (v3), which refines severe (v2), which refines progressed (v1): replacement
+ex:Z_O25a a rheo:0000066 ; rheo:1000040 ex:Z1 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 .
+ex:Z_O25b a rheo:0000066 ; rheo:1000040 ex:Z1 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_severe_a ; rheo:1000043 ex:MD_v3 .
+ex:OK25 a rheo:0000067 ; rheo:1000045 ex:Z_O25a ; rheo:1000046 ex:Z_O25b .
+# OK26: mild (v2) to the merged progressed state (v3): replacement
+ex:Z_O26a a rheo:0000066 ; rheo:1000040 ex:Z2 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_mild ; rheo:1000043 ex:MD_v2 .
+ex:Z_O26b a rheo:0000066 ; rheo:1000040 ex:Z2 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_prog3 ; rheo:1000043 ex:MD_v3 .
+ex:OK26 a rheo:0000067 ; rheo:1000045 ex:Z_O26a ; rheo:1000046 ex:Z_O26b .
+# OK27: stable (v2) to the merged progressed state (v3): novation
+ex:Z_O27a a rheo:0000066 ; rheo:1000040 ex:Z3 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v2 .
+ex:Z_O27b a rheo:0000066 ; rheo:1000040 ex:Z3 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_prog3 ; rheo:1000043 ex:MD_v3 .
+ex:OK27 a rheo:0000067 ; rheo:1000045 ex:Z_O27a ; rheo:1000046 ex:Z_O27b .
+# OK28: progressed (v1) and severe (v2) recorded on the same date: they correspond (severe refines progressed)
+ex:OK28 a rheo:0000066 ; rheo:1000040 ex:Z4 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 .
+ex:Z_O28b a rheo:0000066 ; rheo:1000040 ex:Z4 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_severe ; rheo:1000043 ex:MD_v2 .
+# OK29: mild (v2), then progressed recorded under the older v1 by a second source: replacement (mild refines progressed)
+ex:Z7 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z7 (edge case)" .
+ex:Z_O29a a rheo:0000066 ; rheo:1000040 ex:Z7 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_mild ; rheo:1000043 ex:MD_v2 .
+ex:Z_O29b a rheo:0000066 ; rheo:1000040 ex:Z7 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 .
+ex:OK29 a rheo:0000067 ; rheo:1000045 ex:Z_O29a ; rheo:1000046 ex:Z_O29b .
+
+# A fictional frailty classification whose version 2 adds 'pre-frail' (used by OK30 and by BAD84)
+ex:SCH_FRA a rheo:0000110 ; rdfs:label "Frailty status (fictional, all versions)" .
+ex:FRA_v1 a rheo:0000065 ; rdfs:label "Frailty status, version 1 (not frail, frail)" ; rheo:1000080 ex:SCH_FRA .
+ex:FRA_v2 a rheo:0000065 ; rdfs:label "Frailty status, version 2 (adds pre-frail)" ; rheo:1000080 ex:SCH_FRA .
+ex:FRA_N a rheo:0000064 ; rdfs:label "Not frail" ; rheo:1000044 ex:FRA_v1, ex:FRA_v2 .
+ex:FRA_F a rheo:0000064 ; rdfs:label "Frail" ; rheo:1000044 ex:FRA_v1, ex:FRA_v2 .
+ex:FRA_P a rheo:0000064 ; rdfs:label "Pre-frail" ; rheo:1000044 ex:FRA_v2 .
+ex:CRR_FRA a rheo:0000129 ; rheo:1000092 ex:FRA_v1 ; rheo:1000093 ex:FRA_v2 ; rheo:1000094 ex:FRA_P .
+ex:Z10 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z10 (test case)" .
+
+# ---------- 0.3.0 legitimate edge cases
+ex:Z11 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z11 (edge case)" .
+ex:Z12 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z12 (edge case)" .
+ex:Z13 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z13 (edge case)" .
+# OK30: not frail (v1), then pre-frail (v2), with only the classification revision recorded: RNI leaves it unclassified
+# (a warning, not a rejection), because a new category is not by itself a new possibility
+ex:Z_O30a a rheo:0000066 ; rheo:1000040 ex:Z11 ; rheop:observationDate "2024-05-01"^^xsd:date ; rheo:1000042 ex:FRA_N ; rheo:1000043 ex:FRA_v1 .
+ex:Z_O30b a rheo:0000066 ; rheo:1000040 ex:Z11 ; rheop:observationDate "2025-05-01"^^xsd:date ; rheo:1000042 ex:FRA_P ; rheo:1000043 ex:FRA_v2 .
+ex:OK30 a rheo:0000067 ; rheo:1000045 ex:Z_O30a ; rheo:1000046 ex:Z_O30b .
+# OK31: stable, then progressed, but a re-reading shows the progression was already there at the first visit: a change in
+# knowledge, not in the person; RNI leaves it unclassified (a warning)
+ex:Z_O31a a rheo:0000066 ; rheo:1000040 ex:Z12 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v1 .
+ex:Z_O31b a rheo:0000066 ; rheo:1000040 ex:Z12 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2025-03-02T14:00:00Z"^^xsd:dateTime .
+ex:KC_Z12 a rheo:0000130 ; rdfs:label "Re-reading of Z12's 2024 scan shows progression was already present (fictional)" ; rheo:1000095 ex:Z_O31b .
+ex:OK31 a rheo:0000067 ; rheo:1000045 ex:Z_O31a ; rheo:1000046 ex:Z_O31b .
+# OK32: the treatment classification (version 2) already lists 'on zelvatrine' before zelvatrine is available; Z13 moves onto it
+# after it becomes available (1 April 2026): an innovation within one version, because the possibility opened between the observations
+ex:Z_O32a a rheo:0000066 ; rheo:1000040 ex:Z13 ; rheop:observationDate "2026-03-01"^^xsd:date ; rheo:1000042 ex:TRT_SC ; rheo:1000043 ex:TRT_v2 .
+ex:Z_O32b a rheo:0000066 ; rheo:1000040 ex:Z13 ; rheop:observationDate "2026-04-15"^^xsd:date ; rheo:1000042 ex:TRT_Z ; rheo:1000043 ex:TRT_v2 .
+ex:OK32 a rheo:0000067 ; rheo:1000045 ex:Z_O32a ; rheo:1000046 ex:Z_O32b .
+# OK33: a reviewed (not approved) estimate with its reviewer and review date
+ex:OK33 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000004 ex:CT_admission ;
+    rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C004 ;
+    rheop:recordStatus "reviewed" ; rheo:1000099 ex:REV1 ; rheop:reviewDate "2026-01-05"^^xsd:date .
+# OK34: a leap day is a valid date
+ex:OK34 a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2024-02-29"^^xsd:date ; rheo:1000056 ex:MECH_FFS .
+# OK35: an assignment that belongs to two analyses, each stated
+ex:OK35 a rheo:0000030 ; rheop:analysisLabel "base case", "scenario 1" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_effect_duration ; rheo:1000011 ex:AS001 ;
+    rheop:rationale "Used in the base case and in scenario 1." .
+# ---------- 0.3.0 after reviews A and B
+# OK36: version 2.0 also had a scenario assignment for the stable utility with a different estimate; version 3.0's base-case
+# 'Unchanged.' (A021) compares only with the base case and is accepted
+ex:OK36 a rheo:0000030 ; rheop:analysisLabel "scenario 1" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U011 ;
+    rheop:rationale "Cohort value tested as a scenario." .
+# OK37: dead (version 2) and then 'dead, cardiovascular cause' (version 3), which refines dead: not a transition out of an absorbing state
+ex:MDS_dead_cv a rheo:0000064 ; rdfs:label "Dead, cardiovascular cause" ; rheo:1000044 ex:MD_v3 ; rheo:1000081 ex:MDS_dead .
+ex:Z17 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z17 (edge case)" .
+ex:Z_O37a a rheo:0000066 ; rheo:1000040 ex:Z17 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_dead ; rheo:1000043 ex:MD_v2 .
+ex:Z_O37b a rheo:0000066 ; rheo:1000040 ex:Z17 ; rheop:observationDate "2025-06-01"^^xsd:date ; rheo:1000042 ex:MDS_dead_cv ; rheo:1000043 ex:MD_v3 .
+ex:OK37 a rheo:0000067 ; rheo:1000045 ex:Z_O37a ; rheo:1000046 ex:Z_O37b .
+# OK38 and OK39: zelvatrine opened early in area N1 only (1 January 2026). Z18 lives in N1 and moves onto it in January:
+# innovation. Z19 lives elsewhere and moves onto it before the national opening of 1 April 2026: unclassified, entered
+# before the recorded opening (a warning)
+ex:PCH_N1 a rheo:0000109 ; rdfs:label "Local funding rule making zelvatrine available early in small area N1 (fictional)" ; rheo:1000122 ex:TRT_Z ; rheop:effectiveDate "2026-01-01"^^xsd:date ;
+    rheo:1000123 ex:AREA_N1 ; rheo:1000001 ex:P003 ; rheo:1000057 ex:ORG_COMM ; rheo:1000076 rheo:0000108 .
+ex:Z18 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z18 (edge case)" ; obo:RO_0001025 ex:AREA_N1 .
+ex:Z19 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z19 (edge case)" ; obo:RO_0001025 ex:AREA_S5 .
+ex:Z_O38a a rheo:0000066 ; rheo:1000040 ex:Z18 ; rheop:observationDate "2025-12-01"^^xsd:date ; rheo:1000042 ex:TRT_SC ; rheo:1000043 ex:TRT_v2 .
+ex:Z_O38b a rheo:0000066 ; rheo:1000040 ex:Z18 ; rheop:observationDate "2026-02-01"^^xsd:date ; rheo:1000042 ex:TRT_Z ; rheo:1000043 ex:TRT_v2 .
+ex:OK38 a rheo:0000067 ; rheo:1000045 ex:Z_O38a ; rheo:1000046 ex:Z_O38b .
+ex:Z_O39a a rheo:0000066 ; rheo:1000040 ex:Z19 ; rheop:observationDate "2025-12-01"^^xsd:date ; rheo:1000042 ex:TRT_SC ; rheo:1000043 ex:TRT_v2 .
+ex:Z_O39b a rheo:0000066 ; rheo:1000040 ex:Z19 ; rheop:observationDate "2026-02-01"^^xsd:date ; rheo:1000042 ex:TRT_Z ; rheo:1000043 ex:TRT_v2 .
+ex:OK39 a rheo:0000067 ; rheo:1000045 ex:Z_O39a ; rheo:1000046 ex:Z_O39b .
+# OK40: maintenance therapy that started before and continues after both observations still counts (its period overlaps them)
+ex:MAINT_K02 a obo:OGMS_0000096 ; rdfs:label "Long-term maintenance treatment of K02 (fictional)" ; obo:RO_0000057 ex:K02 ; rheop:periodStart "2023-06-01"^^xsd:date .
+ex:OK40 a rheo:0000067 ; rheo:1000045 ex:OBS_K02b ; rheo:1000046 ex:OBS_K02c ; rheo:1000110 ex:MAINT_K02 .
+# OK41: a health opportunity cost in QALYs, with no currency
+ex:OK41 a rheo:0000156 ; rheo:1000107 ex:CT_elective ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.05 ] ; rheop:unitLabel "QALYs" ; rheop:estimationMethod "One postponed patient (fictional)" .

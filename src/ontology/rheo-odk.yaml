@@ -1,0 +1,215 @@
+# ODK project configuration for RHEO (Real Health Economics Ontology), prepared from release 0.5.0.
+# ODK image: obolibrary/odkfull:v1.6.1. Every choice is explained in ODK-SETUP-NOTES.md (section "Configuration choices").
+id: rheo
+title: "Real Health Economics Ontology"
+description: >-
+  RHEO represents what is counted, valued and modelled when health and social care are costed and economically
+  evaluated. It covers the care processes and resources that are counted, with the roles, settings and workforce
+  involved, resource use, costing, prices, payment mechanisms and payments, the directives that decide what is paid
+  for, the records of health states, transitions and outcome valuation, and the chain of provenance from records
+  through estimates and modelling assumptions to the parameters, runs and results of economic models.
+license: https://creativecommons.org/licenses/by/4.0/
+uribase: http://purl.obolibrary.org/obo
+repo: rheo
+github_org: intelligentparameters   # repository https://github.com/intelligentparameters/rheo (decision of the curators, 21 November 2026)
+git_main_branch: main
+creators:
+  - https://orcid.org/0000-0001-9502-4678
+  - https://orcid.org/0009-0006-0231-3731
+
+edit_format: owl                 # src/ontology/rheo-edit.owl in OWL functional syntax
+import_component_format: ofn
+namespaces:
+  - http://purl.obolibrary.org/obo/RHEO_
+release_artefacts:
+  - base
+  - full
+  - custom-rheo-core   # the lean core (rheo-core-terms.txt, 149 terms since audit round 2), rule in src/ontology/rheo.Makefile
+  - custom-rheo-rni    # the RNI typology as its own product, importing rheo.owl (audit round 2, F15), rule in rheo.Makefile
+primary_release: full
+export_formats:
+  - owl
+  - obo
+  - json
+reasoner: ELK
+release_use_reasoner: true
+allow_equivalents: asserted-only
+robot_java_args: '-Xmx6G'
+# relax only equivalence axioms (phase 2): with --include-subclass-of true, ROBOT 1.9.10 relax turned
+# 'model result SubClassOf produced by run max 1' into 'SubClassOf produced by run some Thing', which is not entailed.
+robot_relax_options: '--include-subclass-of false'
+ci:
+  - github_actions
+workflows:
+  - docs
+  - qc
+documentation:
+  documentation_system: mkdocs
+release_diff: false
+create_obo_metadata: true
+use_edit_file_imports: true
+manage_import_declarations: true
+use_mappings: true             # needed in 1.6.1 for the SSSOM rules (MAPPINGDIR, validate_mappings) to be generated
+
+robot_report:
+  use_labels: true
+  fail_on: ERROR
+  custom_profile: false
+  use_base_iris: true
+  report_on:
+    - edit
+  ensure_owl2dl_profile: true
+  release_reports: false
+  custom_sparql_checks:
+    - owldef-self-reference
+    - iri-range
+    - label-with-iri
+    - multiple-replaced_by
+    - dc-properties
+    # illegal-date: added in audit round 1, after dcterms:created in the header was typed xsd:date (audit L3).
+    - illegal-date
+    # RHEO's own check (audit L14): a RHEO class with more than one asserted named parent must be listed in
+    # src/ontology/multiple-parents.tsv; the allowed classes are listed in the query itself.
+    - rheo-multiple-parents
+  custom_sparql_exports:
+    - basic-report
+    - class-count-by-prefix
+    - edges
+    - xrefs
+    - obsoletes
+    - synonyms
+  sparql_test_on:
+    - edit
+
+import_group:
+  module_type: slme
+  module_type_slme: BOT
+  slme_individuals: exclude   # as the 0.5.0 BOT extracts (--individuals exclude)
+  # scan_signature false (phase 2): seeds come from the *_terms.txt lists only, as in 0.5.0. With true, every term of
+  # the edit file seeded every module and pulled hundreds of defined classes into OBI, OMRSE and VO.
+  scan_signature: false
+  strip_annotation_properties: true
+  # The annotation properties RHEO itself uses, so that the modules keep these annotations of the imported terms.
+  annotation_properties:
+    - rdfs:label
+    - IAO:0000115
+    - OMO:0002000
+    - IAO:0000112
+    - IAO:0000116
+    - IAO:0000117
+    - IAO:0000118
+    - IAO:0000119
+    - IAO:0000231
+    - IAO:0100001
+    - oboInOwl:hasExactSynonym
+    - oboInOwl:hasRelatedSynonym
+    - rdfs:comment
+    # kept so that annotated definitions and synonyms survive: removing an annotation property also removes every
+    # assertion it annotates (phase 2 found TRANS_0000000 had lost its definition this way)
+    - oboInOwl:hasDbXref
+    - oboInOwl:hasSynonymType
+  mirror_max_time_download: 600
+  release_imports: false
+  products:
+    # OMO, the OBO Metadata Ontology (decided 20 November 2026). Since audit round 1 (21 November 2026) an SLME BOT
+    # module seeded by imports/omo_terms.txt from the pinned release 2026-09-25, not the whole file.
+    - id: omo
+      mirror_from: http://purl.obolibrary.org/obo/omo/releases/2026-09-25/omo.owl
+      module_type: slme
+    # BFO 2020 core, every class, and only BFO_0000055 and BFO_0000066 of its 40 object properties.
+    # module_type custom: the rule is in src/ontology/rheo.Makefile (robot remove of imports/bfo_remove_terms.txt).
+    - id: bfo
+      mirror_from: http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl
+      module_type: custom
+      base_iris:
+        - http://purl.obolibrary.org/obo/BFO_
+    # RO: SLME BOT from a base-filtered mirror. RO owns the BFO-numbered relations part of, has part, preceded by, precedes.
+    - id: ro
+      mirror_from: http://purl.obolibrary.org/obo/ro/releases/2026-09-04/ro.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/RO_
+        - http://purl.obolibrary.org/obo/BFO_0000050
+        - http://purl.obolibrary.org/obo/BFO_0000051
+        - http://purl.obolibrary.org/obo/BFO_0000062
+        - http://purl.obolibrary.org/obo/BFO_0000063
+        - http://purl.obolibrary.org/obo/BFO_0000054
+    - id: iao
+      mirror_from: http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/IAO_
+    - id: obi
+      mirror_from: http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/OBI_
+    # STATO: custom rule in rheo.Makefile (SLME BOT, then STATO_0000115, STATO_0000101, STATO_0000259 removed and the
+    # obsolete OBI terms renamed to their OBI replacements).
+    - id: stato
+      mirror_from: http://purl.obolibrary.org/obo/stato/releases/2026-04-20/stato.owl
+      mirror_type: base
+      module_type: custom
+      base_iris:
+        - http://purl.obolibrary.org/obo/STATO_
+    - id: omrse
+      mirror_from: http://purl.obolibrary.org/obo/omrse/releases/2026-09-03/omrse.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/OMRSE_
+    # OGMS 2021-08-19: custom rule in rheo.Makefile (SLME BOT, obsolete OBI terms renamed to their OBI replacements).
+    - id: ogms
+      mirror_from: http://purl.obolibrary.org/obo/ogms/2021-08-19/ogms.owl
+      mirror_type: base
+      module_type: custom
+      base_iris:
+        - http://purl.obolibrary.org/obo/OGMS_
+    # COB: the dated release PURL (cob/releases/2025-12-15) does not resolve and the repository has no tag for that
+    # release, so the file is pinned to the commit that published it (versionIRI .../cob/releases/2025-12-15/cob.owl,
+    # SHA-256 in imports/SOURCES.tsv, the same file the unversioned cob.owl PURL served for 0.5.0).
+    - id: cob
+      mirror_from: https://raw.githubusercontent.com/OBOFoundry/COB/ee7ce04dc88ab52e8779c2db270956756405d30b/cob.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/COB_
+    # PDRO 2026-06-09 (audit round 2, F6): drug dispensing process (PDRO_0000100), which replaces the obsolete RHEO
+    # medicine dispensing. Custom rule in rheo.Makefile, copied from the OGMS rule (OBI_0000011 renamed to COB_0000035).
+    # The committed module was written by hand from the EBI OLS4 record of 22 November 2026, because the PDRO file was
+    # not downloaded in the fix run. Rebuild it from the pinned file when the mirror is refreshed.
+    - id: pdro
+      mirror_from: http://purl.obolibrary.org/obo/pdro/2026-06-09/pdro.owl
+      mirror_type: base
+      module_type: custom
+      base_iris:
+        - http://purl.obolibrary.org/obo/PDRO_
+    - id: trans
+      mirror_from: http://purl.obolibrary.org/obo/trans/releases/2026-03-13/trans.owl
+      mirror_type: base
+      base_iris:
+        - http://purl.obolibrary.org/obo/TRANS_
+    # NCBITaxon replaces the release's MIREOT extract with an ODK minimal module (seed terms only, no hierarchy).
+    # VO was dropped in audit round 2 (A5): its one seed term, vaccination (VO_0000002), was used in no RHEO axiom.
+    - id: ncbitaxon
+      mirror_from: https://github.com/obophenotype/ncbitaxon/releases/download/v2026-11-09/taxslim.owl
+      module_type: minimal
+      annotation_properties:
+        - rdfs:label
+      base_iris:
+        - http://purl.obolibrary.org/obo/NCBITaxon_
+
+components:
+  products:
+    # rheo-rni.owl left the components in audit round 2 (F15). It is built from src/ontology/rheo-rni-edit.owl as the
+    # custom release artefact rheo-rni and imports the main release; with manage_import_declarations a listed component
+    # would be imported back into the edit file.
+    - filename: rheo-uncertainty.owl
+
+sssom_mappingset_group:
+  release_mappings: true
+  products:
+    - id: rheo-heo
+      description: RHEO terms to Health Economics Ontology (HEO) concepts
+      maintenance: manual
+    - id: rheo-obo
+      description: RHEO terms to terms of OBO library ontologies and NCIT
+      maintenance: manual

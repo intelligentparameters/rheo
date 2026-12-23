@@ -1,0 +1,13 @@
+# CQ8: Which estimates or assumptions used in the latest model version have no uncertainty recorded (so cannot enter a probabilistic analysis)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?version ?basis ?parameter WHERE {
+  ?version a rheo:0000028 .
+  FILTER NOT EXISTS { ?newer rheo:1000015 ?version }
+  ?assignment rheo:1000013 ?version ; rheo:1000012 ?parameter .
+  { ?assignment rheo:1000010 ?basis } UNION { ?assignment rheo:1000011 ?basis }
+  FILTER NOT EXISTS { ?basis rheo:1000006 ?u }
+}
+ORDER BY ?basis

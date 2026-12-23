@@ -1,0 +1,109 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:ORG_DONOR a obo:OBI_0000245 ;
+    rdfs:label "Fictional global health fund" .
+
+ex:ORG_MOH_XA a obo:OBI_0000245 ;
+    rdfs:label "Fictional Ministry of Health, country XA" .
+
+ex:ORG_NGO_XA a obo:OBI_0000245 ;
+    rdfs:label "Fictional implementing partner, country XA" .
+
+ex:MECH_GRANT a rheo:0000173 ;
+    rdfs:label "Grant (fictional example)" .
+
+ex:PRG1 a rheo:0000096 ;
+    rdfs:label "Insecticide-treated bed net distribution, districts A, country XA, 2025 (fictional)" ;
+    obo:RO_0000057 ex:ORG_NGO_XA .
+
+ex:POPG_A a rheo:0000004 ;
+    rdfs:label "Residents of programme districts A, country XA (fictional)" ;
+    rheop:populationCriteria "All residents of districts A (100,000 people), 2025." .
+
+ex:POPG_B a rheo:0000004 ;
+    rdfs:label "Residents of comparison districts B, country XA (fictional)" ;
+    rheop:populationCriteria "All residents of comparison districts B (100,000 people), 2025." .
+
+ex:S016 a rheo:0000022 ;
+    rdfs:label "Fictional malaria burden survey, country XA, 2025" ;
+    dcterms:bibliographicCitation "Fictional Survey Unit. Malaria burden in districts A and B, country XA (fictional). 2026." ;
+    dcterms:issued "2026-02-01"^^xsd:date .
+
+ex:DW1 a rheo:0000095 ;
+    rdfs:label "Disability weight, uncomplicated malaria episode (DW1)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.051 ] ;
+    rheop:unitLabel "disability weight (0 = full health, 1 = death)" ;
+    rheo:1000001 ex:POPG_A ;
+    rheop:jurisdictionCode "XA" ;
+    rheo:1000025 ex:S016 ;
+    rheop:sourceLocation "Annex 2" ;
+    rheop:estimationMethod "Taken from the survey's burden calculations" ;
+    rheo:1000006 ex:UNC_DW1 .
+
+ex:UNC_DW1 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.01 ] ] .
+
+ex:DALY_A a rheo:0000094 ;
+    rheo:1000001 ex:POPG_A ;
+    rheop:yearsOfLifeLost 300.0 ;
+    rheop:yearsLivedWithDisability 50.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 350.0 ] ;
+    rheop:unitLabel "DALYs" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheo:1000025 ex:S016 ;
+    rdfs:comment "Districts B serve as the counterfactual for districts A, without adjustment for baseline differences (a stated simplification)." .
+
+ex:DALY_B a rheo:0000094 ;
+    rheo:1000001 ex:POPG_B ;
+    rheop:yearsOfLifeLost 420.0 ;
+    rheop:yearsLivedWithDisability 80.0 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500.0 ] ;
+    rheop:unitLabel "DALYs" ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date ;
+    rheo:1000025 ex:S016 ;
+    rdfs:comment "Districts B serve as the counterfactual for districts A, without adjustment for baseline differences (a stated simplification)." .
+
+ex:CONV2 a rheo:0000082 ;
+    rdfs:label "Market exchange rate, XTS to USD, 2025 (CONV2)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.02 ] ;
+    rheop:unitLabel "USD per XTS" ;
+    rheop:currencyCode "XTS" ;
+    rheop:targetCurrencyCode "USD" ;
+    rheop:conversionYear "2025"^^xsd:gYear ;
+    rheop:jurisdictionCode "XA" ;
+    rheo:1000025 ex:S012 ;
+    rheop:sourceLocation "Table 4" ;
+    rheop:estimationMethod "Annual average market exchange rate" ;
+    rheo:1000006 ex:UNC_CONV2 .
+
+ex:UNC_CONV2 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0005 ] ] .
+
+ex:PAY_DON1 a rheo:0000077 ;
+    rdfs:label "Grant from the global health fund to the Ministry of Health (fictional)" ;
+    rheo:1000053 ex:ORG_DONOR ;
+    rheo:1000054 ex:ORG_MOH_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30000.0 ] ;
+    rheop:currencyCode "USD" ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000056 ex:MECH_GRANT ;
+    rheo:1000062 ex:PRG1 .
+
+ex:PAY_PRG1 a rheo:0000077 ;
+    rdfs:label "Payment by the Ministry of Health to the implementing partner for the bed net programme (fictional)" ;
+    rheo:1000053 ex:ORG_MOH_XA ;
+    rheo:1000054 ex:ORG_NGO_XA ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2000000.0 ] ;
+    rheop:currencyCode "XTS" ;
+    rheop:observationDate "2025-03-01"^^xsd:date ;
+    rheo:1000056 ex:MECH_GRANT ;
+    rheo:1000062 ex:PRG1 .

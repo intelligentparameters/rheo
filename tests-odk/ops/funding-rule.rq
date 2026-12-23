@@ -1,0 +1,34 @@
+# Operational reading of 'requires' (RHEO_1000076), RHEO 0.3.0 (review point 8; revised after review A). Which
+# technologies satisfy a funding rule on a date? A funding rule names classes of record by their class IRI (OWL 2 punning).
+# OWL does not make this mean that a qualifying record must exist: this query does, for any classes the rule requires.
+#   - A technology satisfies the rule on the date only if, for every class C the rule requires, a record of class C (or of
+#     a subclass of C) about the technology is dated on or before the date.
+#   - Where records of C carry a decision (HTA recommendations), the qualifying record must be positive and must be the
+#     latest by the date; a record of the same date with a decision that is not positive defeats it.
+#   - A rule that requires nothing is satisfied by nothing (the record rules also reject such a rule).
+# Load the ontology with the records, so that subclasses are followed. run_demo.py checks that this gives the same answer as
+# CQ36, and that removing a required record, moving the date earlier, or adding a same-day negative decision removes the technology.
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT DISTINCT ?technology WHERE {
+  VALUES (?rule ?date) { (ex:RULE1 "2026-06-01") }
+  ?rule a rheo:0000109 ; rheo:1000076 ?anyRequirement .
+  ?anydoc rheo:1000075|rheo:1000059 ?technology .
+  ?technology a rheo:0000026 .
+  FILTER NOT EXISTS {
+    ?rule rheo:1000076 ?required .
+    FILTER NOT EXISTS {
+      ?doc a/rdfs:subClassOf* ?required ; rheo:1000075|rheo:1000059 ?technology ; rheop:observationDate ?d .
+      FILTER (STR(?d) <= ?date)
+      FILTER NOT EXISTS { ?doc rheop:decision ?dec .
+                          FILTER (?dec NOT IN ("recommended", "recommended with restrictions", "recommended with managed access")) }
+      FILTER NOT EXISTS { ?other a/rdfs:subClassOf* ?required ; rheo:1000075|rheo:1000059 ?technology ; rheop:observationDate ?d2 ; rheop:decision ?dec2 .
+                          FILTER (STR(?d2) <= ?date && (STR(?d2) > STR(?d)
+                                  || (STR(?d2) = STR(?d) && ?dec2 NOT IN ("recommended", "recommended with restrictions", "recommended with managed access")))) }
+    }
+  }
+}
+ORDER BY ?technology

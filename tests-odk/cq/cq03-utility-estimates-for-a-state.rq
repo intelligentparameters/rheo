@@ -1,0 +1,20 @@
+# CQ3: Which utility estimates exist for a health state, for which population, by which method, from which source?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?estimate ?value ?population ?method ?instrument ?instrument_version ?value_set ?source WHERE {
+  VALUES ?state { ex:HS_stable }
+  # 0.2.2: a model state is not valued directly; follow 'model state represents' to the clinical state the estimates value
+  ?state rheo:1000090? ?valued .
+  ?estimate a/rdfs:subClassOf* rheo:0000012 ; rheo:1000002 ?valued ; obo:OBI_0001938/obo:OBI_0001937 ?value .
+  OPTIONAL { ?estimate rheo:1000001 ?population }
+  OPTIONAL { ?estimate rheop:valuationMethod ?method }
+  OPTIONAL { ?estimate rheop:instrument ?instrument }
+  OPTIONAL { ?estimate rheop:instrumentVersion ?instrument_version }
+  OPTIONAL { ?estimate rheop:valueSet ?value_set }
+  OPTIONAL { ?estimate rheo:1000025 ?source }
+}
+ORDER BY ?estimate

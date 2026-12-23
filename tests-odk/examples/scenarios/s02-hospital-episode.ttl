@@ -1,0 +1,302 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:K03_patientrole a obo:OMRSE_00000011 ;
+    rdfs:label "Patient role of K03 (fictional)" .
+
+ex:K03 obo:RO_0000087 ex:K03_patientrole .
+
+ex:CR03 a obo:NCBITaxon_9606 ;
+    rdfs:label "Informal carer of K03 (fictional)" ;
+    obo:RO_0000087 ex:CR03_carerrole .
+
+ex:CR03_carerrole a rheo:0000041 ;
+    rdfs:label "Informal carer role of CR03 (fictional)" .
+
+ex:EP03 a rheo:0000052 ;
+    rdfs:label "Emergency admission of K03 for progression, June 2025 (fictional)" ;
+    obo:RO_0000057 ex:K03, ex:ORG_TRUST ;
+    obo:BFO_0000055 ex:K03_patientrole .
+
+ex:TRP03 a rheo:0000051 ;
+    rdfs:label "Ambulance journey home to emergency department (K03, fictional)" ;
+    obo:BFO_0000050 ex:EP03 ;
+    obo:RO_0000057 ex:K03 .
+
+ex:EDA03 a rheo:0000171 ;
+    rdfs:label "Emergency department attendance (K03, fictional)" ;
+    obo:BFO_0000050 ex:EP03 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:BFO_0000066 ex:SET_ed .
+
+ex:IPS03 a obo:OGMS_0000100 ;
+    rdfs:label "Inpatient stay, 4 days (K03, fictional)" ;
+    obo:BFO_0000050 ex:EP03 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:BFO_0000066 ex:SET_ward .
+
+ex:DSP03 a obo:PDRO_0000100 ;
+    rdfs:label "Dispensing of zelvatrine at discharge (K03, fictional)" ;
+    obo:BFO_0000050 ex:EP03 ;
+    obo:RO_0000057 ex:K03 .
+
+ex:OPC03 a rheo:0000048 ;
+    rdfs:label "Outpatient follow-up visit (K03, fictional)" ;
+    obo:BFO_0000050 ex:EP03 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:BFO_0000066 ex:SET_clinic .
+
+ex:BED03 a obo:BFO_0000030 ;
+    rdfs:label "Bed 12, medical ward (fictional)" ;
+    obo:RO_0000087 ex:BED03_role .
+
+ex:BED03_role a rheo:0000002 ;
+    rdfs:label "Resource role of bed 12 during K03's stay (fictional)" .
+
+ex:RUP03_bed a rheo:0000057 ;
+    rdfs:label "Occupation of bed 12 by K03 for 4 days (fictional)" ;
+    obo:BFO_0000050 ex:IPS03 ;
+    obo:RO_0000057 ex:BED03, ex:K03 ;
+    obo:BFO_0000055 ex:BED03_role .
+
+ex:PACK03 a rheo:0000044 ;
+    rdfs:label "Zelvatrine 28-day pack dispensed to K03 (fictional)" .
+
+ex:DSP03 obo:RO_0000057 ex:PACK03 .
+ex:MV03a obo:BFO_0000050 ex:TRP03 .
+
+ex:WORK_K03 a rheo:0000056 ;
+    rdfs:label "Paid work of K03 (fictional)" ;
+    obo:RO_0000057 ex:K03 .
+
+ex:INF03 a rheo:0000055 ;
+    rdfs:label "Informal care for K03 after discharge (fictional)" ;
+    obo:RO_0000057 ex:CR03, ex:K03 ;
+    obo:BFO_0000055 ex:CR03_carerrole .
+
+ex:MV03a a rheo:0000058 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:RO_0002231 ex:SET_home ;
+    obo:RO_0002232 ex:SET_ed ;
+    rheop:periodStart "2025-06-02"^^xsd:date .
+
+ex:MV03b a rheo:0000058 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:RO_0002231 ex:SET_ed ;
+    obo:RO_0002232 ex:SET_ward ;
+    rheop:periodStart "2025-06-02"^^xsd:date .
+
+ex:MV03c a rheo:0000058 ;
+    obo:RO_0000057 ex:K03 ;
+    obo:RO_0002231 ex:SET_ward ;
+    obo:RO_0002232 ex:SET_home ;
+    rheop:periodStart "2025-06-06"^^xsd:date .
+
+ex:RU1 a rheo:0000071 ;
+    rheo:1000041 ex:TRP03 ;
+    rheo:1000004 ex:CT_ambulance ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ;
+    rheop:unitLabel "journeys" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU2 a rheo:0000071 ;
+    rheo:1000041 ex:EDA03 ;
+    rheo:1000004 ex:CT_ed ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ;
+    rheop:unitLabel "attendances" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU3 a rheo:0000071 ;
+    rheo:1000041 ex:IPS03 ;
+    rheo:1000004 ex:CT_bedday ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4.0 ] ;
+    rheop:unitLabel "bed days" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU4 a rheo:0000071 ;
+    rheo:1000041 ex:DSP03 ;
+    rheo:1000004 ex:CT_zelpack ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ;
+    rheop:unitLabel "28-day packs" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU5 a rheo:0000071 ;
+    rheo:1000041 ex:OPC03 ;
+    rheo:1000004 ex:CT_outpatient ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ;
+    rheop:unitLabel "visits" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU6 a rheo:0000071 ;
+    rheo:1000041 ex:INF03 ;
+    rheo:1000004 ex:CT_carehour ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ;
+    rheop:unitLabel "hours" ;
+    rheop:observationDate "2025-06-06"^^xsd:date .
+
+ex:RU7 a rheo:0000113 ;
+    rdfs:label "Work absence of K03 during the admission (fictional)" ;
+    rheo:1000040 ex:K03 ;
+    rheo:1000041 ex:EP03 ;
+    rheo:1000004 ex:CT_workday ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 5.0 ] ;
+    rheop:unitLabel "days" ;
+    rheop:periodStart "2025-06-02"^^xsd:date ;
+    rheop:periodEnd "2025-06-06"^^xsd:date .
+
+ex:RU3 rheo:1000041 ex:RUP03_bed .
+
+ex:CST_NHS a rheo:0000150 ;
+    rdfs:label "Costing of K03's episode, NHS and PSS perspective (fictional)" ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0000293 ex:RU1, ex:RU2, ex:RU3, ex:RU4, ex:RU5 ;
+    obo:OBI_0000299 ex:CRN_RU1, ex:CRN_RU2, ex:CRN_RU3, ex:CRN_RU4, ex:CRN_RU5 .
+
+ex:CST_SOC a rheo:0000150 ;
+    rdfs:label "Costing of K03's episode, societal perspective (fictional)" ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0000293 ex:RU1, ex:RU2, ex:RU3, ex:RU4, ex:RU5, ex:RU6, ex:RU7 ;
+    obo:OBI_0000299 ex:CRS_RU1, ex:CRS_RU2, ex:CRS_RU3, ex:CRS_RU4, ex:CRS_RU5, ex:CRS_RU6, ex:CRS_RU7 .
+
+ex:CRN_RU1 a rheo:0000172 ;
+    rheo:1000047 ex:RU1 ;
+    rheo:1000048 ex:UC_amb ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 450.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU1 a rheo:0000172 ;
+    rheo:1000047 ex:RU1 ;
+    rheo:1000048 ex:UC_amb ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 450.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRN_RU2 a rheo:0000172 ;
+    rheo:1000047 ex:RU2 ;
+    rheo:1000048 ex:UC_ed ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 300.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU2 a rheo:0000172 ;
+    rheo:1000047 ex:RU2 ;
+    rheo:1000048 ex:UC_ed ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 300.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRN_RU3 a rheo:0000172 ;
+    rheo:1000047 ex:RU3 ;
+    rheo:1000048 ex:UC_bed ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2080.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU3 a rheo:0000172 ;
+    rheo:1000047 ex:RU3 ;
+    rheo:1000048 ex:UC_bed ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2080.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRN_RU4 a rheo:0000172 ;
+    rheo:1000047 ex:RU4 ;
+    rheo:1000048 ex:UC_zel ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1200.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU4 a rheo:0000172 ;
+    rheo:1000047 ex:RU4 ;
+    rheo:1000048 ex:UC_zel ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1200.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRN_RU5 a rheo:0000172 ;
+    rheo:1000047 ex:RU5 ;
+    rheo:1000048 ex:UC_opd ;
+    rheo:1000049 ex:PSP_NHS ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 180.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU5 a rheo:0000172 ;
+    rheo:1000047 ex:RU5 ;
+    rheo:1000048 ex:UC_opd ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 180.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU6 a rheo:0000172 ;
+    rheo:1000047 ex:RU6 ;
+    rheo:1000048 ex:UC_care ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 250.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:CRS_RU7 a rheo:0000172 ;
+    rheo:1000047 ex:RU7 ;
+    rheo:1000048 ex:UC_work ;
+    rheo:1000049 ex:PSP_SOC ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 800.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" .
+
+ex:GRP03 a rheo:0000115 ;
+    rdfs:label "Case-mix grouping of K03's admitted spell (fictional)" ;
+    obo:OBI_0000293 ex:IPS03_REC ;
+    obo:OBI_0000299 ex:GA03 .
+
+ex:GA03 a rheo:0000114 ;
+    rdfs:label "K03's admitted spell assigned to the emergency admission group XX01 (fictional)" ;
+    rheo:1000041 ex:IPS03 ;
+    rheo:1000086 ex:CT_admission .
+
+ex:TAR_EA a rheo:0000075 ;
+    rdfs:label "National price for an emergency admission for Merrow's disease, 2025-26 (fictional)" ;
+    rheo:1000057 ex:ORG_NAT ;
+    rheo:1000058 ex:CT_admission ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheop:periodStart "2025-04-01"^^xsd:date ;
+    rheop:periodEnd "2026-03-31"^^xsd:date ;
+    rheo:1000056 ex:MECH_CASE .
+
+ex:PAYP03 a rheo:0000059 ;
+    rdfs:label "Payment by the commissioner to the trust for K03's admitted spell (fictional)" ;
+    obo:RO_0000057 ex:ORG_COMM, ex:ORG_TRUST .
+
+ex:PAY03 a rheo:0000077 ;
+    rdfs:label "Record of the payment for K03's admitted spell (fictional)" ;
+    rheo:1000053 ex:ORG_COMM ;
+    rheo:1000054 ex:ORG_TRUST ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2025-06-30"^^xsd:date ;
+    rheo:1000055 ex:TAR_EA ;
+    rheo:1000056 ex:MECH_CASE ;
+    rheo:1000062 ex:IPS03 ;
+    rheo:1000041 ex:PAYP03 .
+
+ex:IPS03_REC a obo:IAO_0000027 ;
+    rdfs:label "Coded record of K03's admitted spell, the input of the case-mix grouping (fictional)" ;
+    rheo:1000041 ex:IPS03 .

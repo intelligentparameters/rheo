@@ -1,0 +1,13 @@
+# CQ30: Under the outcomes-based agreement, which responding patients have been paid for under the agreement and which have not?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?patient ?status ?amount_due WHERE {
+  VALUES ?agreement { ex:OBA1 }
+  ?agreement obo:OBI_0001938/obo:OBI_0001937 ?amount_due .
+  ?o a rheo:0000066 ; rheo:1000043 ex:RESP_v1 ; rheo:1000042 ex:RESP_Y ; rheo:1000040 ?patient .
+  BIND(IF(EXISTS { ?pay a rheo:0000077 ; rheo:1000088 ?agreement ; rheo:1000040 ?patient }, "paid", "not paid") AS ?status)
+}
+ORDER BY ?patient

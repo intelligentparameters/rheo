@@ -1,0 +1,67 @@
+# PURL configuration for http://purl.obolibrary.org/obo/rheo
+# The release files are committed at the root of the repository (and mappings/ below it), as the ODK places them.
+# Each release is tagged v<date>, for example v2026-11-21, so that the version IRIs under /releases/ resolve.
+
+idspace: RHEO
+base_url: /obo/rheo
+
+products:
+- rheo.owl: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo.owl
+- rheo.obo: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo.obo
+- rheo.json: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo.json
+
+term_browser: ols
+example_terms:
+- RHEO_0000172
+
+entries:
+
+- exact: /rheo-base.owl
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-base.owl
+
+- exact: /rheo-base.obo
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-base.obo
+
+- exact: /rheo-base.json
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-base.json
+
+- exact: /rheo-core.owl
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.owl
+
+- exact: /rheo-core.obo
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.obo
+
+- exact: /rheo-core.json
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.json
+
+- exact: /rheo-rni.owl
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.owl
+
+- exact: /rheo-rni.obo
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.obo
+
+- exact: /rheo-rni.json
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.json
+
+## application profile (audit round 2, F5); the profile namespace is http://purl.obolibrary.org/obo/rheo/profile#
+- exact: /profile
+  replacement: https://github.com/intelligentparameters/rheo/tree/main/profile
+
+- exact: /mappings/rheo-heo.sssom.tsv
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/mappings/rheo-heo.sssom.tsv
+
+- exact: /mappings/rheo-obo.sssom.tsv
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/mappings/rheo-obo.sssom.tsv
+
+- prefix: /releases/
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/v
+
+- prefix: /tracker/
+  replacement: https://github.com/intelligentparameters/rheo/issues
+
+- prefix: /about/
+  replacement: https://www.ebi.ac.uk/ols4/ontologies/rheo/terms?iri=http://purl.obolibrary.org/obo/
+
+## generic fall-through, serve direct from github by default
+- prefix: /
+  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/

@@ -1,0 +1,18 @@
+# CQ28: Following the money, what share of the programme's spending was covered by donor grants earmarked for it?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?donor_funds_usd ?programme_spend_usd (?donor_funds_usd / ?programme_spend_usd AS ?donor_share) WHERE {
+  VALUES (?programme ?fx) { (ex:PRG1 ex:CONV2) }
+  ?fx obo:OBI_0001938/obo:OBI_0001937 ?rate ; rheop:currencyCode ?cur .
+  { SELECT ?programme ?cur (SUM(?amt) AS ?spend) WHERE {
+      ?pay a rheo:0000077 ; rheo:1000062 ?programme ; rheo:1000053 ?gov ; rheop:currencyCode ?cur ; obo:OBI_0001938/obo:OBI_0001937 ?amt .
+      FILTER EXISTS { ?g a rheo:0000077 ; rheo:1000054 ?gov ; rheo:1000062 ?programme ; rheo:1000056 ex:MECH_GRANT } } GROUP BY ?programme ?cur }
+  BIND(?spend * ?rate AS ?programme_spend_usd)
+  { SELECT ?programme (SUM(?gv) AS ?donor_funds_usd) WHERE {
+      ?grant a rheo:0000077 ; rheo:1000062 ?programme ; rheo:1000056 ex:MECH_GRANT ; rheop:currencyCode "USD" ; obo:OBI_0001938/obo:OBI_0001937 ?gv ; rheo:1000054 ?gov2 .
+      FILTER EXISTS { ?p2 a rheo:0000077 ; rheo:1000053 ?gov2 ; rheo:1000062 ?programme } } GROUP BY ?programme }
+}

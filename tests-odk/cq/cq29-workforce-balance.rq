@@ -1,0 +1,22 @@
+# CQ29: How did the ward's nursing workforce change, quarter by quarter (headcount at the start, joiners, leavers, at the end), and does it balance?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?end_date ?start_count ?joiners ?leavers ?end_count ((?start_count + ?joiners - ?leavers) AS ?expected_end) WHERE {
+  VALUES ?x { ex:WF_WARD }
+  ?m a rheo:0000079 ; rheo:1000060 ?x ; obo:OBI_0001938/obo:OBI_0001937 ?end_count ; rheop:observationDate ?end_date .
+  ?m0 a rheo:0000079 ; rheo:1000060 ?x ; obo:OBI_0001938/obo:OBI_0001937 ?start_count ; rheop:observationDate ?t0 . FILTER (STR(?t0) < STR(?end_date))
+  FILTER NOT EXISTS { ?m1 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?t1 . FILTER (STR(?t1) > STR(?t0) && STR(?t1) < STR(?end_date)) }
+  # flow measurements: rheo:1000052 counts flow to (joiners), rheo:1000051 counts flow from (leavers); counts only, since 0.2.2
+  OPTIONAL { SELECT ?x ?t0 ?end_date (SUM(?a) AS ?j0) WHERE {
+      { SELECT DISTINCT ?x ?t0 ?end_date WHERE { ?s0 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?t0 . ?s1 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?end_date . FILTER (STR(?t0) < STR(?end_date)) } }
+      ?f a rheo:0000080 ; rheo:1000052 ?x ; rheop:periodStart ?fs ; rheop:periodEnd ?fe ; obo:OBI_0001938/obo:OBI_0001937 ?a . FILTER (STR(?fs) > STR(?t0) && STR(?fe) <= STR(?end_date)) } GROUP BY ?x ?t0 ?end_date }
+  OPTIONAL { SELECT ?x ?t0 ?end_date (SUM(?b) AS ?l0) WHERE {
+      { SELECT DISTINCT ?x ?t0 ?end_date WHERE { ?s2 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?t0 . ?s3 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?end_date . FILTER (STR(?t0) < STR(?end_date)) } }
+      ?g a rheo:0000080 ; rheo:1000051 ?x ; rheop:periodStart ?gs ; rheop:periodEnd ?ge ; obo:OBI_0001938/obo:OBI_0001937 ?b . FILTER (STR(?gs) > STR(?t0) && STR(?ge) <= STR(?end_date)) } GROUP BY ?x ?t0 ?end_date }
+  BIND (COALESCE(?j0, 0) AS ?joiners) BIND (COALESCE(?l0, 0) AS ?leavers)
+}
+ORDER BY ?end_date

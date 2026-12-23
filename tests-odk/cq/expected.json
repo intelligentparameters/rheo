@@ -1,0 +1,1497 @@
+{
+ "cq01-corrected-or-retracted-sources": {
+  "columns": [
+   "version",
+   "estimate",
+   "source",
+   "notice_type",
+   "timing",
+   "affects_value_used",
+   "replacement"
+  ],
+  "rows": [
+   [
+    "V001",
+    "PR005",
+    "S004",
+    "correction",
+    "notice after release",
+    "check",
+    ""
+   ],
+   [
+    "V002",
+    "PR005",
+    "S004",
+    "correction",
+    "notice after release",
+    "check",
+    ""
+   ],
+   [
+    "V002",
+    "U017",
+    "S004",
+    "correction",
+    "notice after release",
+    "yes",
+    "U018"
+   ],
+   [
+    "V002",
+    "U020",
+    "S007",
+    "retraction",
+    "notice after release",
+    "whole document",
+    ""
+   ],
+   [
+    "V003",
+    "PR005",
+    "S004",
+    "correction",
+    "notice before release",
+    "check",
+    ""
+   ],
+   [
+    "V003",
+    "U017",
+    "S004",
+    "correction",
+    "notice before release",
+    "yes",
+    "U018"
+   ]
+  ],
+  "must_not_include": [
+   "U011",
+   "C003",
+   "C004",
+   "U021"
+  ]
+ },
+ "cq02-evidence-behind-a-result": {
+  "columns": [
+   "parameter",
+   "assignment",
+   "basis",
+   "basis_type",
+   "evidence",
+   "source"
+  ],
+  "rows": [
+   [
+    "PAR_c_admission",
+    "A014",
+    "C004",
+    "estimate",
+    "C004",
+    "S002"
+   ],
+   [
+    "PAR_effect_duration",
+    "A017",
+    "AS001",
+    "assumption",
+    "",
+    ""
+   ],
+   [
+    "PAR_p_progress_sc",
+    "A015",
+    "PR002",
+    "estimate",
+    "PR002",
+    "S005"
+   ],
+   [
+    "PAR_p_progress_zel",
+    "A016",
+    "PR005",
+    "estimate",
+    "HR001",
+    "S006"
+   ],
+   [
+    "PAR_p_progress_zel",
+    "A016",
+    "PR005",
+    "estimate",
+    "PR002",
+    "S005"
+   ],
+   [
+    "PAR_u_progressed",
+    "A013",
+    "U020",
+    "estimate",
+    "U020",
+    "S007"
+   ],
+   [
+    "PAR_u_stable",
+    "A012",
+    "U017",
+    "estimate",
+    "U017",
+    "S004"
+   ],
+   [
+    "PAR_c_state_progressed",
+    "A020",
+    "C008",
+    "estimate",
+    "C008",
+    "S005"
+   ],
+   [
+    "PAR_c_state_stable",
+    "A019",
+    "C007",
+    "estimate",
+    "C007",
+    "S005"
+   ],
+   [
+    "PAR_c_zel_drug",
+    "A018",
+    "C006",
+    "estimate",
+    "C006",
+    "S020"
+   ],
+   [
+    "PAR_p_death_bg",
+    "A0M2",
+    "PR_BG",
+    "estimate",
+    "PR_BG",
+    "S021"
+   ]
+  ],
+  "must_not_include": [
+   "U011",
+   "C003",
+   "A001",
+   "U021"
+  ]
+ },
+ "cq03-utility-estimates-for-a-state": {
+  "columns": [
+   "estimate",
+   "population",
+   "source"
+  ],
+  "rows": [
+   [
+    "U011",
+    "P001",
+    "S005"
+   ],
+   [
+    "U017",
+    "P003",
+    "S004"
+   ],
+   [
+    "U018",
+    "P003",
+    "N001"
+   ]
+  ],
+  "must_not_include": [
+   "U020",
+   "U021"
+  ]
+ },
+ "cq04-assignments-resting-on-assumptions": {
+  "columns": [
+   "assignment",
+   "version",
+   "parameter",
+   "assumption"
+  ],
+  "rows": [
+   [
+    "A002",
+    "V001",
+    "PAR_u_progressed",
+    "AS002"
+   ],
+   [
+    "A017",
+    "V002",
+    "PAR_effect_duration",
+    "AS001"
+   ],
+   [
+    "A026",
+    "V003",
+    "PAR_effect_duration",
+    "AS001"
+   ],
+   [
+    "A302",
+    "V301",
+    "PAR_uptake",
+    "AS301"
+   ],
+   [
+    "A305",
+    "V301",
+    "PAR_stop",
+    "AS303"
+   ]
+  ],
+  "must_not_include": [
+   "A012",
+   "A013"
+  ]
+ },
+ "cq05-price-year-mismatch": {
+  "columns": [
+   "version",
+   "estimate",
+   "estimate_year",
+   "model_year"
+  ],
+  "rows": [
+   [
+    "V001",
+    "C003",
+    "2023",
+    "2024"
+   ],
+   [
+    "V003",
+    "C006",
+    "2024",
+    "2025"
+   ],
+   [
+    "V003",
+    "C007",
+    "2024",
+    "2025"
+   ],
+   [
+    "V003",
+    "C008",
+    "2024",
+    "2025"
+   ]
+  ],
+  "must_not_include": [
+   "C004",
+   "C005"
+  ]
+ },
+ "cq06-estimates-reused-across-versions": {
+  "columns": [
+   "estimate",
+   "versions"
+  ],
+  "rows": [
+   [
+    "PR002",
+    "3"
+   ],
+   [
+    "PR005",
+    "3"
+   ],
+   [
+    "U017",
+    "2"
+   ],
+   [
+    "C006",
+    "2"
+   ],
+   [
+    "C007",
+    "2"
+   ],
+   [
+    "C008",
+    "2"
+   ],
+   [
+    "PR_BG",
+    "2"
+   ]
+  ],
+  "must_not_include": [
+   "U011",
+   "U020",
+   "U021",
+   "C003",
+   "C004"
+  ]
+ },
+ "cq07-what-changed-between-versions": {
+  "columns": [
+   "version",
+   "parameter",
+   "before",
+   "after"
+  ],
+  "rows": [
+   [
+    "V002",
+    "PAR_c_admission",
+    "C003",
+    "C004"
+   ],
+   [
+    "V002",
+    "PAR_effect_duration",
+    "(added)",
+    "AS001"
+   ],
+   [
+    "V002",
+    "PAR_u_progressed",
+    "AS002",
+    "U020"
+   ],
+   [
+    "V002",
+    "PAR_u_stable",
+    "U011",
+    "U017"
+   ],
+   [
+    "V003",
+    "PAR_c_admission",
+    "C004",
+    "C005"
+   ],
+   [
+    "V003",
+    "PAR_u_progressed",
+    "U020",
+    "U021"
+   ],
+   [
+    "V002",
+    "PAR_c_state_progressed",
+    "(added)",
+    "C008"
+   ],
+   [
+    "V002",
+    "PAR_c_state_stable",
+    "(added)",
+    "C007"
+   ],
+   [
+    "V002",
+    "PAR_c_zel_drug",
+    "(added)",
+    "C006"
+   ],
+   [
+    "V002",
+    "PAR_p_death_bg",
+    "(added)",
+    "PR_BG"
+   ]
+  ],
+  "must_not_include": [
+   "PAR_p_progress_sc",
+   "PAR_p_progress_zel"
+  ]
+ },
+ "cq08-values-without-uncertainty": {
+  "columns": [
+   "version",
+   "basis",
+   "parameter"
+  ],
+  "rows": [
+   [
+    "V003",
+    "AS001",
+    "PAR_effect_duration"
+   ],
+   [
+    "V003",
+    "U021",
+    "PAR_u_progressed"
+   ],
+   [
+    "V301",
+    "AS301",
+    "PAR_uptake"
+   ],
+   [
+    "V301",
+    "AS303",
+    "PAR_stop"
+   ],
+   [
+    "V003",
+    "C006",
+    "PAR_c_zel_drug"
+   ],
+   [
+    "V003",
+    "PR_BG",
+    "PAR_p_death_bg"
+   ]
+  ],
+  "must_not_include": [
+   "U017",
+   "C005",
+   "PR005",
+   "PR010",
+   "U018"
+  ]
+ },
+ "cq09-population-mismatch": {
+  "columns": [
+   "version",
+   "estimate",
+   "relation",
+   "estimate_population",
+   "decision_population"
+  ],
+  "rows": [
+   [
+    "V001",
+    "PR002",
+    "applies to",
+    "P001",
+    "P003"
+   ],
+   [
+    "V001",
+    "U011",
+    "applies to",
+    "P001",
+    "P003"
+   ],
+   [
+    "V002",
+    "PR002",
+    "applies to",
+    "P001",
+    "P003"
+   ],
+   [
+    "V002",
+    "U017",
+    "measured in",
+    "P004",
+    "P003"
+   ],
+   [
+    "V002",
+    "U020",
+    "measured in",
+    "P005",
+    "P003"
+   ],
+   [
+    "V003",
+    "PR002",
+    "applies to",
+    "P001",
+    "P003"
+   ],
+   [
+    "V003",
+    "U017",
+    "measured in",
+    "P004",
+    "P003"
+   ],
+   [
+    "V003",
+    "U021",
+    "applies to",
+    "P001",
+    "P003"
+   ],
+   [
+    "V201",
+    "PR010",
+    "measured in",
+    "P006",
+    "P003"
+   ],
+   [
+    "V201",
+    "U018",
+    "measured in",
+    "P004",
+    "P003"
+   ],
+   [
+    "V002",
+    "PR_BG",
+    "applies to",
+    "P_GEN6064",
+    "P003"
+   ],
+   [
+    "V003",
+    "PR_BG",
+    "applies to",
+    "P_GEN6064",
+    "P003"
+   ]
+  ],
+  "must_not_include": [
+   "PR005",
+   "C004",
+   "C005"
+  ]
+ },
+ "cq10-runs-depending-on-an-estimate": {
+  "columns": [
+   "assignment",
+   "selected",
+   "run",
+   "result"
+  ],
+  "rows": [
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R005"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R006"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R008"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002P",
+    "R011"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R007"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R009"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R010"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R012"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R013"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R014"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R015"
+   ],
+   [
+    "A016",
+    "PR005",
+    "RUN002",
+    "R016"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R017"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R018"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R019"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R020"
+   ],
+   [
+    "A025",
+    "PR005",
+    "RUN003",
+    "R021"
+   ]
+  ],
+  "must_not_include": [
+   "A005",
+   "U017",
+   "A012"
+  ]
+ },
+ "cq11-episode-resource-use-and-cost": {
+  "columns": [
+   "resource",
+   "quantity",
+   "cost"
+  ],
+  "rows": [
+   [
+    "CT_ambulance",
+    "1",
+    "450"
+   ],
+   [
+    "CT_bedday",
+    "4",
+    "2080"
+   ],
+   [
+    "CT_ed",
+    "1",
+    "300"
+   ],
+   [
+    "CT_outpatient",
+    "1",
+    "180"
+   ],
+   [
+    "CT_zelpack",
+    "1",
+    "1200"
+   ]
+  ],
+  "must_not_include": [
+   "CT_carehour",
+   "CT_workday"
+  ]
+ },
+ "cq12-same-episode-two-perspectives": {
+  "columns": [
+   "perspective",
+   "total",
+   "items"
+  ],
+  "rows": [
+   [
+    "PSP_NHS",
+    "4210",
+    "5"
+   ],
+   [
+    "PSP_SOC",
+    "5260",
+    "7"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq13-payment-versus-cost": {
+  "columns": [
+   "payment",
+   "process",
+   "group",
+   "paid",
+   "cost",
+   "difference"
+  ],
+  "rows": [
+   [
+    "PAY03",
+    "IPS03",
+    "CT_admission",
+    "3410",
+    "2080",
+    "1330"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq14-rni-profile": {
+  "columns": [
+   "from_date",
+   "to_date",
+   "rni",
+   "n"
+  ],
+  "rows": [
+   [
+    "2024-01-15",
+    "2025-01-15",
+    "0000068",
+    "8"
+   ],
+   [
+    "2024-01-15",
+    "2025-01-15",
+    "0000069",
+    "2"
+   ],
+   [
+    "2025-01-15",
+    "2026-01-15",
+    "0000068",
+    "8"
+   ],
+   [
+    "2025-01-15",
+    "2026-01-15",
+    "0000069",
+    "2"
+   ],
+   [
+    "2024-10-01",
+    "2025-03-01",
+    "0000068",
+    "3"
+   ],
+   [
+    "2024-10-01",
+    "2025-03-01",
+    "0000069",
+    "3"
+   ],
+   [
+    "2025-03-01",
+    "2025-10-01",
+    "0000068",
+    "1"
+   ],
+   [
+    "2025-03-01",
+    "2025-10-01",
+    "0000069",
+    "3"
+   ],
+   [
+    "2025-03-01",
+    "2025-10-01",
+    "0000070",
+    "2"
+   ],
+   [
+    "2025-05-01",
+    "2025-05-29",
+    "0000068",
+    "4"
+   ],
+   [
+    "2025-05-01",
+    "2025-05-29",
+    "0000069",
+    "3"
+   ],
+   [
+    "2025-10-01",
+    "2026-05-01",
+    "0000068",
+    "3"
+   ],
+   [
+    "2025-10-01",
+    "2026-05-01",
+    "0000070",
+    "1"
+   ],
+   [
+    "2026-05-01",
+    "2026-11-01",
+    "0000068",
+    "2"
+   ],
+   [
+    "2026-05-01",
+    "2026-11-01",
+    "0000069",
+    "2"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq15-estimate-from-records": {
+  "columns": [
+   "estimate",
+   "value",
+   "at_risk",
+   "events"
+  ],
+  "rows": [
+   [
+    "PR010",
+    "0.2",
+    "10",
+    "2"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq16-result-to-persons": {
+  "columns": [
+   "person"
+  ],
+  "rows": [
+   [
+    "K01"
+   ],
+   [
+    "K02"
+   ],
+   [
+    "K03"
+   ],
+   [
+    "K04"
+   ],
+   [
+    "K05"
+   ],
+   [
+    "K06"
+   ],
+   [
+    "K07"
+   ],
+   [
+    "K08"
+   ],
+   [
+    "K09"
+   ],
+   [
+    "K10"
+   ]
+  ],
+  "must_not_include": [
+   "C01",
+   "D01",
+   "Q01"
+  ]
+ },
+ "cq17-waiting-list-balance": {
+  "columns": [
+   "end_date",
+   "start_count",
+   "inflow",
+   "outflow",
+   "end_count",
+   "expected_end"
+  ],
+  "rows": [
+   [
+    "2025-04-30",
+    "120",
+    "50",
+    "40",
+    "130",
+    "130"
+   ],
+   [
+    "2025-05-31",
+    "130",
+    "45",
+    "55",
+    "120",
+    "120"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq18-patient-flow-matrix": {
+  "columns": [
+   "origin",
+   "destination",
+   "movements"
+  ],
+  "rows": [
+   [
+    "SET_ed",
+    "SET_ward",
+    "1"
+   ],
+   [
+    "SET_home",
+    "SET_ed",
+    "1"
+   ],
+   [
+    "SET_ward",
+    "SET_home",
+    "1"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq19-catastrophic-spending": {
+  "columns": [
+   "household",
+   "people",
+   "oop",
+   "share",
+   "oop_intl_dollars"
+  ],
+  "rows": [
+   [
+    "HH2",
+    "5",
+    "18000",
+    "0.15",
+    "450"
+   ],
+   [
+    "HH4",
+    "3",
+    "9000",
+    "0.15",
+    "225"
+   ]
+  ],
+  "must_not_include": [
+   "HH1",
+   "HH3"
+  ]
+ },
+ "cq20-progression-by-deprivation": {
+  "columns": [
+   "quintile",
+   "at_risk",
+   "progressed_n"
+  ],
+  "rows": [
+   [
+    "DEPQ1",
+    "3",
+    "2"
+   ],
+   [
+    "DEPQ3",
+    "3",
+    "0"
+   ],
+   [
+    "DEPQ5",
+    "4",
+    "0"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq21-budget-impact": {
+  "columns": [
+   "year_end",
+   "treated",
+   "patient_years",
+   "net_budget",
+   "check"
+  ],
+  "rows": [
+   [
+    "2026-12-31",
+    "240",
+    "120",
+    "1224000",
+    "1224000"
+   ],
+   [
+    "2027-12-31",
+    "432",
+    "336",
+    "3427200",
+    "3427200"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq22-decisions-at-risk": {
+  "columns": [
+   "recommendation",
+   "estimate",
+   "notice_type",
+   "timing"
+  ],
+  "rows": [
+   [
+    "REC1",
+    "PR005",
+    "correction",
+    "after the decision"
+   ],
+   [
+    "REC1",
+    "U017",
+    "correction",
+    "after the decision"
+   ],
+   [
+    "REC1",
+    "U020",
+    "retraction",
+    "after the decision"
+   ]
+  ],
+  "must_not_include": [
+   "C004",
+   "PR002"
+  ]
+ },
+ "cq23-test-accuracy-in-practice": {
+  "columns": [
+   "tp",
+   "fn",
+   "fp",
+   "tn",
+   "observed_sensitivity",
+   "published_sensitivity",
+   "kit_cost_per_case_detected"
+  ],
+  "rows": [
+   [
+    "3",
+    "1",
+    "1",
+    "5",
+    "0.75",
+    "0.9",
+    "83.333333"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq24-cost-per-quitter": {
+  "columns": [
+   "quitters",
+   "service_cost",
+   "cost_per_quitter"
+  ],
+  "rows": [
+   [
+    "3",
+    "1200",
+    "400"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq38-results-against-threshold": {
+  "columns": [
+   "result",
+   "quadrant",
+   "net_monetary_benefit",
+   "verdict"
+  ],
+  "rows": [
+   [
+    "R005",
+    "more effective, more costly",
+    "-52664",
+    "not cost-effective at the threshold"
+   ],
+   [
+    "R007",
+    "more effective, more costly",
+    "-53235",
+    "not cost-effective at the threshold"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq40-replacement-and-maintenance": {
+  "columns": [
+   "transition",
+   "person",
+   "actively_reproduced",
+   "maintenance"
+  ],
+  "rows": [
+   [
+    "TR_K01_1",
+    "K01",
+    "yes",
+    "RU_MAINT_K01"
+   ],
+   [
+    "TR_K02_1",
+    "K02",
+    "no",
+    ""
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq41-kinds-of-costing": {
+  "columns": [
+   "record",
+   "kind",
+   "value",
+   "alternative"
+  ],
+  "rows": [
+   [
+    "CT_EP03_NHS",
+    "0000151",
+    "4210",
+    ""
+   ],
+   [
+    "CT_EP03_NHS26",
+    "0000178",
+    "4327.88",
+    ""
+   ],
+   [
+    "CI_ZEL",
+    "0000153",
+    "360",
+    "I001"
+   ],
+   [
+    "CE_I001",
+    "0000154",
+    "4380",
+    "I001"
+   ],
+   [
+    "CE_I002",
+    "0000154",
+    "4020",
+    "I002"
+   ],
+   [
+    "OC_BED03",
+    "0000154",
+    "983.14",
+    ""
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq25-qalys-from-records": {
+  "columns": [
+   "person",
+   "computed",
+   "recorded"
+  ],
+  "rows": [
+   [
+    "K01",
+    "1.56",
+    "1.56"
+   ],
+   [
+    "K03",
+    "1.125",
+    "1.125"
+   ],
+   [
+    "K05",
+    "1.52",
+    "1.52"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq26-trial-completeness": {
+  "columns": [
+   "arm",
+   "allocated",
+   "observed",
+   "complete_case_mean"
+  ],
+  "rows": [
+   [
+    "ARM_S",
+    "4",
+    "2",
+    "0.68"
+   ],
+   [
+    "ARM_Z",
+    "4",
+    "3",
+    "0.76"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq27-cost-per-daly-averted": {
+  "columns": [
+   "dalys_averted",
+   "cost_usd",
+   "cost_per_daly_averted"
+  ],
+  "rows": [
+   [
+    "150",
+    "40000",
+    "266.666667"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq28-donor-funding-share": {
+  "columns": [
+   "donor_funds_usd",
+   "programme_spend_usd",
+   "donor_share"
+  ],
+  "rows": [
+   [
+    "30000",
+    "40000",
+    "0.75"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq29-workforce-balance": {
+  "columns": [
+   "end_date",
+   "start_count",
+   "joiners",
+   "leavers",
+   "end_count",
+   "expected_end"
+  ],
+  "rows": [
+   [
+    "2025-06-30",
+    "26",
+    "2",
+    "3",
+    "25",
+    "25"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq30-outcomes-based-payments": {
+  "columns": [
+   "patient",
+   "status",
+   "amount_due"
+  ],
+  "rows": [
+   [
+    "OB1",
+    "paid",
+    "2700"
+   ],
+   [
+    "OB3",
+    "paid",
+    "2700"
+   ],
+   [
+    "OB4",
+    "not paid",
+    "2700"
+   ]
+  ],
+  "must_not_include": [
+   "OB2",
+   "OB5"
+  ]
+ },
+ "cq31-social-care-by-payer": {
+  "columns": [
+   "payer",
+   "paid"
+  ],
+  "rows": [
+   [
+    "HH_K09",
+    "12000"
+   ],
+   [
+    "ORG_LA",
+    "42800"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq32-covered-but-paid-out-of-pocket": {
+  "columns": [
+   "household",
+   "resource",
+   "amount"
+  ],
+  "rows": [
+   [
+    "HH3",
+    "CT_xa_outpatient",
+    "8000"
+   ]
+  ],
+  "must_not_include": [
+   "HH1",
+   "HH2",
+   "HH4"
+  ]
+ },
+ "cq33-vaccine-wastage": {
+  "columns": [
+   "period_end",
+   "given",
+   "wasted",
+   "wastage_rate",
+   "cost_of_wasted"
+  ],
+  "rows": [
+   [
+    "2025-09-30",
+    "380",
+    "40",
+    "0.095238",
+    "480"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq34-carbon-footprint": {
+  "columns": [
+   "resource",
+   "quantity",
+   "kg_co2e"
+  ],
+  "rows": [
+   [
+    "CT_ambulance",
+    "1",
+    "30"
+   ],
+   [
+    "CT_bedday",
+    "4",
+    "160"
+   ],
+   [
+    "CT_ed",
+    "1",
+    "15"
+   ],
+   [
+    "CT_outpatient",
+    "1",
+    "8"
+   ],
+   [
+    "CT_zelpack",
+    "1",
+    "6"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq35-adoption-curve": {
+  "columns": [
+   "quarter_end",
+   "adopters",
+   "new_adopters"
+  ],
+  "rows": [
+   [
+    "2026-06-30",
+    "3",
+    "3"
+   ],
+   [
+    "2026-09-30",
+    "7",
+    "4"
+   ],
+   [
+    "2026-12-31",
+    "9",
+    "2"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq36-options-open-to-decision-maker": {
+  "columns": [
+   "technology"
+  ],
+  "rows": [
+   [
+    "I001"
+   ]
+  ],
+  "must_not_include": [
+   "I003"
+  ]
+ },
+ "cq37-staff-time-and-cost": {
+  "columns": [
+   "staff_group",
+   "hours",
+   "cost"
+  ],
+  "rows": [
+   [
+    "CT_consultant_hour",
+    "0.5",
+    "60"
+   ],
+   [
+    "CT_nurse_hour",
+    "0.25",
+    "11.25"
+   ]
+  ],
+  "must_not_include": []
+ },
+ "cq39-reference-price-benchmark": {
+  "columns": [
+   "country",
+   "benchmark"
+  ],
+  "rows": [
+   [
+    "CTY_IT",
+    "1394.364643"
+   ]
+  ],
+  "must_not_include": [
+   "CTY_DK"
+  ]
+ }
+}

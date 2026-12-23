@@ -1,0 +1,15 @@
+# CQ27: What did the programme cost the Ministry of Health per DALY averted, in US dollars at the market exchange rate (financial cost; comparison districts as the counterfactual, unadjusted)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?dalys_averted ?cost_usd (?cost_usd / ?dalys_averted AS ?cost_per_daly_averted) WHERE {
+  VALUES (?programme ?payer ?with ?without ?fx) { (ex:PRG1 ex:ORG_MOH_XA ex:DALY_A ex:DALY_B ex:CONV2) }
+  ?with obo:OBI_0001938/obo:OBI_0001937 ?dw . ?without obo:OBI_0001938/obo:OBI_0001937 ?dwo . BIND(?dwo - ?dw AS ?dalys_averted)
+  ?fx obo:OBI_0001938/obo:OBI_0001937 ?rate ; rheop:currencyCode ?cur .
+  { SELECT ?programme ?payer ?cur (SUM(?amt) AS ?cost) WHERE { ?pay a rheo:0000077 ; rheo:1000062 ?programme ; rheo:1000053 ?payer ; rheop:currencyCode ?cur ; obo:OBI_0001938/obo:OBI_0001937 ?amt }
+    GROUP BY ?programme ?payer ?cur }
+  BIND(?cost * ?rate AS ?cost_usd)
+}

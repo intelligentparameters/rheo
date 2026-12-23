@@ -1,0 +1,23 @@
+# CQ39: Under an international reference pricing rule, which country's GDP (PPP)-adjusted net price sets the benchmark for a medicine, and at what price?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?country ?benchmark WHERE {
+  { SELECT ?rule ?country (SAMPLE(?a) AS ?benchmark) (COUNT(DISTINCT ?c2) AS ?lower) WHERE {
+      VALUES (?rule ?tech ?us) { (ex:IRP1 ex:I001 ex:CTY_US) }
+      ?gu a rheo:0000119 ; rheo:1000040 ?us ; rheop:measuredQuantity "GDP per capita, PPP" ; obo:OBI_0001938/obo:OBI_0001937 ?gdpus .
+      ?rule rheo:1000089 ?country . ?country rheop:jurisdictionCode ?code .
+      ?p a rheo:0000174 ; rheo:1000059 ?tech ; rheop:priceType "net" ; rheop:jurisdictionCode ?code ; obo:OBI_0001938/obo:OBI_0001937 ?price .
+      ?g a rheo:0000119 ; rheo:1000040 ?country ; rheop:measuredQuantity "GDP per capita, PPP" ; obo:OBI_0001938/obo:OBI_0001937 ?gdp .
+      BIND (?price * ?gdpus / ?gdp AS ?a)
+      OPTIONAL { ?rule rheo:1000089 ?c2 . ?c2 rheop:jurisdictionCode ?code2 .
+        ?p2 a rheo:0000174 ; rheo:1000059 ?tech ; rheop:priceType "net" ; rheop:jurisdictionCode ?code2 ; obo:OBI_0001938/obo:OBI_0001937 ?price2 .
+        ?g2 a rheo:0000119 ; rheo:1000040 ?c2 ; rheop:measuredQuantity "GDP per capita, PPP" ; obo:OBI_0001938/obo:OBI_0001937 ?gdp2 .
+        FILTER (?price2 * ?gdpus / ?gdp2 < ?a) }
+    } GROUP BY ?rule ?country }
+  ?rule rheop:benchmarkRank ?rank .
+  FILTER (?lower = ?rank - 1)
+}

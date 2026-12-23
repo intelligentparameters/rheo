@@ -1,0 +1,175 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:INV_T2 a obo:OBI_0000066 ;
+    rdfs:label "ZEL-3 randomised trial (fictional)" .
+
+ex:ARM_Z a rheo:0000099 ;
+    rdfs:label "ZEL-3 zelvatrine arm" ;
+    rheo:1000077 ex:I001 .
+
+ex:ARM_S a rheo:0000099 ;
+    rdfs:label "ZEL-3 standard care arm" ;
+    rheo:1000077 ex:I002 .
+
+ex:TP01 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP01 (fictional)" .
+
+ex:AL_TP01 a rheo:0000100 ;
+    rheo:1000040 ex:TP01 ;
+    rheo:1000074 ex:ARM_Z ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP01 a rheo:0000090 ;
+    rheo:1000040 ex:TP01 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.8 ] .
+
+ex:TP02 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP02 (fictional)" .
+
+ex:AL_TP02 a rheo:0000100 ;
+    rheo:1000040 ex:TP02 ;
+    rheo:1000074 ex:ARM_Z ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP02 a rheo:0000090 ;
+    rheo:1000040 ex:TP02 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.76 ] .
+
+ex:TP03 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP03 (fictional)" .
+
+ex:AL_TP03 a rheo:0000100 ;
+    rheo:1000040 ex:TP03 ;
+    rheo:1000074 ex:ARM_Z ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP03 a rheo:0000090 ;
+    rheo:1000040 ex:TP03 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    rheop:missingnessReason "not reported" .
+
+ex:TP04 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP04 (fictional)" .
+
+ex:AL_TP04 a rheo:0000100 ;
+    rheo:1000040 ex:TP04 ;
+    rheo:1000074 ex:ARM_Z ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP04 a rheo:0000090 ;
+    rheo:1000040 ex:TP04 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.72 ] .
+
+ex:TP05 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP05 (fictional)" .
+
+ex:AL_TP05 a rheo:0000100 ;
+    rheo:1000040 ex:TP05 ;
+    rheo:1000074 ex:ARM_S ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP05 a rheo:0000090 ;
+    rheo:1000040 ex:TP05 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.7 ] .
+
+ex:TP06 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP06 (fictional)" .
+
+ex:AL_TP06 a rheo:0000100 ;
+    rheo:1000040 ex:TP06 ;
+    rheo:1000074 ex:ARM_S ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP06 a rheo:0000090 ;
+    rheo:1000040 ex:TP06 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    rheop:missingnessReason "not reported" .
+
+ex:TP07 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP07 (fictional)" .
+
+ex:AL_TP07 a rheo:0000100 ;
+    rheo:1000040 ex:TP07 ;
+    rheo:1000074 ex:ARM_S ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP07 a rheo:0000090 ;
+    rheo:1000040 ex:TP07 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    rheop:missingnessReason "not reported" .
+
+ex:TP08 a obo:NCBITaxon_9606 ;
+    rdfs:label "ZEL-3 participant TP08 (fictional)" .
+
+ex:AL_TP08 a rheo:0000100 ;
+    rheo:1000040 ex:TP08 ;
+    rheo:1000074 ex:ARM_S ;
+    rheop:observationDate "2024-12-01"^^xsd:date .
+
+ex:UM_TP08 a rheo:0000090 ;
+    rheo:1000040 ex:TP08 ;
+    rheop:observationDate "2025-12-01"^^xsd:date ;
+    rheop:timePoint 1.0 ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ;
+    rheop:valuationMethod "EQ-5D with a value set" ;
+    rheop:instrument "EQ-5D" ;
+    rheop:instrumentVersion "3L" ;
+    rheop:valueSet "UK" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.66 ] .
+
+ex:DS_T2 a rheo:0000035 ;
+    rdfs:label "ZEL-3 trial dataset, 12-month follow-up (fictional)" ;
+    rheo:1000063 ex:AL_TP01, ex:AL_TP02, ex:AL_TP03, ex:AL_TP04, ex:AL_TP05, ex:AL_TP06, ex:AL_TP07, ex:AL_TP08, ex:UM_TP01, ex:UM_TP02, ex:UM_TP03, ex:UM_TP04, ex:UM_TP05, ex:UM_TP06, ex:UM_TP07, ex:UM_TP08 .

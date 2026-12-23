@@ -1,0 +1,12 @@
+# CQ37: How much staff time did a consultation use, by staff group, and what did it cost from a stated perspective?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?staff_group ?hours ?cost WHERE {
+  VALUES (?consultation ?perspective) { (ex:OPC13 ex:PSP_NHS) }
+  ?r a rheo:0000071 ; rheo:1000041 ?consultation ; rheo:1000004 ?staff_group ; obo:OBI_0001938/obo:OBI_0001937 ?hours .
+  ?c a rheo:0000172 ; rheo:1000047 ?r ; rheo:1000049 ?perspective ; obo:OBI_0001938/obo:OBI_0001937 ?cost .
+}
+ORDER BY ?staff_group

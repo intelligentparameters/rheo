@@ -1,0 +1,14 @@
+# CQ18: In a stated year, how many patient movements were there from each care setting to each other care setting?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?origin ?destination (COUNT(?m) AS ?movements) WHERE {
+  VALUES ?year { "2025" }
+  # 0.2.2: a patient movement records where it starts and ends with RO has start location and has end location
+  ?m a rheo:0000058 ; obo:RO_0002231 ?origin ; obo:RO_0002232 ?destination ; rheop:periodStart ?d . FILTER (STRSTARTS(STR(?d), ?year))
+}
+GROUP BY ?origin ?destination ORDER BY ?origin ?destination

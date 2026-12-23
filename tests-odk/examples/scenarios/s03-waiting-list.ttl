@@ -1,0 +1,74 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:WAIT a rheo:0000064 ;
+    rdfs:label "Waiting for first specialist assessment, Merrow clinic (fictional)" .
+
+ex:GRP_WAIT a rheo:0000118 ;
+    rdfs:label "People waiting for first specialist assessment, Merrow clinic (fictional)" ;
+    rheo:1000085 ex:WAIT .
+
+ex:SM_W0 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_WAIT ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ;
+    rheop:observationDate "2025-03-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_W1 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_WAIT ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 130.0 ] ;
+    rheop:observationDate "2025-04-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_W2 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_WAIT ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ;
+    rheop:observationDate "2025-05-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_in4 a rheo:0000080 ;
+    rheo:1000051 ex:SET_gp ;
+    rheo:1000052 ex:GRP_WAIT ;
+    rheop:periodStart "2025-04-01"^^xsd:date ;
+    rheop:periodEnd "2025-04-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 50.0 ] ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_out4 a rheo:0000080 ;
+    rheo:1000051 ex:GRP_WAIT ;
+    rheo:1000052 ex:SET_clinic ;
+    rheop:periodStart "2025-04-01"^^xsd:date ;
+    rheop:periodEnd "2025-04-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40.0 ] ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_in5 a rheo:0000080 ;
+    rheo:1000051 ex:SET_gp ;
+    rheo:1000052 ex:GRP_WAIT ;
+    rheop:periodStart "2025-05-01"^^xsd:date ;
+    rheop:periodEnd "2025-05-31"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 45.0 ] ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_out5 a rheo:0000080 ;
+    rheo:1000051 ex:GRP_WAIT ;
+    rheo:1000052 ex:SET_clinic ;
+    rheop:periodStart "2025-05-01"^^xsd:date ;
+    rheop:periodEnd "2025-05-31"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 55.0 ] ;
+    rheop:measurementBasis "observed" .
+
+ex:STK_beds a rheo:0000043 ;
+    rdfs:label "Beds for Merrow's disease patients, fictional hospital trust" .
+
+ex:SM_beds a rheo:0000079 ;
+    rheo:1000060 ex:STK_beds ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] ;
+    rheop:observationDate "2025-06-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .

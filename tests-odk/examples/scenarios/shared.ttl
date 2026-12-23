@@ -1,0 +1,318 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:SET_home a rheo:0000042 ;
+    rdfs:label "Patient's home (fictional)" .
+
+ex:SET_gp a rheo:0000042 ;
+    rdfs:label "General practice (fictional)" .
+
+ex:SET_ed a rheo:0000042 ;
+    rdfs:label "Emergency department, fictional hospital trust (fictional)" .
+
+ex:SET_ward a rheo:0000042 ;
+    rdfs:label "Medical ward, fictional hospital trust (fictional)" .
+
+ex:SET_clinic a rheo:0000042 ;
+    rdfs:label "Outpatient clinic, fictional hospital trust (fictional)" .
+
+ex:ORG_TRUST a obo:OBI_0000245 ;
+    rdfs:label "Fictional NHS hospital trust" .
+
+ex:ORG_COMM a obo:OBI_0000245 ;
+    rdfs:label "Fictional health commissioner" .
+
+ex:ORG_AMB a obo:OBI_0000245 ;
+    rdfs:label "Fictional ambulance service" .
+
+ex:ORG_MAH a obo:OBI_0000245 ;
+    rdfs:label "Fictional manufacturer of zelvatrine" .
+
+ex:ORG_HTA a obo:OBI_0000245 ;
+    rdfs:label "Fictional HTA body" .
+
+ex:ORG_CLINIC_XA a obo:OBI_0000245 ;
+    rdfs:label "Fictional private clinic, country XA" .
+
+ex:ORG_INS_XA a obo:OBI_0000245 ;
+    rdfs:label "Fictional health insurer, country XA" .
+
+ex:ORG_SSS a obo:OBI_0000245 ;
+    rdfs:label "Fictional stop smoking service" .
+
+ex:ORG_NAT a obo:OBI_0000245 ;
+    rdfs:label "Fictional national tariff body" .
+
+ex:ORG_LA_PH a obo:OBI_0000245 ;
+    rdfs:label "Fictional local authority public health team" .
+
+ex:CT_ambulance a rheo:0000122 ;
+    rdfs:label "Emergency ambulance journey (care process type, fictional)" .
+
+ex:CT_ed a rheo:0000122 ;
+    rdfs:label "Emergency department attendance (care process type, fictional)" .
+
+ex:CT_bedday a rheo:0000123 ;
+    rdfs:label "Hospital bed day, medical ward (resource type, fictional)" .
+
+ex:CT_zelpack a rheo:0000123 ;
+    rdfs:label "Zelvatrine 28-day pack (resource type, fictional)" .
+
+ex:CT_outpatient a rheo:0000122 ;
+    rdfs:label "Outpatient follow-up visit (care process type, fictional)" .
+
+ex:CT_carehour a rheo:0000123 ;
+    rdfs:label "Hour of informal care (resource type, fictional)" .
+
+ex:CT_workday a rheo:0000123 ;
+    rdfs:label "Day of paid work lost through ill health (resource type, fictional)" .
+
+ex:CT_testkit a rheo:0000123 ;
+    rdfs:label "MerrowScreen rapid test kit (resource type, fictional)" .
+
+ex:CT_ssssession a rheo:0000122 ;
+    rdfs:label "Stop smoking support session attendance (care process type, fictional)" .
+
+ex:CT_nrt a rheo:0000123 ;
+    rdfs:label "Nicotine replacement therapy weekly supply (resource type, fictional)" .
+
+ex:S009 a rheo:0000022 ;
+    rdfs:label "Fictional unit costs of informal care and lost productivity 2025" ;
+    dcterms:bibliographicCitation "Fictional Costing Group. Unit costs of informal care and productivity losses 2025 (fictional)." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S010 a rheo:0000022 ;
+    rdfs:label "Fictional national schedule of hospital costs 2025" ;
+    dcterms:bibliographicCitation "Fictional Health Costs Unit. National schedule of hospital costs 2025 (fictional)." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S011 a rheo:0000022 ;
+    rdfs:label "Fictional managed access agreement for zelvatrine" ;
+    dcterms:bibliographicCitation "Fictional commissioner and manufacturer. Managed access agreement for zelvatrine (fictional, confidential). 2026." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S012 a rheo:0000022 ;
+    rdfs:label "Fictional purchasing power parity table 2025" ;
+    dcterms:bibliographicCitation "Fictional Statistics Office. Purchasing power parities 2025 (fictional)." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S013 a rheo:0000022 ;
+    rdfs:label "Fictional MerrowScreen diagnostic accuracy study" ;
+    dcterms:bibliographicCitation "Fictional Author E et al. Accuracy of the MerrowScreen rapid test (fictional). 2024." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S014 a rheo:0000022 ;
+    rdfs:label "Fictional stop smoking service unit costs" ;
+    dcterms:bibliographicCitation "Fictional Public Health Team. Stop smoking service unit costs 2025 (fictional)." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:S015 a rheo:0000022 ;
+    rdfs:label "Fictional national incidence report for Merrow's disease" ;
+    dcterms:bibliographicCitation "Fictional Registry Office. Incidence of Merrow's disease 2025 (fictional)." ;
+    dcterms:issued "2025-06-30"^^xsd:date .
+
+ex:PSP_NHS a rheo:0000072 ;
+    rdfs:label "NHS and personal social services perspective (fictional example)" ;
+    rheo:1000050 ex:CT_ambulance, ex:CT_ed, ex:CT_bedday, ex:CT_zelpack, ex:CT_outpatient, ex:CT_testkit, ex:CT_ssssession, ex:CT_nrt, ex:CT_admission .
+
+ex:PSP_SOC a rheo:0000072 ;
+    rdfs:label "Societal perspective (fictional example)" ;
+    rheo:1000050 ex:CT_ambulance, ex:CT_ed, ex:CT_bedday, ex:CT_zelpack, ex:CT_outpatient, ex:CT_carehour, ex:CT_workday, ex:CT_testkit, ex:CT_ssssession, ex:CT_nrt, ex:CT_admission .
+
+ex:PSP_NHS rheo:1000121 ex:ORG_COMM .
+
+ex:PSP_PUBLIC a rheo:0000072 ;
+    rdfs:label "Public sector (local authority) perspective (fictional example)" ;
+    rheo:1000050 ex:CT_ssssession, ex:CT_nrt .
+
+ex:THR1 a rheo:0000117 ;
+    rdfs:label "Cost-effectiveness threshold: GBP 25,000 per QALY gained (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 25000.0 ] ;
+    rheop:unitLabel "GBP per QALY gained" ;
+    rheop:currencyCode "GBP" ;
+    rheo:1000057 ex:ORG_HTA .
+
+ex:MECH_CASE a rheo:0000173 ;
+    rdfs:label "Case-based payment by national tariff (fictional example)" .
+
+ex:MECH_BLOCK a rheo:0000173 ;
+    rdfs:label "Block contract (fictional example)" .
+
+ex:MECH_FFS a rheo:0000173 ;
+    rdfs:label "Fee for service (fictional example)" .
+
+ex:UC_amb a rheo:0000014 ;
+    rdfs:label "Unit cost: emergency ambulance journey (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 450.0 ] ;
+    rheop:unitLabel "GBP per journey" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_ambulance ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line AMB-03" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_amb .
+ex:UNC_UC_amb a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40.0 ] ] .
+
+ex:UC_ed a rheo:0000014 ;
+    rdfs:label "Unit cost: emergency department attendance (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 300.0 ] ;
+    rheop:unitLabel "GBP per attendance" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_ed ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line ED-07" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_ed .
+ex:UNC_UC_ed a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 25.0 ] ] .
+
+ex:UC_bed a rheo:0000014 ;
+    rdfs:label "Unit cost: hospital bed day, medical ward (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 520.0 ] ;
+    rheop:unitLabel "GBP per bed day" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_bedday ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line MED-11" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_bed .
+ex:UNC_UC_bed a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 45.0 ] ] .
+
+ex:UC_zel a rheo:0000014 ;
+    rdfs:label "Unit cost: zelvatrine 28-day pack (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1200.0 ] ;
+    rheop:unitLabel "GBP per 28-day pack" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_zelpack ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Drug tariff entry Z-2 (list price)" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_zel .
+ex:UNC_UC_zel a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.01 ] ] .
+
+ex:UC_opd a rheo:0000014 ;
+    rdfs:label "Unit cost: outpatient follow-up visit (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 180.0 ] ;
+    rheop:unitLabel "GBP per visit" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_outpatient ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line OP-21" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_opd .
+ex:UNC_UC_opd a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 15.0 ] ] .
+
+ex:UC_kit a rheo:0000014 ;
+    rdfs:label "Unit cost: merrowscreen rapid test kit (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 25.0 ] ;
+    rheop:unitLabel "GBP per test kit" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_testkit ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Line DX-02" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_kit .
+ex:UNC_UC_kit a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2.0 ] ] .
+
+ex:UC_sess a rheo:0000014 ;
+    rdfs:label "Unit cost: stop smoking support session attendance (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.0 ] ;
+    rheop:unitLabel "GBP per attendance" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_ssssession ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S014 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Service average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_sess .
+ex:UNC_UC_sess a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ] .
+
+ex:UC_nrt a rheo:0000014 ;
+    rdfs:label "Unit cost: nicotine replacement therapy weekly supply (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 15.0 ] ;
+    rheop:unitLabel "GBP per weekly supply" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_nrt ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S014 ;
+    rheop:sourceLocation "Table 2" ;
+    rheop:estimationMethod "Service average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_nrt .
+ex:UNC_UC_nrt a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.5 ] ] .
+
+ex:UC_care a rheo:0000014 ;
+    rdfs:label "Unit cost: hour of informal care (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 25.0 ] ;
+    rheop:unitLabel "GBP per hour" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_carehour ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S009 ;
+    rheop:sourceLocation "Table 3" ;
+    rheop:estimationMethod "Replacement cost: hourly cost of a paid care worker" ;
+    rheop:perspectiveLabel "Societal" ;
+    rheo:1000049 ex:PSP_SOC ;
+    rheo:1000006 ex:UNC_UC_care .
+ex:UNC_UC_care a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3.0 ] ] .
+
+ex:UC_work a rheo:0000014 ;
+    rdfs:label "Unit cost: day of paid work lost (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 160.0 ] ;
+    rheop:unitLabel "GBP per day" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_workday ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S009 ;
+    rheop:sourceLocation "Table 5" ;
+    rheop:estimationMethod "Human capital method: mean daily gross earnings" ;
+    rheop:perspectiveLabel "Societal" ;
+    rheo:1000049 ex:PSP_SOC ;
+    rheo:1000006 ex:UNC_UC_work .
+ex:UNC_UC_work a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.0 ] ] .

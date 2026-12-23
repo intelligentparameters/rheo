@@ -1,0 +1,46 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:CT_xa_outpatient a rheo:0000122 ;
+    rdfs:label "Outpatient visit, country XA (care process type, fictional)" .
+
+ex:CT_xa_malaria_test a rheo:0000122 ;
+    rdfs:label "Malaria rapid test, country XA (care process type, fictional)" .
+
+ex:CT_xa_medicine a rheo:0000123 ;
+    rdfs:label "Medicine supply, country XA (resource type, fictional)" .
+
+ex:BEN_XA a rheo:0000103 ;
+    rdfs:label "Benefit package of the fictional health insurer, country XA, 2025" ;
+    rheo:1000057 ex:ORG_INS_XA ;
+    rheo:1000070 ex:CT_xa_outpatient, ex:CT_xa_malaria_test ;
+    rheop:periodStart "2025-01-01"^^xsd:date .
+
+ex:ENR_HH3 a rheo:0000104 ;
+    rheo:1000040 ex:HH3 ;
+    rheo:1000071 ex:ORG_INS_XA ;
+    rheop:periodStart "2025-01-01"^^xsd:date ;
+    rheop:periodEnd "2025-12-31"^^xsd:date .
+
+ex:HH3_M1 a obo:NCBITaxon_9606 ;
+    rdfs:label "Member of household HH3 (fictional)" .
+
+ex:SVC_HH3 a rheo:0000048 ;
+    rdfs:label "Outpatient visit by a member of household HH3 (fictional)" ;
+    obo:BFO_0000066 ex:SET_clinic ;
+    obo:RO_0000057 ex:HH3_M1, ex:ORG_CLINIC_XA .
+
+ex:RU_S17 a rheo:0000071 ;
+    rheo:1000041 ex:SVC_HH3 ;
+    rheo:1000004 ex:CT_xa_outpatient ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ;
+    rheop:unitLabel "visits" ;
+    rheop:observationDate "2025-08-01"^^xsd:date .
+
+ex:PAY_OOP_HH3 rheo:1000062 ex:SVC_HH3 .

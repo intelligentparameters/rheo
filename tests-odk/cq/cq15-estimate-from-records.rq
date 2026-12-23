@@ -1,0 +1,15 @@
+# CQ15: Does an estimate agree with the records it was calculated from (events of its kind among those at risk in its dataset)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?estimate ?value (COUNT(?t) AS ?at_risk) (SUM(IF(?event_happened, 1, 0)) AS ?events) WHERE {
+  VALUES ?estimate { ex:PR010 }
+  ?estimate obo:OBI_0001938/obo:OBI_0001937 ?value ; rheo:1000025 ?ds ; rheo:1000003 ?event .
+  ?event rheo:1000083 ?from_state ; rheo:1000084 ?to_state .
+  ?ds rheo:1000063 ?t . ?t rheo:1000045 ?a ; rheo:1000046 ?b . ?a rheo:1000042 ?from_state . ?b rheo:1000042 ?xb .
+  BIND (?xb = ?to_state || EXISTS { ?xb (rheo:1000081|rheo:1000082)+ ?to_state } AS ?event_happened)
+}
+GROUP BY ?estimate ?value

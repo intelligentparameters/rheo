@@ -1,0 +1,24 @@
+# CQ38: Is each option cost-effective at the decision threshold, judged by its quadrant and net monetary benefit (incremental cost and QALYs from the same run, same currency, unit and price year)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?result ?icer ?inc_cost ?inc_qalys ?quadrant ?net_monetary_benefit ?verdict WHERE {
+  VALUES ?threshold_spec { ex:THR1 }
+  ?threshold_spec obo:OBI_0001938/obo:OBI_0001937 ?lambda ; rheop:currencyCode ?cur ; rheop:unitLabel ?unit .
+  ?result a rheo:0000032 ; rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938/obo:OBI_0001937 ?icer ; rheop:currencyCode ?cur ; rheop:unitLabel ?unit ; rheo:1000019 ?run .
+  OPTIONAL { ?rc a rheo:0000032 ; rheop:measuredQuantity "incremental cost" ; rheop:currencyCode ?cur ; obo:OBI_0001938/obo:OBI_0001937 ?inc_cost ; rheo:1000019 ?run .
+    FILTER NOT EXISTS { ?result rheo:1000031 ?o1 . FILTER NOT EXISTS { ?rc rheo:1000031 ?o1 } }
+    FILTER NOT EXISTS { ?result rheop:priceYear ?py1 . ?rc rheop:priceYear ?py2 . FILTER (STR(?py1) != STR(?py2)) } }
+  OPTIONAL { ?rq a rheo:0000032 ; rheop:measuredQuantity "incremental QALYs" ; obo:OBI_0001938/obo:OBI_0001937 ?inc_qalys ; rheo:1000019 ?run .
+    FILTER NOT EXISTS { ?result rheo:1000031 ?o2 . FILTER NOT EXISTS { ?rq rheo:1000031 ?o2 } } }
+  BIND (?lambda * ?inc_qalys - ?inc_cost AS ?net_monetary_benefit)
+  BIND (IF(?inc_qalys > 0 && ?inc_cost <= 0, "dominant", IF(?inc_qalys <= 0 && ?inc_cost >= 0, "dominated",
+        IF(?inc_qalys > 0, "more effective, more costly", "less effective, less costly"))) AS ?quadrant)
+  BIND (IF(!BOUND(?inc_cost) || !BOUND(?inc_qalys), "cannot judge: incremental cost or QALYs missing",
+        IF(?net_monetary_benefit >= 0, "cost-effective at the threshold", "not cost-effective at the threshold")) AS ?verdict)
+}
+ORDER BY ?result

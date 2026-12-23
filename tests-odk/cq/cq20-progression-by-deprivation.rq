@@ -1,0 +1,15 @@
+# CQ20: How does first-year progression differ by the deprivation quintile of the area people live in (an equity question)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?quintile (COUNT(?t) AS ?at_risk) (SUM(IF(?progressed, 1, 0)) AS ?progressed_n) WHERE {
+  VALUES (?event ?scheme) { (ex:ET_progression ex:MD_v1) }
+  ?event rheo:1000083 ?from_state ; rheo:1000084 ?to_state .
+  ?t rheo:1000045 ?a ; rheo:1000046 ?b . ?a rheo:1000042 ?from_state ; rheo:1000043 ?scheme ; rheo:1000040 ?person . ?b rheo:1000043 ?scheme ; rheo:1000042 ?xb .
+  BIND (?xb = ?to_state || EXISTS { ?xb (rheo:1000081|rheo:1000082)+ ?to_state } AS ?progressed)
+  ?person obo:RO_0001025 ?area . ?d rheo:1000040 ?area ; rheo:1000043 ex:DEP_v1 ; rheo:1000042 ?quintile .
+}
+GROUP BY ?quintile ORDER BY ?quintile

@@ -1,0 +1,9 @@
+# CQ4: Which parameter assignments rest on a modelling assumption rather than on an estimate?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?assignment ?version ?parameter ?assumption WHERE {
+  ?assignment rheo:1000011 ?assumption ; rheo:1000013 ?version ; rheo:1000012 ?parameter .
+}
+ORDER BY ?assignment

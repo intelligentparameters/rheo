@@ -1,0 +1,11 @@
+# CQ26: In the trial, how complete is the 12-month follow-up in each arm, and what is the complete-case mean utility?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?arm (COUNT(DISTINCT ?p) AS ?allocated) (COUNT(?u) AS ?observed) (AVG(?u) AS ?complete_case_mean) WHERE {
+  ?al a rheo:0000100 ; rheo:1000040 ?p ; rheo:1000074 ?arm .
+  OPTIONAL { ?m a rheo:0000090 ; rheo:1000040 ?p ; obo:OBI_0001938/obo:OBI_0001937 ?u }
+}
+GROUP BY ?arm ORDER BY ?arm

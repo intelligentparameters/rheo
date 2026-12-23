@@ -1,0 +1,40 @@
+# Operational reading of 'is confidential' (rheop:isConfidential, until 0.5.1 RHEO_2000046), RHEO 0.3.0 (review point 8; revised after review A). The flag
+# records a designation; it does not restrict access by itself. Software that publishes or shares RHEO records must act on
+# it. This query builds a public view: every triple except the values that would disclose a confidential value. A value is
+# withheld when its record is confidential, is taken from a confidential source, or is calculated from such a record along
+# any chain of derived estimates (1000026), unit costs used (1000048), totals (1000100), adjustments and their factors
+# (1000101, 1000102), comparisons (1000105) or the agreement a payment was made under (1000088). The values withheld are
+# the number (since the audit round 2 fix of 22 November 2026, the value of the record's OBI value specification), the
+# uncertainty of the record (the value of its STATO standard error part, its interval limits, its distribution parameters as
+# text and as structured values) and correlations involving it (the value of a coefficient or covariance part); model results are withheld when any assignment of their run rests
+# on such a record, with or without a currency. run_demo.py tests this on planted records without reusing this logic.
+# A limit remains: a confidential value can sometimes be worked out from published results and other published inputs.
+PREFIX rheo:  <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+PREFIX obo:   <http://purl.obolibrary.org/obo/>
+
+CONSTRUCT { ?s ?p ?o } WHERE {
+  ?s ?p ?o .
+  # ?s may be the value specification of a record (?vrec), or of a STATO part of a record (?prec); the record is then ?r
+  OPTIONAL { ?vrec obo:OBI_0001938 ?s }
+  OPTIONAL { ?prec obo:BFO_0000051 ?part . ?part obo:OBI_0001938 ?s }
+  BIND (COALESCE(?prec, ?vrec, ?s) AS ?r)
+  FILTER (!((?p = obo:OBI_0001937 || ?p IN (rheop:lowerLimit, rheop:upperLimit, rheop:distributionParameterText)) && (
+       # the record itself, or a record calculated from a confidential one
+       EXISTS { ?r (rheo:1000026|rheo:1000048|rheo:1000100|rheo:1000101|rheo:1000102|rheo:1000105|rheo:1000088)* ?c .
+                { ?c rheop:isConfidential true } UNION { ?c rheo:1000025 ?src . ?src rheop:isConfidential true } }
+       # the uncertainty specification of such a record
+    || EXISTS { ?owner rheo:1000006 ?r . ?owner (rheo:1000026|rheo:1000048|rheo:1000100|rheo:1000101|rheo:1000102|rheo:1000105)* ?c .
+                { ?c rheop:isConfidential true } UNION { ?c rheo:1000025 ?src . ?src rheop:isConfidential true } }
+       # a structured distribution parameter of such a record
+    || EXISTS { ?u rheo:1000111 ?r . ?owner rheo:1000006 ?u . ?owner (rheo:1000026|rheo:1000048|rheo:1000100|rheo:1000101|rheo:1000102|rheo:1000105)* ?c .
+                { ?c rheop:isConfidential true } UNION { ?c rheo:1000025 ?src . ?src rheop:isConfidential true } }
+       # a correlation involving such a record
+    || EXISTS { ?r rheo:1000113 ?u . ?owner rheo:1000006 ?u . ?owner (rheo:1000026|rheo:1000048|rheo:1000100|rheo:1000101|rheo:1000102|rheo:1000105)* ?c .
+                { ?c rheop:isConfidential true } UNION { ?c rheo:1000025 ?src . ?src rheop:isConfidential true } }
+       # a model result whose run used such a record
+    || EXISTS { ?r rheo:1000019 ?run . ?run rheo:1000018 ?a . ?a rheo:1000010|rheo:1000011 ?e .
+                ?e (rheo:1000026|rheo:1000048|rheo:1000100|rheo:1000101|rheo:1000102|rheo:1000105)* ?c .
+                { ?c rheop:isConfidential true } UNION { ?c rheo:1000025 ?src . ?src rheop:isConfidential true } }
+  )))
+}

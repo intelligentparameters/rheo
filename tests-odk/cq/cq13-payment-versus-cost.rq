@@ -1,0 +1,16 @@
+# CQ13: For each payment made under a tariff, how does the amount compare with the cost of the resources used in the process it paid for (like for like)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?payment ?process ?group ?paid ?cost (?paid - ?cost AS ?difference) WHERE {
+  VALUES ?perspective { ex:PSP_NHS }
+  ?payment a rheo:0000077 ; rheo:1000055 ?tariff ; rheo:1000062 ?process ; obo:OBI_0001938/obo:OBI_0001937 ?paid .
+  OPTIONAL { ?ga a rheo:0000114 ; rheo:1000041 ?process ; rheo:1000086 ?group }
+  { SELECT ?process ?perspective (SUM(?c) AS ?cost) WHERE {
+      { SELECT DISTINCT ?process WHERE { ?pay0 a rheo:0000077 ; rheo:1000055 ?t0 ; rheo:1000062 ?process } }
+      ?cr a rheo:0000172 ; rheo:1000049 ?perspective ; rheo:1000047 ?r ; obo:OBI_0001938/obo:OBI_0001937 ?c .
+      FILTER EXISTS { ?r rheo:1000041 ?p . ?p obo:BFO_0000050* ?process } } GROUP BY ?process ?perspective }
+}

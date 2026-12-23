@@ -1,0 +1,13 @@
+# CQ14: How do the observed transitions divide into replacement, novation and innovation (the RNI profile), period by period?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?from_date ?to_date ?rni (COUNT(?t) AS ?n) WHERE {
+  ?t a rheo:0000067 ; rheo:1000045 ?a ; rheo:1000046 ?b . ?a rheop:observationDate ?from_date . ?b rheop:observationDate ?to_date .
+  ?t rdf:type ?rni . FILTER (?rni IN (rheo:0000068, rheo:0000069, rheo:0000070))
+}
+GROUP BY ?from_date ?to_date ?rni ORDER BY ?from_date ?rni

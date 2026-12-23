@@ -1,0 +1,457 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:K01 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K01 (fictional)" .
+
+ex:K02 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K02 (fictional)" .
+
+ex:K03 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K03 (fictional)" .
+
+ex:K04 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K04 (fictional)" .
+
+ex:K05 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K05 (fictional)" .
+
+ex:K06 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K06 (fictional)" .
+
+ex:K07 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K07 (fictional)" .
+
+ex:K08 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K08 (fictional)" .
+
+ex:K09 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K09 (fictional)" .
+
+ex:K10 a obo:NCBITaxon_9606 ;
+    rdfs:label "Registry patient K10 (fictional)" .
+
+ex:SCH_MD a rheo:0000110 ;
+    rdfs:label "Merrow's disease state classification (all versions)" .
+
+ex:MD_v1 a rheo:0000065 ;
+    rdfs:label "Merrow's disease state classification, version 1 (stable, progressed, dead)" ;
+    rheo:1000080 ex:SCH_MD .
+
+ex:MD_v2 a rheo:0000065 ;
+    rdfs:label "Merrow's disease state classification, version 2 (new severity score splits progressed disease)" ;
+    rheo:1000080 ex:SCH_MD .
+
+ex:MDS_stable a rheo:0000021 ;
+    rdfs:label "Stable disease" ;
+    rheo:1000044 ex:MD_v1, ex:MD_v2 .
+
+ex:MDS_progressed a rheo:0000021 ;
+    rdfs:label "Progressed disease" ;
+    rheo:1000044 ex:MD_v1 .
+
+ex:MDS_dead a rheo:0000021 ;
+    rdfs:label "Dead" ;
+    rheo:1000044 ex:MD_v1, ex:MD_v2 .
+
+ex:MDS_mild a rheo:0000021 ;
+    rdfs:label "Progressed disease, mild" ;
+    rheo:1000044 ex:MD_v2 ;
+    rheo:1000081 ex:MDS_progressed .
+
+ex:MDS_severe a rheo:0000021 ;
+    rdfs:label "Progressed disease, severe" ;
+    rheo:1000044 ex:MD_v2 ;
+    rheo:1000081 ex:MDS_progressed .
+
+ex:ET_progression rheo:1000083 ex:MDS_stable ; rheo:1000084 ex:MDS_progressed .
+
+ex:TS_MD_v1 a rheo:0000134 ;
+    rdfs:label "Registry transition rules for the Merrow's disease classification, v1: no transition leaves dead (fictional)" ;
+    rheo:1000096 ex:MD_v1 ;
+    rheo:1000097 ex:MDS_dead .
+
+ex:TS_MD_v2 a rheo:0000134 ;
+    rdfs:label "Registry transition rules for the Merrow's disease classification, v2: no transition leaves dead (fictional)" ;
+    rheo:1000096 ex:MD_v2 ;
+    rheo:1000097 ex:MDS_dead .
+
+ex:EV_K03 a rheo:0000111 ;
+    rdfs:label "Progression of K03's disease, 2024 (fictional)" ;
+    obo:RO_0000057 ex:K03 .
+
+ex:TR_K03_1 rheo:1000041 ex:EV_K03 .
+
+# a discrete clinical event (fourth pass): clinical event covers discrete events such as a stroke, a fracture or an admission
+ex:EV_K03_ADM a rheo:0000170 ;
+    rdfs:label "Hospital admission of K03, a discrete clinical event (fictional)" ;
+    obo:RO_0000057 ex:K03 .
+
+ex:OBS_K01a a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K01b a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K01c a rheo:0000066 ;
+    rheo:1000040 ex:K01 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K01_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K01a ;
+    rheo:1000046 ex:OBS_K01b .
+
+ex:TR_K01_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K01b ;
+    rheo:1000046 ex:OBS_K01c .
+
+ex:OBS_K02a a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K02b a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K02c a rheo:0000066 ;
+    rheo:1000040 ex:K02 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K02_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K02a ;
+    rheo:1000046 ex:OBS_K02b .
+
+ex:TR_K02_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K02b ;
+    rheo:1000046 ex:OBS_K02c .
+
+ex:OBS_K03a a rheo:0000066 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2024-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:OBS_K03b a rheo:0000066 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_progressed ;
+    rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2025-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:OBS_K03c a rheo:0000066 ;
+    rheo:1000040 ex:K03 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_severe ;
+    rheo:1000043 ex:MD_v2 ;
+    rheop:recordingTime "2026-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:TR_K03_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K03a ;
+    rheo:1000046 ex:OBS_K03b .
+
+ex:TR_K03_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K03b ;
+    rheo:1000046 ex:OBS_K03c .
+
+ex:OBS_K04a a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K04b a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K04c a rheo:0000066 ;
+    rheo:1000040 ex:K04 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K04_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K04a ;
+    rheo:1000046 ex:OBS_K04b .
+
+ex:TR_K04_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K04b ;
+    rheo:1000046 ex:OBS_K04c .
+
+ex:OBS_K05a a rheo:0000066 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2024-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:OBS_K05b a rheo:0000066 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2025-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:OBS_K05c a rheo:0000066 ;
+    rheo:1000040 ex:K05 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_mild ;
+    rheo:1000043 ex:MD_v2 ;
+    rheop:recordingTime "2026-01-20T10:00:00Z"^^xsd:dateTime .
+
+ex:TR_K05_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K05a ;
+    rheo:1000046 ex:OBS_K05b .
+
+ex:TR_K05_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K05b ;
+    rheo:1000046 ex:OBS_K05c .
+
+ex:OBS_K06a a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K06b a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K06c a rheo:0000066 ;
+    rheo:1000040 ex:K06 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K06_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K06a ;
+    rheo:1000046 ex:OBS_K06b .
+
+ex:TR_K06_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K06b ;
+    rheo:1000046 ex:OBS_K06c .
+
+ex:OBS_K07a a rheo:0000066 ;
+    rheo:1000040 ex:K07 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K07b a rheo:0000066 ;
+    rheo:1000040 ex:K07 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_progressed ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K07c a rheo:0000066 ;
+    rheo:1000040 ex:K07 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_dead ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K07_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K07a ;
+    rheo:1000046 ex:OBS_K07b .
+
+ex:TR_K07_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K07b ;
+    rheo:1000046 ex:OBS_K07c .
+
+ex:OBS_K08a a rheo:0000066 ;
+    rheo:1000040 ex:K08 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K08b a rheo:0000066 ;
+    rheo:1000040 ex:K08 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K08c a rheo:0000066 ;
+    rheo:1000040 ex:K08 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K08_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K08a ;
+    rheo:1000046 ex:OBS_K08b .
+
+ex:TR_K08_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K08b ;
+    rheo:1000046 ex:OBS_K08c .
+
+ex:OBS_K09a a rheo:0000066 ;
+    rheo:1000040 ex:K09 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K09b a rheo:0000066 ;
+    rheo:1000040 ex:K09 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K09c a rheo:0000066 ;
+    rheo:1000040 ex:K09 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K09_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K09a ;
+    rheo:1000046 ex:OBS_K09b .
+
+ex:TR_K09_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K09b ;
+    rheo:1000046 ex:OBS_K09c .
+
+ex:OBS_K10a a rheo:0000066 ;
+    rheo:1000040 ex:K10 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K10b a rheo:0000066 ;
+    rheo:1000040 ex:K10 ;
+    rheop:observationDate "2025-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v1 .
+
+ex:OBS_K10c a rheo:0000066 ;
+    rheo:1000040 ex:K10 ;
+    rheop:observationDate "2026-01-15"^^xsd:date ;
+    rheo:1000042 ex:MDS_stable ;
+    rheo:1000043 ex:MD_v2 .
+
+ex:TR_K10_1 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K10a ;
+    rheo:1000046 ex:OBS_K10b .
+
+ex:TR_K10_2 a rheo:0000067 ;
+    rheo:1000045 ex:OBS_K10b ;
+    rheo:1000046 ex:OBS_K10c .
+
+ex:DEATH_K07 a rheo:0000063 ;
+    rdfs:label "Death of registry patient K07 (fictional)" ;
+    obo:RO_0000057 ex:K07 .
+
+ex:MAINT_K01 a obo:OGMS_0000096 ;
+    rdfs:label "Maintenance treatment of K01 with standard care, 2024 (fictional)" ;
+    obo:RO_0000057 ex:K01 ;
+    rheop:periodStart "2024-02-01"^^xsd:date ;
+    rheop:periodEnd "2024-12-31"^^xsd:date .
+
+ex:RU_MAINT_K01 a rheo:0000071 ;
+    rheo:1000041 ex:MAINT_K01 ;
+    rheo:1000004 ex:CT_outpatient ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 6.0 ] ;
+    rheop:unitLabel "visits" ;
+    rheop:observationDate "2024-12-31"^^xsd:date .
+
+ex:TR_K01_1 rheo:1000110 ex:RU_MAINT_K01, ex:MAINT_K01 .
+
+ex:DS_COH a rheo:0000035 ;
+    rdfs:label "Merrow registry cohort extract 2024-2025 (fictional)" ;
+    rheo:1000063 ex:TR_K01_1, ex:TR_K02_1, ex:TR_K03_1, ex:TR_K04_1, ex:TR_K05_1, ex:TR_K06_1, ex:TR_K07_1, ex:TR_K08_1, ex:TR_K09_1, ex:TR_K10_1 .
+
+ex:P006 a rheo:0000004 ;
+    rdfs:label "Merrow registry cohort (fictional)" ;
+    rheop:populationCriteria "Adults with moderate Merrow's disease entered in the fictional registry in 2024." .
+
+ex:PR010 a rheo:0000016 ;
+    rdfs:label "Annual probability of progression, registry cohort (PR010)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.2 ] ;
+    rheop:unitLabel "probability per year" ;
+    rheop:unitCode "/a" ;
+    rheop:timeInterval "P1Y"^^xsd:duration ;
+    rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P003 ;
+    rheo:1000024 ex:P006 ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:DS_COH ;
+    rheop:sourceLocation "Transitions 2024-01 to 2025-01" ;
+    rheop:estimationMethod "Proportion of stable patients who progressed within one year: 2 of 10" ;
+    rheo:1000006 ex:UNC_PR010 .
+
+ex:UNC_PR010 a rheo:0000019 ;
+    rheop:distributionParameterText "alpha=2; beta=8" .
+
+ex:UNC_PR010 obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] .
+
+ex:DP002 a rheo:0000025 ;
+    rdfs:label "Progression of Merrow's disease on standard care (decision problem)" ;
+    rheo:1000022 ex:P003 ;
+    rheo:1000021 ex:I001 ;
+    rheo:1000023 ex:I002 ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:timeHorizon "lifetime" .
+
+ex:M002 a rheo:0000027 ;
+    rdfs:label "Merrow's disease progression model calibrated to registry records (fictional)" ;
+    rheo:1000020 ex:DP002 .
+
+ex:V201 a rheo:0000028 ;
+    rdfs:label "Registry-calibrated progression model version 1.0" ;
+    rheo:1000014 ex:M002 ;
+    rheop:versionLabel "1.0" ;
+    dcterms:issued "2026-02-01"^^xsd:date ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000016 ex:PAR_p_progress_sc, ex:PAR_u_stable .
+
+ex:A201 a rheo:0000030 ;
+    rheo:1000013 ex:V201 ;
+    rheo:1000012 ex:PAR_p_progress_sc ;
+    rheo:1000010 ex:PR010 ;
+    rheop:rationale "Registry records match the decision population." ;
+    rheop:analysisLabel "base case" .
+
+ex:A202 a rheo:0000030 ;
+    rheo:1000013 ex:V201 ;
+    rheo:1000012 ex:PAR_u_stable ;
+    rheo:1000010 ex:U018 ;
+    rheop:rationale "Corrected trial value." ;
+    rheop:analysisLabel "base case" .
+
+ex:RUN201 a rheo:0000031 ;
+    rdfs:label "Registry model base case run" ;
+    rheo:1000017 ex:V201 ;
+    rheop:analysisLabel "base case" ;
+    rheo:1000018 ex:A201, ex:A202 .
+
+ex:R201 a rheo:0000032 ;
+    rdfs:label "Expected years in stable disease, standard care (R201)" ;
+    rheop:measuredQuantity "expected years in stable disease" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4.1 ] ;
+    rheop:unitLabel "years" ;
+    rheo:1000019 ex:RUN201 ;
+    rheo:1000031 ex:I002 .

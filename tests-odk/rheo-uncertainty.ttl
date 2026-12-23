@@ -1,0 +1,212 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+obo:IAO_0000115 a owl:AnnotationProperty .
+
+obo:IAO_0000116 a owl:AnnotationProperty .
+
+obo:IAO_0000117 a owl:AnnotationProperty .
+
+obo:IAO_0000119 a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:issued a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+bibo:status a owl:AnnotationProperty .
+
+doap:bug-database a owl:AnnotationProperty .
+
+oboInOwl:hasExactSynonym a owl:AnnotationProperty .
+
+xsd:date a rdfs:Datatype .
+
+dcat:contactPoint a owl:AnnotationProperty .
+
+rheo:0000030 a owl:Class ;
+    rdfs:label "parameter assignment"@en ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo> .
+
+rheo:1000111 a owl:ObjectProperty ;
+    rdfs:label "has distribution parameter"@en ;
+    obo:IAO_0000115 "Relates an uncertainty specification to one of its structured distribution parameters."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (OLS4 API record for STATO_0000742 (definition source SEVCO); Open access full text via Europe PMC, PMC5732462 (Background and Methods, MVNorm and Bootstrap approaches))."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Degeling et al. 2017. Accounting for parameter uncertainty in the definition of parametric distributions used to describe individual patient variation in health economic models. https://doi.org/10.1186/s12874-017-0437-y",
+        "STATO 2026. STATO: the statistical methods ontology (release 2026-04-20), class probability distribution parameter (STATO_0000742). http://purl.obolibrary.org/obo/STATO_0000742" ;
+    rdfs:domain rheo:0000019 ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:range rheo:0000140 ;
+    rdfs:subPropertyOf obo:BFO_0000051 .
+
+rheo:1000114 a owl:ObjectProperty ;
+    rdfs:label "drawn in draw set"@en ;
+    obo:IAO_0000115 "Relates an uncertainty specification to a draw set in which its quantity was sampled."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (Open access full text https://pmc.ncbi.nlm.nih.gov/articles/PMC9742144/ , section 7 (Probabilistic sensitivity analysis) and Table 2; Open access full text via Europe PMC, PMC7744153 (Methods, Correlation of parameters and Sampling algorithm))."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163",
+        "Neine and Curran 2020. An algorithm to generate correlated input-parameters to be used in probabilistic sensitivity analyses. https://doi.org/10.1080/20016689.2020.1857052" ;
+    rdfs:domain rheo:0000019 ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:range rheo:0000143 .
+
+rheo:1000115 a owl:ObjectProperty ;
+    rdfs:label "draw set for run"@en ;
+    obo:IAO_0000115 "Relates a draw set to the model run, such as a probabilistic sensitivity analysis run, that used it."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (Open access full text https://pmc.ncbi.nlm.nih.gov/articles/PMC9742144/ , section 7 (Probabilistic sensitivity analysis) and Table 2; OLS4 API record for OBI_0000295 (parent relation))."@en,
+        "For a draw set that the run takes as an input. A draw set generated inside the run is an output of the run and is recorded with has specified output (OBI_0000299), not with this relation."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163",
+        "OBI 2026. Ontology for Biomedical Investigations (release 2026-11-03), relation is specified input of (OBI_0000295). http://purl.obolibrary.org/obo/OBI_0000295" ;
+    rdfs:domain rheo:0000143 ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:range rheo:0000031 ;
+    rdfs:subPropertyOf obo:OBI_0000295 .
+
+rheo:1000118 a owl:ObjectProperty ;
+    rdfs:label "part of joint specification"@en ;
+    obo:IAO_0000115 "Relates a correlation specification to the joint uncertainty specification whose dependence it helps to state."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (Open access full text via Europe PMC, PMC7744153 (Methods, Correlation of parameters and Sampling algorithm); Abstract only, PubMed 22583465 via NCBI E-utilities (full text at Value in Health not open))."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Naversnik and Rojnik 2012. Handling input correlations in pharmacoeconomic models. https://doi.org/10.1016/j.jval.2011.12.008",
+        "Neine and Curran 2020. An algorithm to generate correlated input-parameters to be used in probabilistic sensitivity analyses. https://doi.org/10.1080/20016689.2020.1857052" ;
+    rdfs:domain rheo:0000142 ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:range rheo:0000141 ;
+    rdfs:subPropertyOf obo:BFO_0000050 .
+
+obo:BFO_0000050 a owl:ObjectProperty .
+
+obo:IAO_0000027 a owl:Class .
+
+obo:OBI_0000295 a owl:ObjectProperty .
+
+obo:STATO_0000742 a owl:Class .
+
+rheo:0000031 a owl:Class ;
+    rdfs:label "model run"@en ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo> .
+
+rheo:1000112 a owl:ObjectProperty ;
+    rdfs:label "has marginal"@en ;
+    obo:IAO_0000115 "Relates a joint uncertainty specification to the uncertainty specification of one of the quantities it covers."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (Open access full text via Europe PMC, PMC7744153 (Methods, Correlation of parameters and Sampling algorithm); Abstract only, PubMed 22583465 via NCBI E-utilities (full text at Value in Health not open))."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Naversnik and Rojnik 2012. Handling input correlations in pharmacoeconomic models. https://doi.org/10.1016/j.jval.2011.12.008",
+        "Neine and Curran 2020. An algorithm to generate correlated input-parameters to be used in probabilistic sensitivity analyses. https://doi.org/10.1080/20016689.2020.1857052" ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:subPropertyOf obo:BFO_0000051 .
+
+rheo:1000113 a owl:ObjectProperty ;
+    rdfs:label "has correlated uncertainty specification"@en ;
+    obo:IAO_0000115 "Relates a correlation specification to one of the two uncertainty specifications whose quantities it correlates."@en ;
+    obo:IAO_0000116 "Definition source checked on 21 November 2026 (Open access full text via Europe PMC, PMC7744153 (Methods, Correlation of parameters and Sampling algorithm); OLS4 API record for STATO_0000142)."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Neine and Curran 2020. An algorithm to generate correlated input-parameters to be used in probabilistic sensitivity analyses. https://doi.org/10.1080/20016689.2020.1857052",
+        "STATO 2026. STATO: the statistical methods ontology (release 2026-04-20), class correlation coefficient (STATO_0000142). http://purl.obolibrary.org/obo/STATO_0000142" ;
+    oboInOwl:hasExactSynonym "correlates"@en ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> .
+
+obo:BFO_0000051 a owl:ObjectProperty .
+
+obo:IAO_0000030 a owl:Class .
+
+rheo:0000140 a owl:Class ;
+    rdfs:label "distribution parameter specification"@en ;
+    obo:IAO_0000115 "A probability distribution parameter that gives one named parameter of a probability distribution and its numeric value, such as alpha = 48 for a beta distribution."@en ;
+    obo:IAO_0000116 "Definition source read 2026-11-22, Alarid-Escudero et al. 2023, Table 2, which gives each parameter its distribution with numeric parameter values, for example gamma(30, 200) for the disease onset rate, and section 7 on their use in the probabilistic sensitivity analysis. Read in the authors' arXiv version 4 (2001.07824v4, 31 March 2022) of the published paper. Davis et al. 2014, NICE DSU TSD 15, section 4.5.1 (https://doi.org/10.15131/shef.data.33746482.v1), names individual distribution parameters, the Weibull shape and scale. The example alpha = 48 for a beta distribution is illustrative. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."@en,
+        "Structured and authoritative where given; the text of the application profile field rheop:distributionParameterText, which replaces the obsolete data property RHEO_2000015, is then a copy for display."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, Table 2 and section 7" ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:subClassOf obo:STATO_0000742 .
+
+rheo:0000141 a owl:Class ;
+    rdfs:label "joint uncertainty specification"@en ;
+    obo:IAO_0000115 "An information content entity that describes the uncertainty of two or more quantities together, stating how their values vary jointly, such as a multivariate normal over regression coefficients, or independent draws taken in one draw set."@en ;
+    obo:IAO_0000116 "Definition source read 2026-11-22, NICE DSU TSD 2, section 7.1, paragraph 3, 'use the ML parameter estimates of all the parameters and their covariance matrix to form a multivariate normal distribution from which to carry out MC sampling'. Paragraph 2 adds that distributions based on posterior marginal summaries are not adequate when parameters are estimated jointly, which fits the note that each marginal is linked separately. Dias et al. 2011, NICE DSU TSD 6, section 2.2 (https://doi.org/10.15131/shef.data.33737863.v1), agrees. No open source read on that date supports the Dirichlet example, so it was taken out of the definition. Read as the PDF in the University of Sheffield repository (ORDA, deposited 2026, version 1), which reproduces the original DSU report. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."@en,
+        "Each quantity's own uncertainty specification is linked as a marginal."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Dias et al. 2011, last updated September 2016. NICE DSU Technical Support Document 2: A generalised linear modelling framework for pairwise and network meta-analysis of randomised controlled trials. Decision Support Unit, ScHARR, University of Sheffield. https://doi.org/10.15131/shef.data.33736351.v1, section 7.1" ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty rheo:1000112 ;
+            owl:someValuesFrom rheo:0000019 ],
+        obo:IAO_0000030 .
+
+rheo:0000142 a owl:Class ;
+    rdfs:label "correlation specification"@en ;
+    obo:IAO_0000115 "An information content entity stating the correlation or covariance between two uncertain quantities, with its value and kind, such as a rank correlation of 0.5 imposed between two utilities."@en ;
+    obo:IAO_0000116 "Definition source read 2026-11-22, NICE DSU TSD 2, section 7.1, paragraph 2, 'Posterior sampling in addition retains the correlation between parameters that is induced by their joint estimation from the same data', and the use of the covariance matrix of jointly estimated parameters in the same section. Alarid-Escudero et al. 2023, section 8 (arXiv version 4), says parameters could be correlated or have a rank order, which touches on the kind of correlation. The example of a rank correlation of 0.5 between two utilities is illustrative. Read as the PDF in the University of Sheffield repository (ORDA, deposited 2026, version 1), which reproduces the original DSU report. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Dias et al. 2011, last updated September 2016. NICE DSU Technical Support Document 2: A generalised linear modelling framework for pairwise and network meta-analysis of randomised controlled trials. Decision Support Unit, ScHARR, University of Sheffield. https://doi.org/10.15131/shef.data.33736351.v1, section 7.1" ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty rheo:1000113 ;
+            owl:someValuesFrom rheo:0000019 ],
+        obo:IAO_0000030 .
+
+rheo:0000143 a owl:Class ;
+    rdfs:label "probabilistic analysis draw set"@en ;
+    obo:IAO_0000115 "A data entity that is an identified set of values sampled together in a probabilistic analysis, such as the 1,000 iterations of a probabilistic sensitivity analysis, with the number of draws and the random seed."@en ;
+    obo:IAO_0000116 "Definition source read 2026-11-22, Alarid-Escudero et al. 2023, section 7, where K parameter sets are drawn at random, the model is run for each set and 'The function input seed sets the seed of the pseudo-random number generator used in sampling parameter values', and Table 2, which gives 1,000 PSA samples. Read in the authors' arXiv version 4 (2001.07824v4, 31 March 2022) of the published paper. Dias et al. 2011, NICE DSU TSD 6, section 2.2 (https://doi.org/10.15131/shef.data.33737863.v1), agrees that values must be sampled together, from one iteration, to keep correlations. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."@en,
+        "Quantities drawn in the same draw set are sampled together in each iteration: recording two marginal distributions does not say this."@en ;
+    obo:IAO_0000117 <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    obo:IAO_0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, section 7" ;
+    oboInOwl:hasExactSynonym "draw set"@en ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo/uncertainty> ;
+    rdfs:subClassOf obo:IAO_0000027 .
+
+rheo:0000019 a owl:Class ;
+    rdfs:label "uncertainty specification"@en ;
+    rdfs:isDefinedBy <https://healtheconomics.wiki/ontologies/rheo> .
+
+<https://healtheconomics.wiki/ontologies/rheo/uncertainty> a owl:Ontology ;
+    dcterms:creator <https://orcid.org/0000-0001-9502-4678>,
+        <https://orcid.org/0009-0006-0231-3731> ;
+    dcterms:description "An optional extension of RHEO for probabilistic analyses: structured distribution parameters, joint uncertainty specifications, correlation and covariance between uncertain quantities, and identified draw sets that show which quantities were sampled together."@en ;
+    dcterms:issued "2026-11-15"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-15"^^xsd:date ;
+    dcterms:title "RHEO uncertainty extension module"@en ;
+    bibo:status "alpha" ;
+    doap:bug-database <https://github.com/intelligentparameters/rheo/issues> ;
+    rdfs:comment "Contact person Dr Darrin Baines (ORCID https://orcid.org/0000-0001-9502-4678). Questions, problems and requests for new or changed terms go to the issue tracker at https://github.com/intelligentparameters/rheo/issues."@en,
+        "This ontology is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Anyone may copy, redistribute, adapt and build on it for any purpose, including commercially, as long as they give appropriate credit to the creators (Darrin Baines and Michelle Ashley) and to the publisher and copyright holder, Intelligent Parameters Ltd, link to the licence and indicate if changes were made."@en ;
+    owl:priorVersion <https://healtheconomics.wiki/ontologies/rheo/0.4.0/rheo-uncertainty.owl> ;
+    dcat:contactPoint <https://orcid.org/0000-0001-9502-4678> .
+
+<https://orcid.org/0009-0006-0231-3731> rdfs:label "Michelle Ashley" .
+
+<https://orcid.org/0000-0001-9502-4678> rdfs:label "Darrin Baines" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( rheo:0000019 rheo:0000140 rheo:0000141 rheo:0000142 ) .
+

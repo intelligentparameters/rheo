@@ -1,0 +1,14 @@
+# CQ16: Which individual persons' records does a model result ultimately rest on (the full thread from result to reality)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?person WHERE {
+  VALUES ?result { ex:R201 }
+  ?result rheo:1000019 ?run . ?run rheo:1000018 ?a . ?a rheo:1000010 ?e .
+  ?e rheo:1000026* ?e2 . ?e2 rheo:1000025 ?ds . ?ds rheo:1000063 ?rec .
+  { ?rec rheo:1000040 ?person } UNION { ?rec rheo:1000045 ?o . ?o rheo:1000040 ?person }
+}
+ORDER BY ?person

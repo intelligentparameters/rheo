@@ -1,0 +1,292 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# NEGATIVE TEST CASES FOR COMPLETENESS (fictional). Each record is broken on purpose in one way. run_demo.py loads them
+# with rheo-example-u017.ttl and checks that the record rules reject each one with the expected message, and that no
+# valid record is rejected.
+
+# BAD01: a utility with no population
+ex:BAD01 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.70 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_stable ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean" .
+# BAD02: a utility above 1
+ex:BAD02 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.12 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_stable ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean" .
+# BAD03: a cost with no price year
+ex:BAD03 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3300.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ;
+    rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" .
+# BAD04: an assignment that selects an estimate AND adopts an assumption
+ex:BAD04 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000010 ex:U020 ; rheo:1000011 ex:AS002 ; rheop:rationale "Broken." .
+# BAD05: a value outside its own interval
+ex:BAD05 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.60 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_stable ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S004 ; rheop:sourceLocation "Table 3" ; rheop:estimationMethod "Mean" ; rheo:1000006 ex:UNC_U017 .
+# BAD06: a run that uses an assignment belonging to another model version
+ex:BAD06 a rheo:0000031 ; rheo:1000017 ex:V003 ; rheop:analysisLabel "base case" ; rheo:1000018 ex:A021, ex:A012 .
+# BAD07: a probability with no time interval and not marked per event
+ex:BAD07 a rheo:0000016 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.30 ] ; rheop:unitLabel "probability" ; rheo:1000003 ex:ET_progression ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 5" ; rheop:estimationMethod "Proportion progressed" .
+# BAD09: a population that points at a document (the wrong kind of thing)
+ex:BAD09 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.70 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_stable ; rheo:1000001 ex:S004 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean" .
+# BAD10: a notice that corrects nothing
+ex:BAD10 a rheo:0000023 ; dcterms:issued "2026-05-01"^^xsd:date .
+# BAD11: a result with no value
+ex:BAD11 a rheo:0000032 ; rheop:measuredQuantity "incremental QALYs" ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN002 .
+# BAD12: an assignment to a parameter the version does not have
+ex:BAD12 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_effect_duration ; rheo:1000011 ex:AS001 ; rheop:rationale "Broken." .
+# BAD13: a euro cost assigned in a sterling model (BAD13E itself is a valid record)
+ex:BAD13E a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3900.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "EUR" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "DE" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line 1" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C004 .
+ex:BAD13 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_c_admission ; rheo:1000010 ex:BAD13E ; rheop:rationale "Broken." .
+# BAD14: a run that lists no assignments
+ex:BAD14 a rheo:0000031 ; rheo:1000017 ex:V002 ; rheop:analysisLabel "scenario 1" .
+# BAD15: an interval level written as a percentage
+ex:BAD15 a rheo:0000019 ; rheop:lowerLimit 0.70 ; rheop:upperLimit 0.80 ; rheop:intervalLevel 95 .
+# BAD16: a negative standard error
+ex:BAD16 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -0.02 ] ] .
+# BAD18: three model versions in a cycle of previous versions
+ex:BAD18 a rheo:0000028 ; rheo:1000014 ex:M001 ; rheop:versionLabel "9.0" ; dcterms:issued "2026-10-01"^^xsd:date ; rheo:1000015 ex:BAD18B .
+ex:BAD18B a rheo:0000028 ; rheo:1000014 ex:M001 ; rheop:versionLabel "9.1" ; dcterms:issued "2026-10-02"^^xsd:date ; rheo:1000015 ex:BAD18C .
+ex:BAD18C a rheo:0000028 ; rheo:1000014 ex:M001 ; rheop:versionLabel "9.2" ; dcterms:issued "2026-10-03"^^xsd:date ; rheo:1000015 ex:BAD18 .
+# BAD19: an ICER in pounds with no currency or price year
+ex:BAD19 a rheo:0000032 ; rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 18400 ] ; rheop:unitLabel "GBP per QALY gained" ; rheo:1000019 ex:RUN002 .
+# BAD20: a 'distribution family' that is not a distribution
+ex:BAD20 a rheo:0000019 ; obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000599> ] ; rheop:distributionParameterText "a=1" .
+# BAD21: a run that leaves parameters of its version unset
+ex:BAD21 a rheo:0000031 ; rheo:1000017 ex:V002 ; rheop:analysisLabel "scenario 2" ; rheo:1000018 ex:A012 .
+# BAD22: an estimate with neither a value nor a missingness reason
+ex:BAD22 a rheo:0000014 ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000004 ex:CT_admission ;
+    rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line 9" ; rheop:estimationMethod "National average" .
+# BAD17: an estimate whose provenance never reaches a document
+ex:BAD17 a rheo:0000016 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.20 ] ; rheop:unitLabel "probability per year" ; rheop:timeInterval "P1Y"^^xsd:duration ; rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000026 ex:AS001 ; rheop:estimationMethod "Derived from an assumption only" .
+
+# ---------- RHEO 0.2 records of the real world (these use entities from examples/scenarios/)
+# BAD30: a cost that is not quantity x unit cost (1 journey x GBP 450 recorded as GBP 500)
+ex:BAD30 a rheo:0000172 ; rheo:1000047 ex:RU1 ; rheo:1000048 ex:UC_amb ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD31: informal care costed under the NHS perspective, which does not count it
+ex:BAD31 a rheo:0000172 ; rheo:1000047 ex:RU6 ; rheo:1000048 ex:UC_care ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 250.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD32: a waiting-list count that breaks the stock-flow balance (130 + 30 in - 0 out should be 160, recorded as 175)
+ex:BAD32 a rheo:0000079 ; rheo:1000060 ex:GRP_WAIT ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 175.0 ] ; rheop:observationDate "2025-06-30"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:FM_in6 a rheo:0000080 ; rheo:1000051 ex:SET_gp ; rheo:1000052 ex:GRP_WAIT ; rheop:periodStart "2025-06-01"^^xsd:date ; rheop:periodEnd "2025-06-30"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.0 ] ; rheop:measurementBasis "observed" .
+# BAD33: an observation whose state is not in the scheme used (severe progressed disease under version 1)
+ex:BAD33 a rheo:0000066 ; rheo:1000040 ex:K01 ; rheop:observationDate "2023-12-01"^^xsd:date ; rheo:1000042 ex:MDS_severe ; rheo:1000043 ex:MD_v1 .
+# BAD34: a transition joining observations of two different people
+ex:BAD34 a rheo:0000067 ; rheo:1000045 ex:OBS_K01a ; rheo:1000046 ex:OBS_K02b .
+# BAD35: a transition whose later observation is dated before the earlier one
+ex:BAD35 a rheo:0000067 ; rheo:1000045 ex:OBS_K04b ; rheo:1000046 ex:OBS_K04a .
+# WARN36: a payment that differs from the tariff it was made under (a warning, not a rejection: adjustments and cost-sharing are legitimate)
+ex:WARN36 a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3000.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-07-31"^^xsd:date ;
+    rheo:1000055 ex:TAR_EA ; rheo:1000056 ex:MECH_CASE .
+# BAD37: a transition asserted as a replacement although the person progressed (a novation); checked by the RNI module
+ex:BAD37 a rheo:0000068 ; rheo:1000045 ex:OBS_K03a ; rheo:1000046 ex:OBS_K03b .
+# BAD38: a price agreement with an unknown price type
+ex:BAD38 a rheo:0000174 ; rheo:1000059 ex:I001 ; rheop:priceType "discounted" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 950.0 ] ; rheop:currencyCode "GBP" ; rheop:periodStart "2026-04-01"^^xsd:date .
+# BAD39: a recommendation with no decision
+ex:BAD39 a rheo:0000083 ; rheo:1000057 ex:ORG_HTA ; rheo:1000059 ex:I001 ; rheop:observationDate "2026-03-15"^^xsd:date ; rheo:1000061 ex:R005 .
+# BAD40: a cost that applies the unit cost of a different kind of resource (ED attendance priced as a bed day)
+ex:BAD40 a rheo:0000172 ; rheo:1000047 ex:RU2 ; rheo:1000048 ex:UC_bed ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 520.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD41: a transition between versions of two different classification schemes (disease stage and deprivation quintile)
+ex:BAD41 a rheo:0000067 ; rheo:1000045 ex:OBS_K01a ; rheo:1000046 ex:BAD41b .
+ex:BAD41b a rheo:0000066 ; rheo:1000040 ex:K01 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:DEPQ3 ; rheo:1000043 ex:DEP_v1 .
+# BAD42: a transition out of a state the registry's transition specification treats as absorbing (dead to stable)
+ex:BAD42a a rheo:0000066 ; rheo:1000040 ex:K07 ; rheop:observationDate "2026-06-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v2 .
+ex:BAD42 a rheo:0000067 ; rheo:1000045 ex:OBS_K07c ; rheo:1000046 ex:BAD42a .
+# BAD43: a transition that skips an observation in between (not consecutive)
+ex:BAD43 a rheo:0000067 ; rheo:1000045 ex:OBS_K02a ; rheo:1000046 ex:OBS_K02c .
+# BAD44: one person in two different states of the same scheme on the same date (both records are bad)
+ex:BAD44 a rheo:0000066 ; rheo:1000040 ex:K04 ; rheop:observationDate "2023-07-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 .
+ex:BAD44b a rheo:0000066 ; rheo:1000040 ex:K04 ; rheop:observationDate "2023-07-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v1 .
+# BAD46: an estimate taken from a confidential source but not marked confidential
+ex:BAD46 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11700.0 ] ; rheop:unitLabel "GBP per patient-year" ; rheop:currencyCode "GBP" ; rheop:priceYear "2026" ; rheo:1000004 ex:CT_zelpack ;
+    rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S011 ; rheop:sourceLocation "Schedule 1" ; rheop:estimationMethod "Copied from the agreement" ; rheo:1000006 ex:UNC_C301 .
+# BAD47: a payment record whose payer is a state description, not an organization, household or person
+ex:BAD47 a rheo:0000077 ; rheo:1000053 ex:WAIT ; rheo:1000054 ex:ORG_TRUST ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 100.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-07-01"^^xsd:date ; rheo:1000056 ex:MECH_FFS .
+# BAD48: a costing process under the NHS perspective that outputs a societal cost record
+ex:BAD48 a rheo:0000073 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0000299 ex:CRS_RU1 .
+# BAD49: a sensitivity of 1.7
+ex:BAD49 a rheo:0000084 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.7 ] ; rheop:unitLabel "proportion" ; rheo:1000001 ex:P007 ; rheop:jurisdictionCode "GB" ; rheo:1000025 ex:S013 ; rheop:sourceLocation "Table 9" ; rheop:estimationMethod "Mistyped" ; rheo:1000006 ex:UNC_TA_sens .
+# BAD50: a currency conversion from a currency into itself
+ex:BAD50 a rheo:0000082 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:unitLabel "XTS per XTS" ; rheop:currencyCode "XTS" ; rheop:targetCurrencyCode "XTS" ; rheop:conversionYear "2025"^^xsd:gYear ; rheop:jurisdictionCode "XA" ;
+    rheo:1000025 ex:S012 ; rheop:sourceLocation "Table 1" ; rheop:estimationMethod "Mistake" ; rheo:1000006 ex:UNC_CONV1 .
+# BAD51: a stock measurement that counts a state description instead of a real group
+ex:BAD51 a rheo:0000079 ; rheo:1000060 ex:WAIT ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ; rheop:observationDate "2025-03-31"^^xsd:date ; rheop:measurementBasis "observed" .
+# BAD52: a projected count labelled as an observed measurement
+ex:BAD52 a rheo:0000079 ; rheo:1000060 ex:GRP_TREATED ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 240.0 ] ; rheop:observationDate "2026-12-31"^^xsd:date ; rheop:measurementBasis "projected" .
+# BAD53: a date written as a plain string instead of an xsd:date (until the audit round 2 fix it was the reverse)
+ex:BAD53 a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-07-01" ; rheo:1000056 ex:MECH_FFS .
+# WARN54: a stock that changes with no flows recorded (cannot be checked: a warning)
+ex:WARN54 a rheo:0000079 ; rheo:1000060 ex:STK_beds ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 9.0 ] ; rheop:observationDate "2025-09-30"^^xsd:date ; rheop:measurementBasis "observed" .
+# WARN55 (warning only): a flow straddles the earlier count date, so the balance cannot be checked (it is not silently passed)
+ex:Z_GRP55 a rheo:0000118 ; rdfs:label "People on a fictional clinic list (WARN55)" .
+ex:Z_SM55 a rheo:0000079 ; rheo:1000060 ex:Z_GRP55 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 100.0 ] ; rheop:observationDate "2025-01-31"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:WARN55 a rheo:0000079 ; rheo:1000060 ex:Z_GRP55 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 900.0 ] ; rheop:observationDate "2025-02-28"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:Z_FM55 a rheo:0000080 ; rheo:1000052 ex:Z_GRP55 ; rheop:flowReason "joined" ; rheop:periodStart "2025-01-15"^^xsd:date ; rheop:periodEnd "2025-02-28"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 50.0 ] ; rheop:measurementBasis "observed" .
+# BAD55: one person in states of two versions of the same classification on the same date that do not correspond (both records are bad)
+ex:Z5 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z5 (test case)" .
+ex:BAD55 a rheo:0000066 ; rheo:1000040 ex:Z5 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v1 .
+ex:BAD55b a rheo:0000066 ; rheo:1000040 ex:Z5 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_severe ; rheo:1000043 ex:MD_v2 .
+# BAD56: mild (v2) and severe grade A (v3) on the same date: both refine progressed, but they are mutually exclusive siblings
+ex:MD_v3 a rheo:0000065 ; rdfs:label "Merrow's disease state classification, version 3 (fictional test case)" ; rheo:1000080 ex:SCH_MD .
+ex:MDS_severe_a a rheo:0000064 ; rdfs:label "Progressed disease, severe, grade A" ; rheo:1000044 ex:MD_v3 ; rheo:1000081 ex:MDS_severe .
+ex:Z6 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z6 (test case)" .
+ex:BAD56 a rheo:0000066 ; rheo:1000040 ex:Z6 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_mild ; rheo:1000043 ex:MD_v2 .
+ex:BAD56b a rheo:0000066 ; rheo:1000040 ex:Z6 ; rheop:observationDate "2024-06-01"^^xsd:date ; rheo:1000042 ex:MDS_severe_a ; rheo:1000043 ex:MD_v3 .
+# ---------- 0.2.2
+# WARN57 (warning only): a utility measured in people that values a model state; no person is ever in a model state
+ex:WARN57 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.77 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:HS_stable ; rheo:1000001 ex:P003 ; rheo:1000024 ex:P004 ; rheop:jurisdictionCode "INT" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ; rheo:1000025 ex:S004 ; rheop:sourceLocation "Table 3" ; rheop:estimationMethod "Mean of standard care arm at 12 months" ; rheo:1000006 ex:UNC_U017 .
+# BAD57: a patient movement recorded with the count relations instead of its start and end location
+ex:BAD57 a rheo:0000058 ; obo:RO_0000057 ex:K03 ; rheo:1000051 ex:SET_home ; rheo:1000052 ex:SET_ed ; rheop:periodStart "2025-07-01"^^xsd:date .
+
+# A fictional frailty classification whose version 2 adds 'pre-frail' (used by OK30 and by BAD84)
+ex:SCH_FRA a rheo:0000110 ; rdfs:label "Frailty status (fictional, all versions)" .
+ex:FRA_v1 a rheo:0000065 ; rdfs:label "Frailty status, version 1 (not frail, frail)" ; rheo:1000080 ex:SCH_FRA .
+ex:FRA_v2 a rheo:0000065 ; rdfs:label "Frailty status, version 2 (adds pre-frail)" ; rheo:1000080 ex:SCH_FRA .
+ex:FRA_N a rheo:0000064 ; rdfs:label "Not frail" ; rheo:1000044 ex:FRA_v1, ex:FRA_v2 .
+ex:FRA_F a rheo:0000064 ; rdfs:label "Frail" ; rheo:1000044 ex:FRA_v1, ex:FRA_v2 .
+ex:FRA_P a rheo:0000064 ; rdfs:label "Pre-frail" ; rheo:1000044 ex:FRA_v2 .
+ex:CRR_FRA a rheo:0000129 ; rheo:1000092 ex:FRA_v1 ; rheo:1000093 ex:FRA_v2 ; rheo:1000094 ex:FRA_P .
+ex:Z10 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z10 (test case)" .
+
+# ---------- 0.3.0 (review of 0.2.2)
+# A fixture model version for the broken assignments below, so that they do not disturb the valid versions
+ex:BADV a rheo:0000028 ; rheo:1000014 ex:M001 ; rheop:versionLabel "9.9" ; dcterms:issued "2026-10-01"^^xsd:date ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000016 ex:PAR_u_stable, ex:PAR_effect_duration, ex:PAR_p_progress_sc .
+# BAD60: an assignment with no analysis (it is no longer read as the base case)
+ex:BAD60 a rheo:0000030 ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U017 ; rheop:rationale "Trial population matches the decision population." .
+# BAD61: an assignment whose justification is a placeholder
+ex:BAD61 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U017 ; rheop:rationale "TBC" .
+# BAD62: an assignment that says 'Unchanged' although version 2.0 used a different estimate for the parameter
+ex:BAD62 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U011 ; rheop:rationale "Unchanged." .
+# BAD63: an assignment whose assumed value has no unit
+ex:BAD63E a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4 ] ; rheop:rationale "Clinical advisers' view of the treatment effect duration (fictional)." .
+ex:BAD63 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_effect_duration ; rheo:1000011 ex:BAD63E ; rheop:rationale "Alternative duration for a scenario." .
+# BAD64: an assignment whose utility estimate does not say which population it applies to (BAD01 is that estimate)
+ex:BAD64 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:BAD01 ; rheop:rationale "Cohort value used for comparison." .
+# BAD65: an assignment whose probability has no time interval (BAD07 is that probability)
+ex:BAD65 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_p_progress_sc ; rheo:1000010 ex:BAD07 ; rheop:rationale "Cohort value used for comparison." .
+# BAD66: a scenario run that uses assignments labelled only for the base case
+ex:BAD66 a rheo:0000031 ; rheo:1000017 ex:V002 ; rheop:analysisLabel "scenario 3" ; rheo:1000018 ex:A012, ex:A013, ex:A014, ex:A015, ex:A016, ex:A017 .
+# BAD67: a cost with its perspective given only as text
+ex:BAD67 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3300.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000004 ex:CT_admission ;
+    rheop:perspectiveLabel "NHS and personal social services" ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C004 .
+# BAD68: a utility with instrument, version and value set run together in one text (the 0.2.2 form)
+ex:BAD68 a rheo:0000012 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.70 ] ; rheop:unitLabel "utility" ; rheo:1000002 ex:MDS_stable ; rheo:1000001 ex:P003 ; rheop:jurisdictionCode "GB-ENG" ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:valueSet "EQ-5D-3L, UK value set" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean" ; rheo:1000006 ex:UNC_U011 .
+# BAD69: a payment dated 30 February
+ex:BAD69 a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-02-30"^^xsd:date ; rheo:1000056 ex:MECH_FFS .
+# BAD70: an observation recorded before the date of the state it records
+ex:Z9 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z9 (test case)" .
+ex:BAD70 a rheo:0000066 ; rheo:1000040 ex:Z9 ; rheop:observationDate "2025-06-10"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v1 ;
+    rheop:recordingTime "2025-06-05T09:00:00Z"^^xsd:dateTime .
+# BAD71: an estimate marked approved with no reviewer, review date or approval scope
+ex:BAD71 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000004 ex:CT_admission ;
+    rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S002 ; rheop:sourceLocation "Line NEL-14" ; rheop:estimationMethod "National average" ; rheo:1000006 ex:UNC_C004 ;
+    rheop:recordStatus "approved" .
+# BAD72: a record status outside draft, reviewed and approved
+ex:BAD72 a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.3 ] ; rheop:unitLabel "proportion" ; rheop:rationale "Clinical advisers' view, tested from 0.2 to 0.4 (fictional)." ; rheop:recordStatus "final" .
+# BAD73: 'is absorbing' on a state description (obsolete: absorption belongs to a transition specification)
+ex:BAD73 a rheo:0000064 ; rdfs:label "Discharged (test case)" ; rheo:2000068 true .
+# BAD74: a transition specification for version 1 of the disease classification that treats a version 2 state as absorbing
+ex:BAD74 a rheo:0000134 ; rheo:1000096 ex:MD_v1 ; rheo:1000097 ex:MDS_severe .
+# BAD75: an opportunity cost that does not name the forgone alternative
+ex:BAD75 a rheo:0000179 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1900.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheop:estimationMethod "Valued at the threshold" .
+# BAD76: a total that is not the sum of its parts (450 + 300 recorded as 800)
+ex:BAD76 a rheo:0000172 ; rheo:1000100 ex:CRN_RU1, ex:CRN_RU2 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 800.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD77: an adjusted cost with no adjustment factor
+ex:BAD77 a rheo:0000172 ; rheo:1000101 ex:CT_EP03_NHS ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4400.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2026" .
+# BAD78: an incremental cost that is not the option's cost minus the comparator's (4,380 - 4,020 recorded as 500)
+ex:BAD78 a rheo:0000172 ; rheo:1000105 ex:CE_I001, ex:CE_I002 ; rheo:1000103 ex:I001 ; rheo:1000104 ex:I002 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD79: a cost record that does not show how its value was produced
+ex:BAD79 a rheo:0000172 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1234.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD80: a funding rule that 'requires' one particular authorisation instead of a class of record
+ex:BAD80 a rheo:0000109 ; rheo:1000057 ex:ORG_COMM ; rheo:1000076 ex:MA1 .
+# BAD81: a classification revision record that claims to introduce a state that only refines an old one
+ex:BAD81 a rheo:0000129 ; rheo:1000092 ex:MD_v1 ; rheo:1000093 ex:MD_v2 ; rheo:1000094 ex:MDS_mild .
+# BAD82: a record of an opened state (a public health programme) with no effective date
+ex:BAD82 a rheo:0000096 ; rheo:1000122 ex:TRT_Z .
+# BAD83: a knowledge change record that names no observation
+ex:BAD83 a rheo:0000130 ; rdfs:label "Re-reading of a scan (test case)" .
+# BAD84 (RNI module): a change in classification claimed as an innovation. Version 2 of a frailty classification
+# adds 'pre-frail'; Z10 was not frail and is later recorded as pre-frail. Nothing records a new possibility, so the RNI rule
+# leaves the transition unclassified and the claim is rejected.
+ex:BAD84a a rheo:0000066 ; rheo:1000040 ex:Z10 ; rheop:observationDate "2024-05-01"^^xsd:date ; rheo:1000042 ex:FRA_N ; rheo:1000043 ex:FRA_v1 .
+ex:BAD84b a rheo:0000066 ; rheo:1000040 ex:Z10 ; rheop:observationDate "2025-05-01"^^xsd:date ; rheo:1000042 ex:FRA_P ; rheo:1000043 ex:FRA_v2 .
+ex:BAD84 a rheo:0000067, rheo:0000070 ; rheo:1000045 ex:BAD84a ; rheo:1000046 ex:BAD84b .
+# BAD85 (RNI module): a replacement claimed as actively reproduced with no evidence of what maintained the state
+ex:BAD85 a rheo:0000067, rheo:0000133 ; rheo:1000045 ex:OBS_K02a ; rheo:1000046 ex:OBS_K02b .
+# BAD86 to BAD89 (uncertainty extension module)
+ex:BAD86 a rheo:0000142 ; rheo:1000113 ex:UNC_U017, ex:UNC_U020 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000280> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.4 ] ] ; rheop:rationale "Mistyped (test case)." .
+ex:BAD87U a rheo:0000019 ; obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "mean=0.7; sd=0.05" ; rheo:1000111 ex:BAD87m, ex:BAD87s .
+ex:BAD87m a rheo:0000140 ; rheop:parameterName "mean" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.7 ] .
+ex:BAD87s a rheo:0000140 ; rheop:parameterName "sd" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.05 ] .
+ex:BAD88 a rheo:0000141 ; rheo:1000112 ex:UNC_PR002 ; rheop:jointForm "independent" .
+ex:BAD89 a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -2.0 ] .
+# ---------- 0.3.0 after reviews A and B
+# BAD91: an estimate derived from the confidential net price C301 but not marked confidential
+ex:BAD91 a rheo:0000014 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 23400.0 ] ; rheop:unitLabel "GBP per two patient-years" ; rheop:currencyCode "GBP" ; rheop:priceYear "2026" ; rheo:1000004 ex:CT_zelpack ;
+    rheo:1000049 ex:PSP_COMM ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000026 ex:C301 ; rheop:estimationMethod "Two years of C301" ; rheo:1000006 ex:UNC_C301 .
+# BAD92: a reason that only says it is still to be confirmed
+ex:BAD92 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U017 ; rheop:rationale "To be confirmed with the team" .
+# BAD93: an empty ISO 8601 duration
+ex:BAD93 a rheo:0000016 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.2 ] ; rheop:unitLabel "probability" ; rheop:timeInterval "P"^^xsd:duration ; rheo:1000003 ex:ET_progression ; rheo:1000001 ex:P003 ;
+    rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 5" ; rheop:estimationMethod "Proportion progressed" ; rheo:1000006 ex:UNC_PR002 .
+# BAD94: a run that uses two assignments for the same parameter in the same analysis
+ex:BAD94a a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U017 ; rheop:rationale "Trial value for the fixture version." .
+ex:BAD94b a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U018 ; rheop:rationale "Corrected trial value for the fixture version." .
+ex:BAD94 a rheo:0000031 ; rheo:1000017 ex:BADV ; rheop:analysisLabel "base case" ; rheo:1000018 ex:BAD94a, ex:BAD94b .
+# BAD95: an approval whose scope is blank
+ex:BAD95 a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.3 ] ; rheop:unitLabel "proportion" ; rheop:rationale "Clinical advisers' view, tested from 0.2 to 0.4 (fictional)." ;
+    rheop:recordStatus "approved" ; rheo:1000099 ex:REV1 ; rheop:reviewDate "2026-01-12"^^xsd:date ; rheop:approvalScope "   " .
+# BAD96: an incremental cost of a GBP 2025 cost against a USD 2019 cost under another perspective
+ex:BAD96c a rheo:0000172 ; rheo:1000103 ex:I002 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4020.0 ] ; rheop:currencyCode "USD" ; rheop:priceYear "2019" ; rheo:1000049 ex:PSP_SOC ; rheop:estimationMethod "Published mean (fictional)" .
+ex:BAD96 a rheo:0000172 ; rheo:1000105 ex:CE_I001, ex:BAD96c ; rheo:1000103 ex:I001 ; rheo:1000104 ex:I002 ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 360.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD97: an opportunity cost whose 'alternative' is a kind of resource (a bed day), not a use of it
+ex:BAD97 a rheo:0000179 ; rheo:1000107 ex:CT_bedday ; rheo:1000049 ex:PSP_NHS ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 983.14 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheop:estimationMethod "Valued at the marginal productivity" .
+# BAD98: a 2025 to 2026 inflation index applied to a USD 2019 cost and labelled GBP 2026
+ex:BAD98b a rheo:0000172 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1000.0 ] ; rheop:currencyCode "USD" ; rheop:priceYear "2019" ; rheo:1000049 ex:PSP_NHS ; rheop:estimationMethod "Published cost (fictional)" .
+ex:BAD98 a rheo:0000172 ; rheo:1000101 ex:BAD98b ; rheo:1000102 ex:X002 ; rheop:adjustmentKind "inflation" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1028.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2026" ; rheo:1000049 ex:PSP_NHS .
+# BAD99: a total that adds a discounted and an undiscounted cost
+ex:BAD99x a rheo:0000172 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 300.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000049 ex:PSP_NHS ; rheop:isDiscounted true ; rheop:estimationMethod "Discounted elsewhere (fictional)" .
+ex:BAD99 a rheo:0000172 ; rheo:1000100 ex:CRN_RU1, ex:BAD99x ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 750.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000049 ex:PSP_NHS .
+# BAD100: a text copy that disagrees with the structured parameters (alpha 3 against 30)
+ex:BAD100 a rheo:0000019 ; obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "alpha=3; beta=7" ; rheo:1000111 ex:BAD100a, ex:BAD100b .
+ex:BAD100a a rheo:0000140 ; rheop:parameterName "alpha" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 30.0 ] .
+ex:BAD100b a rheo:0000140 ; rheop:parameterName "beta" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 7.0 ] .
+# BAD101: a quantity drawn in the probabilistic analysis with only a standard error
+ex:BAD101 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.05 ] ] ; rheo:1000114 ex:DRAWS_V002 .
+# BAD102: a correlation that belongs to no joint specification
+ex:BAD102 a rheo:0000142 ; rheo:1000113 ex:UNC_U017, ex:UNC_PR002 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000280> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.2 ] ] ; rheop:rationale "Test case (fictional)." .
+# BAD103: three correlations that cannot hold together (0.9, 0.9 and -0.9)
+ex:BAD103 a rheo:0000141 ; rheo:1000112 ex:UNC_U017, ex:UNC_U020, ex:UNC_C004 ; rheop:jointForm "correlated" ; rheop:dependenceMethod "Gaussian copula" .
+ex:BAD103a a rheo:0000142 ; rheo:1000118 ex:BAD103 ; rheo:1000113 ex:UNC_U017, ex:UNC_U020 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000280> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.9 ] ] ; rheop:rationale "Test case (fictional)." .
+ex:BAD103b a rheo:0000142 ; rheo:1000118 ex:BAD103 ; rheo:1000113 ex:UNC_U017, ex:UNC_C004 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000280> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.9 ] ] ; rheop:rationale "Test case (fictional)." .
+ex:BAD103c a rheo:0000142 ; rheo:1000118 ex:BAD103 ; rheo:1000113 ex:UNC_U020, ex:UNC_C004 ; obo:BFO_0000051 [ a obo:STATO_0000142, <http://purl.obolibrary.org/obo/STATO_0000280> ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -0.9 ] ] ; rheop:rationale "Test case (fictional)." .
+# BAD104: a probabilistic run whose draw set covers only one of its inputs
+ex:BAD104 a rheo:0000031 ; rheo:1000017 ex:V002 ; rheop:analysisLabel "probabilistic sensitivity analysis" ; rheo:1000018 ex:A012, ex:A013, ex:A014, ex:A015, ex:A016, ex:A017 .
+ex:BAD104d a rheo:0000143 ; rheop:drawCount "500"^^xsd:positiveInteger ; rheop:randomSeed "7" ; rheo:1000115 ex:BAD104 .
+ex:UNC_U017 rheo:1000114 ex:BAD104d .
+# BAD105: an assignment whose estimate has a different UCUM unit code from its parameter (a rate per year for a utility)
+ex:BAD105 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:BADV ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:PR002 ; rheop:rationale "Wrong estimate chosen (test case)." .
+# BAD106: a cost borne by a household, recorded under the NHS and PSS perspective, which does not count household costs
+ex:BAD106 a rheo:0000172 ; rheo:1000047 ex:RU1 ; rheo:1000048 ex:UC_amb ; rheo:1000049 ex:PSP_NHS ; rheo:1000120 ex:HH1 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 450.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# BAD107: an ICER that is not its incremental cost divided by its incremental QALYs (57,764 / 0.204 is about 283,000, not 20,000)
+ex:BAD107 a rheo:0000032 ; rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 20000 ] ; rheop:unitLabel "GBP per QALY gained" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001, ex:I002 ; rheo:1000119 ex:R008, ex:R006 .
+# BAD108: a record of an opened state (a public health programme) that says neither where nor for whom the state opened
+ex:BAD108 a rheo:0000096 ; rheo:1000122 ex:SIR_V ; rheop:effectiveDate "2025-09-01"^^xsd:date .
+# BAD110 (fourth pass): a data item that is not an institutional act cannot record an opened state
+ex:BAD110 a obo:IAO_0000027 ; rdfs:label "Note that zelvatrine is available (test case)" ; rheo:1000122 ex:TRT_Z ; rheop:effectiveDate "2026-04-01"^^xsd:date ; rheo:1000001 ex:P003 .
+# BAD109: an approval with two reviewers
+ex:BAD109 a rheo:0000020 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.3 ] ; rheop:unitLabel "proportion" ; rheop:rationale "Clinical advisers' view, tested from 0.2 to 0.4 (fictional)." ;
+    rheop:recordStatus "approved" ; rheo:1000099 ex:REV1, ex:ORG_HTA ; rheop:reviewDate "2026-01-12"^^xsd:date ; rheop:approvalScope "Base case of the fixture version" .
+# WARN58 (warning only): two observations by different methods, a change of state, and no knowledge change record
+ex:Z20 a obo:NCBITaxon_9606 ; rdfs:label "Fictional person Z20 (test case)" .
+ex:Z_W58a a rheo:0000066 ; rheo:1000040 ex:Z20 ; rheop:observationDate "2024-03-01"^^xsd:date ; rheo:1000042 ex:MDS_stable ; rheo:1000043 ex:MD_v1 ; rheop:observationMethod "clinical examination" .
+ex:Z_W58b a rheo:0000066 ; rheo:1000040 ex:Z20 ; rheop:observationDate "2025-03-01"^^xsd:date ; rheo:1000042 ex:MDS_progressed ; rheo:1000043 ex:MD_v1 ; rheop:observationMethod "CT imaging" .
+ex:WARN58 a rheo:0000067 ; rheo:1000045 ex:Z_W58a ; rheo:1000046 ex:Z_W58b .

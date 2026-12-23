@@ -1,0 +1,17 @@
+# CQ25: For each undiscounted QALY record, how many QALYs do the person's utility measurements over the record's period give, and does it match?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?person ?computed ?recorded WHERE {
+  ?qr a rheo:0000092 ; rheo:1000040 ?person ; rheop:isDiscounted false ; obo:OBI_0001938/obo:OBI_0001937 ?recorded .
+  { SELECT ?qr (SUM((?u1 + ?u2) / 2 * (?t2 - ?t1)) AS ?computed) WHERE {
+      ?qr a rheo:0000092 ; rheo:1000040 ?p ; rheop:isDiscounted false ; rheop:periodStart ?ps ; rheop:periodEnd ?pe .
+      ?m1 a rheo:0000090 ; rheo:1000040 ?p ; obo:OBI_0001938/obo:OBI_0001937 ?u1 ; rheop:timePoint ?t1 ; rheop:observationDate ?d1 .
+      ?m2 a rheo:0000090 ; rheo:1000040 ?p ; obo:OBI_0001938/obo:OBI_0001937 ?u2 ; rheop:timePoint ?t2 ; rheop:observationDate ?d2 . FILTER (?t2 > ?t1)
+      FILTER (STR(?d1) >= STR(?ps) && STR(?d2) <= STR(?pe))
+      FILTER NOT EXISTS { ?m3 a rheo:0000090 ; rheo:1000040 ?p ; rheop:timePoint ?t3 . FILTER (?t3 > ?t1 && ?t3 < ?t2) } } GROUP BY ?qr }
+}
+ORDER BY ?person

@@ -1,0 +1,2 @@
+# BFO 2020 core is imported whole except the object properties in bfo_remove_terms.txt (custom rule in rheo.Makefile).
+# The 0.5.0 release has no BFO term list either. Terms listed here are not used by the custom rule.

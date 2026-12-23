@@ -1,0 +1,10 @@
+http://purl.obolibrary.org/obo/OMRSE_00000010
+http://purl.obolibrary.org/obo/OMRSE_00000011
+http://purl.obolibrary.org/obo/OMRSE_00000076
+http://purl.obolibrary.org/obo/OMRSE_00000089
+http://purl.obolibrary.org/obo/OMRSE_00000095
+http://purl.obolibrary.org/obo/OMRSE_00000238
+http://purl.obolibrary.org/obo/OMRSE_00000240
+http://purl.obolibrary.org/obo/OMRSE_00000262
+http://purl.obolibrary.org/obo/OMRSE_00000929
+http://purl.obolibrary.org/obo/OMRSE_00002059

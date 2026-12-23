@@ -1,0 +1,29 @@
+# CQ1 (from the briefing): Which model versions use an estimate from a source that was later corrected or withdrawn?
+# Follows derivation chains and other reports of the same investigation; compares the notice date with the version's
+# release date; 'check' means a person must look, because the corrected part may or may not be the part used.
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?version ?estimate ?via ?source ?notice_type ?notice_date ?timing ?affects_value_used ?replacement WHERE {
+  ?assignment rheo:1000013 ?version ; rheo:1000010 ?estimate .
+  ?version dcterms:issued ?released .
+  ?estimate rheo:1000026* ?basis .
+  ?basis rheo:1000025 ?used_doc .
+  { ?notice rheo:1000008 ?source . BIND("correction" AS ?notice_type) }
+  UNION
+  { ?notice rheo:1000009 ?source . BIND("retraction" AS ?notice_type) }
+  ?notice dcterms:issued ?notice_date .
+  FILTER (?source = ?used_doc || EXISTS { ?used_doc rheo:1000007 ?inv . ?source rheo:1000007 ?inv })
+  BIND(IF(?source = ?used_doc, "direct", "same investigation") AS ?route)
+  OPTIONAL { ?notice rheop:sourceLocation ?notice_loc }
+  OPTIONAL { ?basis rheop:sourceLocation ?basis_loc }
+  OPTIONAL { ?replacement rheo:1000027 ?estimate }
+  BIND(IF(?basis = ?estimate, ?route, CONCAT(?route, " via ", STRAFTER(STR(?basis), "example/"))) AS ?via)
+  BIND(IF(?notice_date > ?released, "notice after release", "notice before release") AS ?timing)
+  BIND(IF(!BOUND(?notice_loc), "whole document",
+       IF(?route = "direct" && BOUND(?basis_loc) && ?notice_loc = ?basis_loc, "yes", "check")) AS ?affects_value_used)
+}
+ORDER BY ?version ?estimate ?source

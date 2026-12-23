@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this ontology, please cite it as below."
+type: dataset
+title: "Real Health Economics Ontology"
+version: "0.5.1"
+date-released: "2026-11-21"
+license: CC-BY-4.0
+url: "http://purl.obolibrary.org/obo/rheo.owl"
+repository-code: "https://github.com/intelligentparameters/rheo"
+abstract: "The Real Health Economics Ontology (RHEO) represents what is counted, valued and modelled when health and social care are costed and economically evaluated: care processes and resources, resource use, costing, prices, claims and payments, the directives that decide what is paid for, records of health states and outcome valuation, and the chain from records through estimates and modelling assumptions to the parameters, runs and results of economic models. It is written in OWL, built on the Basic Formal Ontology (BFO) 2020 and reuses terms of other OBO ontologies by their own identifiers. Its links to the Health Economics Ontology (HEO) and to terms of other ontologies are published as SSSOM mapping files. This is an alpha release for review, and terms may still change before version 1.0. Questions and requests go to the issue tracker at https://github.com/intelligentparameters/rheo/issues."
+keywords:
+  - "health economics"
+  - "ontology"
+  - "Basic Formal Ontology"
+  - "OBO Foundry"
+  - "OWL"
+  - "economic evaluation"
+  - "costing"
+  - "evidence provenance"
+authors:
+  - family-names: "Baines"
+    given-names: "Darrin"
+    orcid: "https://orcid.org/0000-0001-9502-4678"
+  - family-names: "Ashley"
+    given-names: "Michelle"
+    orcid: "https://orcid.org/0009-0006-0231-3731"
+contact:
+  - family-names: "Baines"
+    given-names: "Darrin"
+    orcid: "https://orcid.org/0000-0001-9502-4678"
+# The PURL in "url" resolves only after the OBO Foundry merges the RHEO PURL configuration.
+# After Zenodo publishes the 0.5.1 record, add its version DOI on a new line below in this form
+# doi: 10.5281/zenodo.0000000

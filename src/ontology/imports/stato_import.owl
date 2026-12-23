@@ -1,0 +1,789 @@
+Prefix(:=<http://purl.obolibrary.org/obo/rheo/imports/stato_import.owl#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<http://purl.obolibrary.org/obo/rheo/imports/stato_import.owl>
+<http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/imports/stato_import.owl>
+Annotation(<http://purl.org/dc/elements/1.1/source> <http://purl.obolibrary.org/obo/stato/releases/2026-04-20/stato.owl>)
+Annotation(owl:versionInfo "0.5.1")
+
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000027>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000030>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000032>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000100>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000071>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000673>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000675>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000750>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000751>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0000938>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0200000>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OBI_0500000>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000005>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000028>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000029>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000034>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000039>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000057>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000058>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000065>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000068>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000087>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000107>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000113>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000119>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000143>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000144>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000178>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000184>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000191>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000218>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000221>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000224>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000225>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000230>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000237>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000251>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000252>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000258>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000265>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000266>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000289>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000328>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000329>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000435>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000436>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000466>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000471>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000472>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000500>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000599>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000642>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000700>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000722>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000741>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000742>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000050>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000051>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000063>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/IAO_0000136>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/IAO_0000219>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/IAO_0000235>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/OBI_0000293>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/OBI_0000295>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/OBI_0000299>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/OBI_0000312>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/OBI_0000417>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000001>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000004>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000205>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000341>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000344>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000403>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000476>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/STATO_0000557>))
+Declaration(DataProperty(<http://purl.obolibrary.org/obo/STATO_0000129>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000112>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000116>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000117>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000118>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000119>))
+Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/source>))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: <http://purl.obolibrary.org/obo/IAO_0000235> (<http://purl.obolibrary.org/obo/IAO_0000235>)
+
+EquivalentObjectProperties(<http://purl.obolibrary.org/obo/IAO_0000235> <http://purl.obolibrary.org/obo/STATO_0000205>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000001> (declares)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000001> "property to indicate that a design declares a variable; the inverse property is 'is declared by'"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000001> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000001> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000001> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000001> "declares"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000001> <http://purl.obolibrary.org/obo/IAO_0000136>)
+InverseObjectProperties(<http://purl.obolibrary.org/obo/STATO_0000001> <http://purl.obolibrary.org/obo/STATO_0000004>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000004> (is declared by)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000004> "property to indicate the variables declared by a design; the inverse property is 'declares'"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000004> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000004> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000004> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000004> "is declared by"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000004> ObjectInverseOf(<http://purl.obolibrary.org/obo/IAO_0000136>))
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000205> (is denoted by)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000205> "Inverse relation of 'denotes', where denotation is what happens when someone creates an information content entity E in order to specifically refer to something (from 'denotes' definition)."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000205> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000205> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000205> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000205> "is denoted by"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000205> owl:topObjectProperty)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000205> ObjectInverseOf(<http://purl.obolibrary.org/obo/IAO_0000136>))
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000341> (is model for)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000341> "This property is the inverse relationship of 'is model by' and represents the relationship between a dependent variable and an statistical model."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000341> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000341> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000341> "is model for"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000341> ObjectInverseOf(<http://purl.obolibrary.org/obo/IAO_0000136>))
+InverseObjectProperties(<http://purl.obolibrary.org/obo/STATO_0000341> <http://purl.obolibrary.org/obo/STATO_0000476>)
+ObjectPropertyDomain(<http://purl.obolibrary.org/obo/STATO_0000341> <http://purl.obolibrary.org/obo/STATO_0000107>)
+ObjectPropertyRange(<http://purl.obolibrary.org/obo/STATO_0000341> <http://purl.obolibrary.org/obo/OBI_0000751>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000344> (has effect on)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000344> "'has effect on' is a special case of the 'is about' relationship to be used for mixed effect models"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000344> "AGB: this relationship requires more discussion in light of potentially adding the Effect class as per the issue: https://github.com/ISA-tools/stato/issues/75
+
+Thus the definition is temporary.
+
+The domain and range were 'variable' but removing now to discuss the specific restrictions when the issue is discussed.
+
+Not extracting to separate ontology (stato-experimental.owl) due to IDs already assigned. If deemed not necessary in the future, the IDs should be deprecated."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000344> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000344> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000344> "has effect on"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000344> <http://purl.obolibrary.org/obo/IAO_0000136>)
+ObjectPropertyDomain(<http://purl.obolibrary.org/obo/STATO_0000344> <http://purl.obolibrary.org/obo/STATO_0000258>)
+ObjectPropertyRange(<http://purl.obolibrary.org/obo/STATO_0000344> <http://purl.obolibrary.org/obo/STATO_0000258>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000403> (estimate of)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000403> "Relationship between a parameter of a model and the estimate produced by estimation process as used in statistical modeling."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000403> "estimate of"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000403> owl:topObjectProperty)
+ObjectPropertyDomain(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000039>)
+ObjectPropertyRange(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000034>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000476> (is modeled by)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000476> "This property is a specialization of the 'is about' property to represent the relationship between a dependent variable and an statistical model."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000476> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000476> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000476> "is modeled by"@en)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000476> <http://purl.obolibrary.org/obo/IAO_0000136>)
+ObjectPropertyDomain(<http://purl.obolibrary.org/obo/STATO_0000476> <http://purl.obolibrary.org/obo/OBI_0000751>)
+ObjectPropertyRange(<http://purl.obolibrary.org/obo/STATO_0000476> <http://purl.obolibrary.org/obo/STATO_0000107>)
+
+# Object Property: <http://purl.obolibrary.org/obo/STATO_0000557> (computed from)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000557> "computed_from is a relation between 2 information content entity denoting how one is derived from another on through the application of a data transformation or computation process."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000557> "computed from")
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/STATO_0000557> owl:topObjectProperty)
+ObjectPropertyDomain(<http://purl.obolibrary.org/obo/STATO_0000557> <http://purl.obolibrary.org/obo/IAO_0000030>)
+ObjectPropertyRange(<http://purl.obolibrary.org/obo/STATO_0000557> <http://purl.obolibrary.org/obo/IAO_0000030>)
+
+
+############################
+#   Data Properties
+############################
+
+# Data Property: <http://purl.obolibrary.org/obo/STATO_0000129> (has value)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000129> "A relationship (data property) between an entity and its value."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000129> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000129> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000129> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000129> "has value"@en)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000005> (single factor design)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000005> "a single factor design is a study design which declares exactly 1 independent variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000005> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000005> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000005> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000005> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000005> "single factor design"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000005> ObjectExactCardinality(1 <http://purl.obolibrary.org/obo/STATO_0000001> <http://purl.obolibrary.org/obo/OBI_0000750>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000005> <http://purl.obolibrary.org/obo/OBI_0500000>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000028> (measure of dispersion)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000028> "measure of variation or statistical dispersion is a data item which describes how much a theoritical distribution or dataset is spread."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000028> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000028> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000028> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000028> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000028> "measure of dispersion"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000028> <http://purl.obolibrary.org/obo/STATO_0000039>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000028> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> ObjectUnionOf(<http://purl.obolibrary.org/obo/IAO_0000100> <http://purl.obolibrary.org/obo/STATO_0000225>)))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000029> (measure of central tendency)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000029> "a measure of central tendency is a data item which attempts to describe a set of data by identifying the value of its centre."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000029> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000029> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000029> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000029> "measure of central tendency"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000029> <http://purl.obolibrary.org/obo/STATO_0000039>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000029> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> ObjectUnionOf(<http://purl.obolibrary.org/obo/IAO_0000100> <http://purl.obolibrary.org/obo/STATO_0000225>)))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000034> (model parameter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000034> "a model parameter is a data item which is part of a model and which is meant to characterize an theoritecal or unknown population. a model parameter may be estimated by considering the properties of samples presumably taken from the theoritecal population"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000034> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000034> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000034> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000034> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000034> "model parameter"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000034> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000034> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://purl.obolibrary.org/obo/STATO_0000466>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000034> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/STATO_0000265>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000039> (statistic)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000039> ""@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000039> "a statistic is a measurement datum to describe a dataset or a variable. It is generated by a calculation on set of observed data."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000039> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000039> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000039> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000039> "STATO, adapted from wikipedia (http://en.wikipedia.org/wiki/Statistic)."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000039> "statistic"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000039> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000039> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/IAO_0000100>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000057> (null hypothesis)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000057> "A null hypothesis is a statistical hypothesis that is tested for possible rejection under the assumption that it is true (usually that observations are the result of chance). The concept was introduced by R. A. Fisher.
+The hypothesis contrary to the null hypothesis, usually that the observations are the result of a real effect, is known as the alternative hypothesis.[wolfram alpha]"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000057> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000057> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000057> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000057> "http://mathworld.wolfram.com/NullHypothesis.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000057> "null hypothesis"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000057> <http://purl.obolibrary.org/obo/STATO_0000065>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000057> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://purl.obolibrary.org/obo/OBI_0000675>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000058> (goodness of fit hypothesis)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000058> "goodness of fit hypothesis is a null hypothesis stating that the distribution computed from the sample population fits a theoretical distribution or that a dataset can be correctly explained by a model"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000058> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000058> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000058> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000058> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000058> "goodness of fit hypothesis"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000058> <http://purl.obolibrary.org/obo/STATO_0000065>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000058> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://purl.obolibrary.org/obo/STATO_0000224>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000065> (hypothesis)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000065> "In statistics, a statement that can be tested.[wolfram alpha]"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000065> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000065> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000065> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000065> "STATO"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000065> "http://mathworld.wolfram.com/Hypothesis.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000065> "hypothesis"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000065> <http://purl.obolibrary.org/obo/IAO_0000030>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000065> DataSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000129> xsd:boolean))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000068> (skewness)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000068> "Skewness is a data item indicating of the degree of asymmetry of a distribution."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000068> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000068> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000068> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000068> "http://mathworld.wolfram.com/Skewness.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000068> "skewness"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000068> <http://purl.obolibrary.org/obo/STATO_0000039>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000068> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> ObjectUnionOf(<http://purl.obolibrary.org/obo/IAO_0000100> <http://purl.obolibrary.org/obo/STATO_0000225>)))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000087> (polychotomous variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000087> "a polychotomous variable  is a categorical variable  which is defined to have minimally 2 categories or possible values"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000087> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000087> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000087> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000087> "STATO"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000087> "http://udel.edu/~mcdonald/statvartypes.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000087> "polychotomous variable"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000087> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/STATO_0000252> ObjectMinCardinality(2 <http://purl.obolibrary.org/obo/STATO_0000001> <http://purl.obolibrary.org/obo/IAO_0000027>)))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000087> <http://purl.obolibrary.org/obo/STATO_0000252>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000107> (statistical model)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000107> "a statistical model is an information content entity which is a formalization of relationships between variables in the form of mathematical equations. A statistical model describes how one or more random variables are related to one or more other variables. The model is statistical as the variables are not deterministically but stochastically related."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000107> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000107> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000107> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000107> "adapted from Wikipedia:
+http://en.wikipedia.org/wiki/Statistical_model
+
+last accessed: 14/01/2014"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000107> "statistical model"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> <http://purl.obolibrary.org/obo/IAO_0000030>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000034>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000295> <http://purl.obolibrary.org/obo/STATO_0000218>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000289>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000107> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000341> <http://purl.obolibrary.org/obo/OBI_0000751>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000113> (variance)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000113> "variance is a data item about a random variable or probability distribution. it is equivalent to the square of the standard deviation.  It is one of several descriptors of a probability distribution, describing how far the numbers lie from the mean (expected value).The variance is the second moment of a distribution."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000113> "Alejandra Gonzalez-Belran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000113> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000113> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000113> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000113> "σ2"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000113> "variance"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000113> <http://purl.obolibrary.org/obo/STATO_0000028>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000119> (model parameter estimation)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000119> "model parameter estimation is a data transformation that finds parameter values (the model parameter estimates) most compatible with the data as judged by the model."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000119> "textual definition modified following contributiong by Thomas Nichols:
+https://github.com/ISA-tools/stato/issues/18"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000119> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000119> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000119> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000119> ""@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000119> "model parameter estimation"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000119> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000299> <http://purl.obolibrary.org/obo/STATO_0000144>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000119> <http://purl.obolibrary.org/obo/OBI_0200000>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000119> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000299> <http://purl.obolibrary.org/obo/STATO_0000144>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000143> (Bayesian model selection)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000143> "A Bayesian model selection is a data transformation which is based on Bayesian statistics to compute Bayes factor in order to evaluate which model best explains data."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000143> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000143> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000143> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000143> "adapted from Wikipedia"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000143> "Bayesian model selection"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000143> <http://purl.obolibrary.org/obo/STATO_0000328>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000143> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000266>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000143> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/IAO_0000100>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000143> ObjectMinCardinality(2 <http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/STATO_0000107>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000144> (model parameter estimate)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000144> "for example , model parameter estimates could be  produced using  regression analysis  (used in a model estimation process) , which attempts to express the response variable in terms of function of predictor variable and model parameters."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000144> "a model parameter estimate is a data item which results from a model parameter estimation process and which provides a numerical value about a model parameter."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000144> "textual definition modified following contributiong by Thomas Nichols:
+https://github.com/ISA-tools/stato/issues/18"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000144> "Alejandra Gonzalez Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000144> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000144> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000144> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000144> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000144> "model parameter estimate"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000144> <http://purl.obolibrary.org/obo/STATO_0000471>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000144> ObjectIntersectionOf(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/STATO_0000034>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000312> <http://purl.obolibrary.org/obo/STATO_0000119>)))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000144> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000034>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000144> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000039>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000178> (kurtosis)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000178> "Kurtosis is a data item which denotes the degree of peakedness of a distribution. It is defined as a normalized form of the fourth central moment of a distribution."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000178> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000178> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000178> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000178> "http://mathworld.wolfram.com/Kurtosis.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000178> "kurtosis"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000178> <http://purl.obolibrary.org/obo/STATO_0000039>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000178> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> ObjectUnionOf(<http://purl.obolibrary.org/obo/IAO_0000100> <http://purl.obolibrary.org/obo/STATO_0000225>)))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000184> (ratio)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000184> "A ratio is a data item which is formed with two numbers r and s is written r/s, where r is the numerator and s is the denominator. The ratio of r to s is equivalent to the quotient r/s."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000184> "review formal definition as both numerator and denominator should be of the same type, not just some data item"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000184> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000184> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000184> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000184> "adapted from Wolfram Alpha:
+https://www.wolframalpha.com/share/clip?f=d41d8cd98f00b204e9800998ecf8427efdcsig76g7"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000184> "ratio")
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000184> <http://purl.obolibrary.org/obo/STATO_0000039>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000191> (goodness of fit statistical test)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000191> "a goodness of fit statistical test is a statistical test which aim to evaluate if a sample distribution can be considered equivalent to a theoretical distribution used as input"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000191> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000191> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000191> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000191> "goodness of fit statistical test")
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000191> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000417> <http://purl.obolibrary.org/obo/STATO_0000224>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000191> <http://purl.obolibrary.org/obo/OBI_0000673>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000218> (model fitting)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000218> ""@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000218> "Model fitting is a data transformation process which evaluates if a model appropriately represents a dataset. A model fitting process tests the goodness of fit of the model to the data"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000218> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000218> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000218> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000218> "model fitting"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> <http://purl.obolibrary.org/obo/OBI_0200000>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectIntersectionOf(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/IAO_0000100>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/STATO_0000107>)))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/OBI_0000673>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000119>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000472>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000063> ObjectUnionOf(<http://purl.obolibrary.org/obo/STATO_0000143> <http://purl.obolibrary.org/obo/STATO_0000191>)))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000218> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000299> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/STATO_0000700> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/OBI_0000750> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000344> <http://purl.obolibrary.org/obo/OBI_0000751>))))))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000221> (random variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000221> ""@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000221> "a random variable (or aleatory variable or stochastic variable) in probability and statistics,  is a variable whose value is subject to variations due to chance (i.e. randomness, in a mathematical sense)"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000221> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000221> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000221> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000221> "aleatory variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000221> "stochastic variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000221> "wikipedia:
+http://en.wikipedia.org/wiki/Random_variable"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000221> "random variable"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000221> <http://purl.obolibrary.org/obo/STATO_0000258>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000224> (goodness of fit testing objective)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000224> "A testing objective to ensure that the sample used in a statistical test actually follows a normal distribution.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000224> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000224> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000224> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000224> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000224> "goodness of fit testing objective"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000224> <http://purl.obolibrary.org/obo/OBI_0000675>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000224> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000058>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000225> (probability distribution)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000225> "A probability distribution is a information content entity that specifies the probability of the value of a random variable.
+
+For a discrete random variable, a mathematical formula that gives the probability of each value of the variable.
+
+For a continuous random variable, a curve described by a mathematical formula which specifies, by way of areas under the curve, the probability that the variable falls within a particular interval."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000225> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000225> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000225> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000225> "probability distribution"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> <http://purl.obolibrary.org/obo/IAO_0000030>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000039>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000068>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000113>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000178>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000230>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000237>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000435>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000436>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000225> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> <http://purl.obolibrary.org/obo/STATO_0000500>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000230> (expected value)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000230> "the expected value (or expectation, mathematical expectation, EV, mean, or the first moment) of a random variable is a data item which corresponds to the weighted average of all possible values that this random variable can take on. The weights used in computing this average correspond to the probabilities in case of a discrete random variable, or densities in case of a continuous random variable. From a rigorous theoretical standpoint, the expected value is the integral of the random variable with respect to its probability measure."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000230> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000230> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000230> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000230> "first moment"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000230> "mean"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000230> "μ"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000230> "http://en.wikipedia.org/wiki/Expected_value"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000230> "expected value"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000230> <http://purl.obolibrary.org/obo/STATO_0000029>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000230> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/STATO_0000221>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000237> (standard deviation)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000237> "The standard deviation of a random variable, statistical population, data set, or probability distribution is a measure of variation which correspond to the average distance from the mean of the data set to any given point of that dataset. It also corresponds to the square root of its variance."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000237> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000237> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000237> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000237> "σ"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000237> "http://en.wikipedia.org/wiki/Standard_deviation"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000237> "standard deviation"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000237> <http://purl.obolibrary.org/obo/STATO_0000028>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000251> (continuous variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000251> "\"Time to solve an anagram problem\" is continuous since it could take 2 minutes, 2.13 minutes etc. to finish a problem"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000251> "A continuous variable is one for which, within the limits the variable ranges, any value is possible."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000251> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000251> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000251> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000251> "http://davidmlane.com/hyperstat/A97418.html"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000251> "http://udel.edu/~mcdonald/statvartypes.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000251> "continuous variable"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000251> <http://purl.obolibrary.org/obo/STATO_0000722>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000251> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/IAO_0000032>))
+DisjointClasses(<http://purl.obolibrary.org/obo/STATO_0000251> <http://purl.obolibrary.org/obo/STATO_0000252>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000252> (categorical variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000252> "a variable detailing the different eye colors in dogs
+a variable detailing the different political parties at an election"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000252> "a categorical variable  is a variable  which that can only assume a finite number  of value and cast observation in a small number of categories"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000252> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000252> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000252> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000252> "discrete variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000252> "nominal variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000252> "qualitative factor")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000252> "http://udel.edu/~mcdonald/statvartypes.html"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000252> "categorical variable"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000252> <http://purl.obolibrary.org/obo/STATO_0000258>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000252> ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/OBI_0000938>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000258> (variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000258> "a variable is a data item which can assume any of a set of values, either as determined by an agent or as randomly occuring through observation."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000258> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000258> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000258> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000258> "STATO"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000258> "adapted from wolfram-alpha (http://www.wolframalpha.com/input/?i=variable) definition 2.
+
+and from Oxford English Dictionary:
+http://www.oed.com/view/Entry/221514?redirectedFrom=variable#eid, definition B,1"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000258> "variable"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000258> ObjectUnionOf(<http://purl.obolibrary.org/obo/OBI_0000750> <http://purl.obolibrary.org/obo/OBI_0000751> <http://purl.obolibrary.org/obo/STATO_0000251> <http://purl.obolibrary.org/obo/STATO_0000252>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000258> <http://purl.obolibrary.org/obo/STATO_0000741>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000265> (factor level)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000265> "http://isogenic.info/html/9__treatments.html#factorial")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000265> "A factor level is data item which corresponds to one of the value assumed by a factor or independent variable manipulated and set by the experimentalist. In the context of factorial design, a factor level is assumed to be or treated as a category in a categorical variable"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000265> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000265> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000265> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000265> "treatment")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000265> "AGB-PRS"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000265> "https://onlinecourses.science.psu.edu/stat503/node/7")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000265> "factor level"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000265> <http://purl.obolibrary.org/obo/IAO_0000027>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000266> (Bayes factor)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000266> "Bayes factor is a ratio between 2 probabilities of observing data according 2 distinct models. It is used in Bayes model selection to evaluate which model best explains the data. if K<0, the model used in the denominator term is supported, if K>1, the model used in the numerator term is supported.
+The Bayes factor is about the plausibility of 2 different models"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000266> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000266> "Orlaith Burke")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000266> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000266> "adapted from Wikipedia
+last accessed 2013-11-13"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000266> "Bayes factor"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000266> <http://purl.obolibrary.org/obo/STATO_0000184>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000266> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/STATO_0000107>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000266> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000295> <http://purl.obolibrary.org/obo/STATO_0000143>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000289> (design matrix)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000289> "let's consider an experiment evaluating 2 compounds (aspirin & ibuprofen)  at 3 distinct dose levels (low, medium, high) and 4 time points post exposure (0h, 6h, 12h, 24h). Assuming the treatments are applied only once (no replication), the number of observation in a full factorial design is 2 x 3 x 4 = 24 so the design matrix would have 24 rows and 3 columns (1 per factor (independent variable)."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000289> "a design matrix is an information content entity which denotes a study design. The design matrix is a n by m matrix where n the number of rows, corresponds to the number of observations (4 rows if quadruplicates) and where m, the number of columns corresponds to the number of independent variables. Each element in the matrix correspond to a discretized value representing one of the factor levels for a given factor.
+A design matrix can be used as input to statistical modeling or statistical analysis.
+
+The design matrix contains data on the independent variables (also called explanatory variables) in statistical models which attempt to explain observed data on a response variable (often called a dependent variable) in terms of the explanatory variables. The theory relating to such models makes substantial use of matrix manipulations involving the design matrix: see for example linear regression. A notable feature of the concept of a design matrix is that it is able to represent a number of different experimental designs and statistical models, e.g., ANOVA, ANCOVA, and linear regression"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000289> "Added following a term request by Nolan Nichols: https://github.com/ISA-tools/stato/issues/9"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000289> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000289> "Orlaith Burke"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000289> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000289> "model matrix"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000289> "adapted from:
+
+Design of Experiments: Principles and Applications
+ edited by Lennart Eriksson, 1999-2008 Umetrics. ISBN-13:978-91-973730-4-3
+
+and 
+http://en.wikipedia.org/wiki/Design_matrix
+[last accessed: 22-05-2014]"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000289> "design matrix"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> <http://purl.obolibrary.org/obo/STATO_0000642>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://purl.obolibrary.org/obo/STATO_0000107>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/IAO_0000027> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/OBI_0000750>))))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/OBI_0500000>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000289> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000295> ObjectUnionOf(<http://purl.obolibrary.org/obo/OBI_0200000> <http://purl.obolibrary.org/obo/STATO_0000218>)))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000328> (statistical model selection)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000328> "A statistical model selection is a data transformation which is based on computing a relative quality value in order to evaluate and select which model best explains data."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000328> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000328> "Orlaith Burke"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000328> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000328> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000328> "statistical model selection"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000328> <http://purl.obolibrary.org/obo/OBI_0200000>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000328> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/IAO_0000100>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000328> ObjectMinCardinality(2 <http://purl.obolibrary.org/obo/OBI_0000293> <http://purl.obolibrary.org/obo/STATO_0000107>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000329> (symmetric distribution)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000329> "Probability distribution which has no skew so its skewness=0"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000329> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000329> "Camille Maumet"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000329> "Orlaith Burke"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000329> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000329> "Tom Nichols"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000329> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000329> "symmetric distribution"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000329> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/STATO_0000068> DataHasValue(<http://purl.obolibrary.org/obo/STATO_0000129> "0"^^xsd:integer))))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000329> <http://purl.obolibrary.org/obo/STATO_0000225>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000329> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/STATO_0000068> DataHasValue(<http://purl.obolibrary.org/obo/STATO_0000129> "0"^^xsd:integer))))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000435> (probability distribution scale parameter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000435> ""@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000435> "a probability distribution scale parameter is a measure of variation which is set by the operator when selecting a parametric probability distribution and which defines how spread the distribution is. The larger  the value of the scale parameter is, the more spread out the distribution."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000435> "user request:
+https://github.com/ISA-tools/stato/issues/47"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000435> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000435> "adapted from Wikipedia:
+https://en.wikipedia.org/wiki/Scale_parameter.
+last accessed: 2016/11/11"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000435> "probability distribution scale parameter"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000435> <http://purl.obolibrary.org/obo/STATO_0000028>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000435> <http://purl.obolibrary.org/obo/STATO_0000742>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000435> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/STATO_0000225>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000436> (probability distribution shape parameter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000436> "a probability distribution shape parameter is a data item which is set by the operator when selecting a parametric probability distribution and which dictates the way the profile but not the location or size of the distribution plot looks like."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000436> "user request:
+https://github.com/ISA-tools/stato/issues/47"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000436> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000436> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000436> "adapted from Wikipedia:
+https://en.wikipedia.org/wiki/Shape_parameter
+last accessed: 2016-11-11"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000436> "probability distribution shape parameter"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000436> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000436> <http://purl.obolibrary.org/obo/STATO_0000742>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000436> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/STATO_0000225>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000466> (model term)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000466> "A model term is a data item set in statistical model formula to apportion source of variation."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000466> "Alejandra Gonzalez-Beltran")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000466> "Hanna Cwiek")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000466> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000466> "STATO")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000466> "model term"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000466> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000466> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/STATO_0000034>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000466> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000004> <http://purl.obolibrary.org/obo/STATO_0000107>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000471> (estimate)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000471> "a estimate is a data item which is computed from a dataset to provide an approximated value (an estimator) for a 'statistical parameter'  (a 'characteristics/parameter' of the true underlying distribution) of a real population.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000471> "Hanna Cwiek")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000471> "Tom Nichols")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000471> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000471> "Tom Nichols"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000471> "STATO")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000471> "estimate")
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000471> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000039>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000471> <http://purl.obolibrary.org/obo/STATO_0000039>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000471> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000403> <http://purl.obolibrary.org/obo/STATO_0000039>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000472> (degree of freedom approximation)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000472> "An estimate of the number of degrees of freedom."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000472> "Alejandra Gonzalez-Beltran"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000472> "Hanna Cwiek"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000472> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000472> "STATO"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000472> "degree of freedom approximation"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000472> <http://purl.obolibrary.org/obo/OBI_0200000>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000500> (probability distribution location parameter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000500> "a probability distribution location parameter is a data item which is set by the operator when selecting a parametric probability distribution and which dictates the way the location but not the profile or size of the distribution plot looks like."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000500> "https://github.com/ISA-tools/stato/issues/50")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000500> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000500> "adapted from:
+https://docs.scipy.org/doc/scipy/reference/tutorial/stats.html#shifting-and-scaling"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000500> "probability distribution location parameter"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000500> <http://purl.obolibrary.org/obo/IAO_0000027>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000500> <http://purl.obolibrary.org/obo/STATO_0000742>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000500> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/STATO_0000225>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000599> (point estimate)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000599> "a point estimate is a data item which provides a particular value evaluating a population parameter"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000599> "Hanna Cwiek"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000599> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000599> "Tom Nichols"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000599> ""@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000599> "point estimate"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000599> <http://purl.obolibrary.org/obo/STATO_0000471>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000642> (matrix)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000642> "a matrix is a rectangular array of numbers, which are called entries of the matrix.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000642> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000642> "adapted from:
+https://en.wikipedia.org/wiki/Matrix_(mathematics)")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000642> "matrix")
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000642> <http://purl.obolibrary.org/obo/IAO_0000030>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000700> (p-value)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000700> "A hypothesis testing measure that represents the probability of obtaining a result at least as far from the value actually obtained as the value expected, assuming the null hypothesis is true."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000700> "Within the frequentist framework, a p-value is typically a p-value for two-sided test and the criterion for rejecting the null hypothesis is typically expressed as a p-value that is less than an alpha setting divided by 2. In some cases, the p-value is a p-value for one-sided test, and the criterion for rejecting the null hypothesis is typically expressed as a p-value that is less than an alpha setting. A p-value is preferably coded more precisely as a p-value for two-sided test or a p-value for one-sided test rather than using the code for p-value without specification. The code for p-value (without specification) may be used in contexts where the p-value reported is ambiguous.
+
+Within the Bayesian framework, use the posterior predictive p-value."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000700> "P value"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000700> "P-value"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000700> "PValue"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/STATO_0000700> "p value"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000700> "SEVCO group"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000700> "p-value"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000700> <http://purl.obolibrary.org/obo/OBI_0000071>)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000700> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000136> <http://purl.obolibrary.org/obo/STATO_0000057>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000700> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OBI_0000312> <http://purl.obolibrary.org/obo/OBI_0000673>))
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000722> (quantitative variable)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000722> "A variable that can assume numerical values, with or without units of measure.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000722> "Brian S. Alper, Joanne Dehnbostel, Harold Lehmann")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000722> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000722> "SEVCO")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000722> "quantitative variable")
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000722> <http://purl.obolibrary.org/obo/STATO_0000258>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000741> (statistical model component)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000741> "A statistical model is defined as a set of mathematical relationships that express assumptions related to the generation of the observed data and that sets constraints for the analysis of the data.
+Statistical model components include graphical structures (e.g. directed acyclic graph), equations (e.g. regression model form), components of equations (e.g. covariate term), and distributional assumptions (e.g. regression error distribution)")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000741> "Harold Lehmann, Brian S. Alper, Kenneth Wilkins")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000741> "Philippe Rocca-Serra")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000741> "statistical model component")
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000741> <http://purl.obolibrary.org/obo/IAO_0000027>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000742> (probability distribution parameter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000742> "A member of a set of quantities that unambiguously defines a probability distribution function.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/STATO_0000742> "Parameters serve different roles in defining distributions. Location parameters define the position along the range of possible values. Shape and scale parameters define the dispersion around the expected value.
+
+When the probability distribution parameters have values, the set of values defines a particular probability distribution function.
+
+When a statistic applies to a specific set of data, the specific set of data is called a sample and the statistic is called the sample statistic.  Likewise, when a probability distribution parameter applies to the group from which a sample may be derived, the group is called a population and the probability distribution parameter is called a population parameter.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000742> "Brian S. Alper, Harold Lehmann, Kenneth Wilkins, Joanne Dehnbostel")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000742> "Philippe Rocca-Serra")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000742> "SEVCO")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000742> "probability distribution parameter")
+EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000742> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/IAO_0000219> <http://purl.obolibrary.org/obo/STATO_0000225>))
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000742> <http://purl.obolibrary.org/obo/IAO_0000027>)
+
+
+EquivalentObjectProperties(ObjectInverseOf(<http://purl.obolibrary.org/obo/IAO_0000235>) ObjectInverseOf(<http://purl.obolibrary.org/obo/STATO_0000205>))
+)

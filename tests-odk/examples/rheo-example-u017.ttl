@@ -1,0 +1,320 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# FICTIONAL EXAMPLE DATA. The disease (Merrow's disease), the medicine (zelvatrine), the studies, the notices and every
+# number below are invented to demonstrate RHEO. They describe no real product, study or decision.
+#
+# The story. A cost-effectiveness model of zelvatrine against standard care has three versions (V001, V002, V003).
+# V002 uses utility estimate U017 from the ZEL-2 trial report S004 (assignment A012), as in the briefing.
+# On 10 Apr 2026 a correction notice N001 changes Table 3 of S004, the table U017 came from; the corrected value U018
+# is taken from the notice itself and supersedes U017. V003 is released in Sep 2026 but still uses U017.
+# On 1 Aug 2026 the utility study S007 behind U020 is retracted; V003 replaces U020 with cohort estimate U021.
+# The zelvatrine-arm probability PR005 is a derived estimate, calculated from the standard-care probability PR002 and
+# hazard ratio HR001 through rates. HR001 comes from the long-term follow-up report S006 of the same ZEL-2 trial.
+# V003's admission cost C005 is derived by inflating C004 (2024 prices) to 2025 prices with index X001.
+# 0.3.0: every assignment states its analysis ("base case"); nothing is read as the base case by default. Perspectives are
+# linked as perspective specifications (ex:PSP_NHS, in scenarios/shared.ttl); the text is a label. Instrument, version and
+# value set are separate. U017 was approved by a named reviewer, on a date, for a stated scope. Structured distribution
+# parameters, a joint specification, a correlation and the draw set of a probabilistic analysis are in
+# rheo-example-uncertainty.ttl (uncertainty extension module). After reviews A and B: UCUM unit codes on the parameters and
+# their bases; U020 and C004 carry a distribution (beta and Gamma) because they are drawn in the probabilistic analysis;
+# each ICER names the incremental cost and incremental QALYs it is computed from. After the final checklist: versions 2.0
+# and 3.0 also take the drug cost of zelvatrine (C006), the annual cost of care in each disease state (C007, C008) and
+# background mortality from life tables (PR_BG), and their transition structure makes the model state dead absorbing.
+# Version 3.0 still uses these 2024 prices, which competency question 5 finds as price-year mismatches.
+
+ex:dataset dcterms:description "Fictional example data for RHEO (first written for version 0.1.0, revised for 0.3.0). Invented disease, medicine, studies and values."@en .
+
+# ---------------- decision problem, options, model and versions
+ex:DP001 a rheo:0000025 ; rdfs:label "Zelvatrine for moderate Merrow's disease (decision problem)" ;
+    rheo:1000022 ex:P003 ; rheo:1000021 ex:I001 ; rheo:1000023 ex:I002 ;
+    rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:timeHorizon "lifetime" .
+ex:I001 a rheo:0000026 ; rdfs:label "Zelvatrine 20 mg daily plus standard care" .
+ex:I002 a rheo:0000026 ; rdfs:label "Standard care" .
+
+ex:M001 a rheo:0000027 ; rdfs:label "Zelvatrine cost-effectiveness model" ; rheo:1000020 ex:DP001 .
+ex:V001 a rheo:0000028 ; rdfs:label "Zelvatrine model version 1.0" ; rheo:1000014 ex:M001 ;
+    rheop:versionLabel "1.0" ; dcterms:issued "2025-03-14"^^xsd:date ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheop:cycleLength "P1Y"^^xsd:duration ; rheop:costDiscountRate 0.035 ; rheop:outcomeDiscountRate 0.035 ;
+    rheo:1000016 ex:PAR_u_stable, ex:PAR_u_progressed, ex:PAR_c_admission, ex:PAR_p_progress_sc, ex:PAR_p_progress_zel .
+ex:V002 rheop:timeHorizon "P40Y"^^xsd:duration ; rheo:1000049 ex:PSP_NHS ;
+    rheop:rationale "Cohort state-transition model with three states (stable disease, progressed disease, dead) and yearly cycles over a 40-year horizon, standing for a lifetime from age 60. Everyone starts in stable disease. Each cycle, background mortality applies to both live states, then survivors in stable disease progress at the annual probability of progression. Zelvatrine lowers that probability and is taken, and paid for, only in stable disease for at most the treatment effect duration: treatment stops at progression or when the duration ends. Each progression causes one emergency admission. State costs and utilities apply at the start of each cycle (no half-cycle correction); costs and QALYs are discounted at 3.5% a year. Background mortality stays at the age 60 to 64 rate, a stated simplification. Results are recomputed from these records by src/u017_model.py." .
+ex:V002 a rheo:0000028 ; rdfs:label "Zelvatrine model version 2.0" ; rheo:1000014 ex:M001 ; rheo:1000015 ex:V001 ;
+    rheop:versionLabel "2.0" ; dcterms:issued "2026-01-20"^^xsd:date ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheop:cycleLength "P1Y"^^xsd:duration ; rheop:costDiscountRate 0.035 ; rheop:outcomeDiscountRate 0.035 ;
+    rheo:1000016 ex:PAR_u_stable, ex:PAR_u_progressed, ex:PAR_c_admission, ex:PAR_p_progress_sc, ex:PAR_p_progress_zel, ex:PAR_effect_duration,
+        ex:PAR_c_zel_drug, ex:PAR_c_state_stable, ex:PAR_c_state_progressed, ex:PAR_p_death_bg .
+ex:V003 rheop:timeHorizon "P40Y"^^xsd:duration ; rheo:1000049 ex:PSP_NHS ;
+    rheop:rationale "Cohort state-transition model with three states (stable disease, progressed disease, dead) and yearly cycles over a 40-year horizon, standing for a lifetime from age 60. Everyone starts in stable disease. Each cycle, background mortality applies to both live states, then survivors in stable disease progress at the annual probability of progression. Zelvatrine lowers that probability and is taken, and paid for, only in stable disease for at most the treatment effect duration: treatment stops at progression or when the duration ends. Each progression causes one emergency admission. State costs and utilities apply at the start of each cycle (no half-cycle correction); costs and QALYs are discounted at 3.5% a year. Background mortality stays at the age 60 to 64 rate, a stated simplification. Results are recomputed from these records by src/u017_model.py." .
+ex:V003 a rheo:0000028 ; rdfs:label "Zelvatrine model version 3.0" ; rheo:1000014 ex:M001 ; rheo:1000015 ex:V002 ;
+    rheop:versionLabel "3.0" ; dcterms:issued "2026-09-02"^^xsd:date ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ;
+    rheop:cycleLength "P1Y"^^xsd:duration ; rheop:costDiscountRate 0.035 ; rheop:outcomeDiscountRate 0.035 ;
+    rheo:1000016 ex:PAR_u_stable, ex:PAR_u_progressed, ex:PAR_c_admission, ex:PAR_p_progress_sc, ex:PAR_p_progress_zel, ex:PAR_effect_duration,
+        ex:PAR_c_zel_drug, ex:PAR_c_state_stable, ex:PAR_c_state_progressed, ex:PAR_p_death_bg .
+
+ex:PAR_u_stable a rheo:0000029 ; rdfs:label "utility of stable disease" ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheop:unitCode "1" .
+ex:PAR_u_progressed a rheo:0000029 ; rdfs:label "utility of progressed disease" ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheop:unitCode "1" .
+ex:PAR_c_admission a rheo:0000029 ; rdfs:label "unit cost of an emergency admission" ; rheop:unitLabel "GBP per admission" ; rheop:unitCode "/{admission}" .
+ex:PAR_p_progress_sc a rheo:0000029 ; rdfs:label "annual probability of progression, standard care" ; rheop:unitLabel "probability per year" ; rheop:unitCode "/a" .
+ex:PAR_p_progress_zel a rheo:0000029 ; rdfs:label "annual probability of progression, zelvatrine" ; rheop:unitLabel "probability per year" ; rheop:unitCode "/a" .
+ex:PAR_c_zel_drug a rheo:0000029 ; rdfs:label "annual drug cost of zelvatrine per treated patient" ; rheop:unitLabel "GBP per patient-year" ; rheop:unitCode "/({patient}.a)" .
+ex:PAR_c_state_stable a rheo:0000029 ; rdfs:label "annual cost of care in stable disease" ; rheop:unitLabel "GBP per patient-year" ; rheop:unitCode "/({patient}.a)" .
+ex:PAR_c_state_progressed a rheo:0000029 ; rdfs:label "annual cost of care in progressed disease" ; rheop:unitLabel "GBP per patient-year" ; rheop:unitCode "/({patient}.a)" .
+ex:PAR_p_death_bg a rheo:0000029 ; rdfs:label "annual probability of death from other causes (background mortality)" ; rheop:unitLabel "probability per year" ; rheop:unitCode "/a" .
+ex:PAR_effect_duration a rheo:0000029 ; rdfs:label "duration of the zelvatrine treatment effect" ; rheop:unitLabel "years" ; rheop:unitCode "a" .
+
+# ---------------- populations, health states, kinds of event and care process
+ex:P001 a rheo:0000004 ; rdfs:label "Adults with Merrow's disease, any severity, England" ;
+    rheop:populationCriteria "Adults aged 18 or over with a confirmed diagnosis of Merrow's disease, any severity, treated in England." .
+ex:P003 a rheo:0000004 ; rdfs:label "Adults with moderate Merrow's disease, England" ;
+    rheop:populationCriteria "Adults aged 18 or over with moderate Merrow's disease (severity score 3 to 5), treated in secondary care in England." .
+ex:P004 a rheo:0000004 ; rdfs:label "ZEL-2 trial participants" ;
+    rheop:populationCriteria "Adults with moderate Merrow's disease enrolled in the ZEL-2 trial in six countries." .
+ex:P005 a rheo:0000004 ; rdfs:label "Utility study sample with progressed disease" ;
+    rheop:populationCriteria "Adults with progressed Merrow's disease recruited to the utility study." .
+# 0.2.2: the utilities were measured in real people classified as being in stable or progressed disease, so they value the
+# clinical states of the Merrow's disease classification (version 1, also used in scenario S08). The model's states are
+# components of the model; no person is ever in them. Each model state points to the clinical state it approximates, and
+# only the parameter assignments point to the model states.
+ex:SCH_MD a rheo:0000110 ; rdfs:label "Merrow's disease state classification (all versions)" .
+ex:MD_v1 a rheo:0000065 ; rdfs:label "Merrow's disease state classification, version 1 (stable, progressed, dead)" ; rheo:1000080 ex:SCH_MD .
+ex:MDS_stable a rheo:0000021 ; rdfs:label "Stable disease" ; rheo:1000044 ex:MD_v1 .
+ex:MDS_progressed a rheo:0000021 ; rdfs:label "Progressed disease" ; rheo:1000044 ex:MD_v1 .
+ex:HS_stable a rheo:0000034 ; rdfs:label "Stable disease (model state)" ; rheo:1000090 ex:MDS_stable .
+ex:HS_progressed a rheo:0000034 ; rdfs:label "Progressed disease (model state)" ; rheo:1000090 ex:MDS_progressed .
+ex:ET_progression a rheo:0000005 ; rdfs:label "Progression of Merrow's disease (event type)" .
+ex:ET_death_other a rheo:0000005 ; rdfs:label "Death from causes other than Merrow's disease (event type)" .
+ex:P_GEN6064 a rheo:0000004 ; rdfs:label "General population of England aged 60 to 64" ;
+    rheop:populationCriteria "All residents of England aged 60 to 64, as covered by national life tables." .
+# 0.3.0 (final checklist): the model's dead state, and the transition structure of versions 2.0 and 3.0 in which dead is absorbing
+ex:MDS_dead a rheo:0000021 ; rdfs:label "Dead" ; rheo:1000044 ex:MD_v1 .
+ex:HS_dead a rheo:0000034 ; rdfs:label "Dead (model state)" ; rheo:1000090 ex:MDS_dead .
+ex:TS_V002 a rheo:0000134 ; rdfs:label "Transition structure of the zelvatrine model 2.0: no transition leaves dead" ; rheo:1000096 ex:V002 ; rheo:1000097 ex:HS_dead .
+ex:TS_V003 a rheo:0000134 ; rdfs:label "Transition structure of the zelvatrine model 3.0: no transition leaves dead" ; rheo:1000096 ex:V003 ; rheo:1000097 ex:HS_dead .
+ex:CT_admission a rheo:0000122 ; rdfs:label "Emergency hospital admission for Merrow's disease (care process type)" .
+
+# ---------------- investigations, source documents and notices
+ex:INV001 a obo:OBI_0000066 ; rdfs:label "ZEL-2 randomised trial (fictional)" .
+ex:S002 a rheo:0000022 ; rdfs:label "National cost schedule 2024 (fictional)" ; dcterms:issued "2024-11-30"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Health Costs Unit. National schedule of hospital costs 2024 (fictional)." .
+ex:S004 a rheo:0000022 ; rdfs:label "ZEL-2 trial report (fictional)" ; rheo:1000007 ex:INV001 ; dcterms:issued "2025-06-02"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Author A et al. Zelvatrine in moderate Merrow's disease: the ZEL-2 randomised trial (fictional). 2025." .
+ex:S005 a rheo:0000022 ; rdfs:label "Merrow cohort study (fictional)" ; dcterms:issued "2023-02-15"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Author B et al. Outcomes and quality of life in Merrow's disease: a 10-year cohort (fictional). 2023." .
+ex:S006 a rheo:0000022 ; rdfs:label "ZEL-2 long-term follow-up report (fictional)" ; rheo:1000007 ex:INV001 ; dcterms:issued "2024-09-10"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Author C et al. Long-term follow-up of the ZEL-2 trial (fictional). 2024." .
+ex:S007 a rheo:0000022 ; rdfs:label "Merrow utility study (fictional)" ; dcterms:issued "2025-05-20"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Author D et al. Health state utilities in progressed Merrow's disease (fictional). 2025." .
+ex:S020 a rheo:0000022 ; rdfs:label "National drug price list 2024 (fictional)" ; dcterms:issued "2024-01-31"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Medicines Pricing Office. National drug price list, January 2024 (fictional)." .
+ex:S021 a rheo:0000022 ; rdfs:label "National life tables 2021 to 2023 (fictional)" ; dcterms:issued "2024-09-20"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Statistics Office. National life tables, England, 2021 to 2023 (fictional)." .
+ex:S008 a rheo:0000022 ; rdfs:label "Pay and prices index 2025 (fictional)" ; dcterms:issued "2025-12-01"^^xsd:date ;
+    dcterms:bibliographicCitation "Fictional Health Costs Unit. Hospital pay and prices index 2025 (fictional)." .
+ex:N001 a rheo:0000023 ; rdfs:label "Correction to the ZEL-2 trial report (fictional)" ;
+    rheo:1000008 ex:S004 ; rheop:sourceLocation "Table 3" ; dcterms:issued "2026-04-10"^^xsd:date .
+ex:N002 a rheo:0000024 ; rdfs:label "Retraction of the Merrow utility study (fictional)" ;
+    rheo:1000009 ex:S007 ; dcterms:issued "2026-08-01"^^xsd:date .
+
+# ---------------- estimand and estimates
+ex:E001 a rheo:0000010 ; rdfs:label "Mean EQ-5D-3L utility in stable moderate Merrow's disease" ;
+    rheo:1000028 ex:P003 ; rheop:estimandVariable "EQ-5D-3L utility while in stable disease" ; rheop:summaryMeasure "mean" .
+
+ex:U011 a rheo:0000012 ; rdfs:label "Utility of stable disease, cohort (U011)" ; rheop:unitCode "1" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.74 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_stable ;
+    rheo:1000001 ex:P001 ; rheop:jurisdictionCode "GB-ENG" ; rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ;
+    rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean of cohort participants in stable disease" ;
+    rheop:referencePeriod "2012-2021" ; rheo:1000006 ex:UNC_U011 .
+ex:UNC_U011 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.03 ] ] .
+
+ex:U017 a rheo:0000012 ; rdfs:label "Utility of stable disease, ZEL-2 trial (U017)" ; rheop:unitCode "1" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.78 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_stable ;
+    rheo:1000001 ex:P003 ; rheo:1000024 ex:P004 ; rheop:jurisdictionCode "INT" ; rheo:1000005 ex:E001 ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ;
+    rheo:1000025 ex:S004 ; rheop:sourceLocation "Table 3" ; rheop:estimationMethod "Mean of standard care arm at 12 months" ;
+    rheo:1000006 ex:UNC_U017 ;
+    rheop:recordStatus "approved" ; rheo:1000099 ex:REV1 ; rheop:reviewDate "2026-01-12"^^xsd:date ;
+    rheop:approvalScope "Base case input of model version 2.0 for the fictional zelvatrine appraisal" .
+ex:REV1 a obo:NCBITaxon_9606 ; rdfs:label "Fictional reviewer R1 (health economist)" .
+ex:UNC_U017 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.02 ] ] ; rheop:lowerLimit 0.74 ; rheop:upperLimit 0.82 ; rheop:intervalLevel 0.95 ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "alpha=333.8; beta=94.2" .
+
+ex:U018 a rheo:0000012 ; rdfs:label "Utility of stable disease, ZEL-2 trial, corrected (U018)" ; rheop:unitCode "1" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.76 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_stable ;
+    rheo:1000001 ex:P003 ; rheo:1000024 ex:P004 ; rheop:jurisdictionCode "INT" ; rheo:1000005 ex:E001 ;
+    rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ;
+    rheo:1000025 ex:N001 ; rheop:sourceLocation "Table 3 (corrected)" ; rheop:estimationMethod "Mean of standard care arm at 12 months, as corrected" ;
+    rheo:1000027 ex:U017 ; rheo:1000006 ex:UNC_U018 .
+ex:UNC_U018 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.02 ] ] .
+
+ex:U020 a rheo:0000012 ; rdfs:label "Utility of progressed disease, utility study (U020)" ; rheop:unitCode "1" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.52 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_progressed ;
+    rheo:1000001 ex:P003 ; rheo:1000024 ex:P005 ; rheop:jurisdictionCode "GB-ENG" ; rheop:valuationMethod "time trade-off" ;
+    rheo:1000025 ex:S007 ; rheop:sourceLocation "Table 4" ; rheop:estimationMethod "Mean time trade-off value of participants' own health" ;
+    rheo:1000006 ex:UNC_U020 .
+ex:UNC_U020 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.04 ] ] ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "alpha=80.6; beta=74.4" .
+
+ex:U021 a rheo:0000012 ; rdfs:label "Utility of progressed disease, cohort (U021)" ; rheop:unitCode "1" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.55 ] ; rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_progressed ;
+    rheo:1000001 ex:P001 ; rheop:jurisdictionCode "GB-ENG" ; rheop:valuationMethod "EQ-5D with a value set" ; rheop:instrument "EQ-5D" ; rheop:instrumentVersion "3L" ; rheop:valueSet "UK" ;
+    rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 2" ; rheop:estimationMethod "Mean of cohort participants after progression" .
+    # no uncertainty recorded: the record rules give a warning, and competency question 8 finds it
+
+ex:C003 a rheo:0000014 ; rdfs:label "Unit cost of an emergency admission, 2023 prices (C003)" ; rheop:unitCode "/{admission}" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3250.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2023" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S002 ; rheop:sourceLocation "Schedule line NEL-14 (2023 column)" ; rheop:estimationMethod "National average unit cost" ;
+    rheo:1000006 ex:UNC_C003 .
+ex:UNC_C003 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 190.0 ] ] .
+ex:C004 a rheo:0000014 ; rdfs:label "Unit cost of an emergency admission, 2024 prices (C004)" ; rheop:unitCode "/{admission}" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S002 ; rheop:sourceLocation "Schedule line NEL-14" ; rheop:estimationMethod "National average unit cost" ;
+    rheo:1000006 ex:UNC_C004 .
+ex:UNC_C004 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 210.0 ] ] ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000268> ] ; rheop:distributionParameterText "shape=263.7; scale=12.93" .
+ex:X001 a rheo:0000011 ; rdfs:label "Hospital pay and prices inflation, 2024 to 2025 (X001)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.031 ] ; rheop:unitLabel "index ratio" ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S008 ; rheop:sourceLocation "Table 1" ; rheop:estimationMethod "Ratio of the 2025 to the 2024 index" .
+ex:C005 a rheo:0000014 ; rdfs:label "Unit cost of an emergency admission, inflated to 2025 prices (C005)" ; rheop:unitCode "/{admission}" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3515.7 ] ; rheop:unitLabel "GBP per admission" ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_admission ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000026 ex:C004, ex:X001 ; rheop:estimationMethod "C004 multiplied by the inflation ratio X001" ; rheo:1000006 ex:UNC_C005 .
+ex:UNC_C005 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 216.5 ] ] .
+
+ex:PR002 a rheo:0000016 ; rdfs:label "Annual probability of progression on standard care (PR002)" ; rheop:unitCode "/a" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.12 ] ; rheop:unitLabel "probability per year" ; rheop:timeInterval "P1Y"^^xsd:duration ; rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P001 ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 5" ;
+    rheop:estimationMethod "Converted from the 5-year progression rate in the cohort" ; rheo:1000006 ex:UNC_PR002 .
+ex:UNC_PR002 a rheo:0000019 ; obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "alpha=48; beta=352" .
+
+ex:HR001 a rheo:0000018 ; rdfs:label "Hazard ratio for progression, zelvatrine versus standard care (HR001)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.71 ] ; rheop:unitLabel "hazard ratio" ; rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P003 ; rheo:1000024 ex:P004 ; rheop:jurisdictionCode "INT" ; rheo:1000025 ex:S006 ; rheop:sourceLocation "Figure 2" ;
+    rheop:estimationMethod "Cox model, intention to treat, 5-year follow-up" ; rheo:1000006 ex:UNC_HR001 .
+ex:UNC_HR001 a rheo:0000019 ; rheop:lowerLimit 0.58 ; rheop:upperLimit 0.87 ; rheop:intervalLevel 0.95 ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000438> ] ; rheop:distributionParameterText "meanlog=-0.3425; sdlog=0.1034" .
+
+ex:PR005 a rheo:0000016 ; rdfs:label "Annual probability of progression on zelvatrine (PR005)" ; rheop:unitCode "/a" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0868 ] ; rheop:unitLabel "probability per year" ; rheop:timeInterval "P1Y"^^xsd:duration ; rheo:1000003 ex:ET_progression ;
+    rheo:1000001 ex:P003 ; rheop:jurisdictionCode "INT" ; rheo:1000026 ex:PR002, ex:HR001 ;
+    rheop:estimationMethod "Rate r = -ln(1 - PR002); zelvatrine rate = r x HR001; probability = 1 - exp(-rate) over one year" ;
+    rheo:1000006 ex:UNC_PR005 .
+ex:UNC_PR005 a rheo:0000019 ; obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000177> ] ; rheop:distributionParameterText "alpha=30.5; beta=320.8" .
+
+# 0.3.0 (final checklist): drug cost, state costs and background mortality complete the worked model
+ex:C006 a rheo:0000014 ; rdfs:label "Annual cost of zelvatrine per treated patient at list price, 2024 (C006)" ; rheop:unitCode "/({patient}.a)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 15600.0 ] ; rheop:unitLabel "GBP per patient-year" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_zelpack ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S020 ; rheop:sourceLocation "Entry Z-1" ; rheop:estimationMethod "13 packs a year at the list price of GBP 1,200 a pack" .
+ex:C007 a rheo:0000014 ; rdfs:label "Annual cost of care in stable disease, 2024 prices (C007)" ; rheop:unitCode "/({patient}.a)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1240.0 ] ; rheop:unitLabel "GBP per patient-year" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_outpatient ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 6" ; rheop:estimationMethod "Mean annual resource use of cohort participants in stable disease, valued at national unit costs" ;
+    rheo:1000006 ex:UNC_C007 .
+ex:UNC_C007 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 120.0 ] ] ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000268> ] ; rheop:distributionParameterText "shape=106.78; scale=11.613" .
+ex:C008 a rheo:0000014 ; rdfs:label "Annual cost of care in progressed disease, 2024 prices (C008)" ; rheop:unitCode "/({patient}.a)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4860.0 ] ; rheop:unitLabel "GBP per patient-year" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000004 ex:CT_outpatient ; rheop:perspectiveLabel "NHS and personal social services" ; rheo:1000049 ex:PSP_NHS ; rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S005 ; rheop:sourceLocation "Table 6" ; rheop:estimationMethod "Mean annual resource use of cohort participants after progression, valued at national unit costs" ;
+    rheo:1000006 ex:UNC_C008 .
+ex:UNC_C008 a rheo:0000019 ; obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 410.0 ] ] ;
+    obo:BFO_0000051 [ a <http://purl.obolibrary.org/obo/STATO_0000268> ] ; rheop:distributionParameterText "shape=140.51; scale=34.588" .
+ex:PR_BG a rheo:0000016 ; rdfs:label "Annual probability of death from other causes, age 60 to 64 (PR_BG)" ; rheop:unitCode "/a" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0089 ] ; rheop:unitLabel "probability per year" ; rheop:timeInterval "P1Y"^^xsd:duration ; rheo:1000003 ex:ET_death_other ;
+    rheo:1000001 ex:P_GEN6064 ; rheop:jurisdictionCode "GB-ENG" ; rheo:1000025 ex:S021 ; rheop:sourceLocation "Table 2, ages 60 to 64, both sexes" ;
+    rheop:estimationMethod "Life table death rate converted to an annual probability, with deaths from Merrow's disease removed" .
+
+# ---------------- assumptions
+ex:AS001 a rheo:0000020 ; rdfs:label "Treatment effect of zelvatrine lasts 5 years" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 5 ] ; rheop:unitLabel "years" ; rheop:unitCode "a" ;
+    rheop:rationale "Trial follow-up ends at 5 years; no effect is assumed beyond it. Tested in scenarios." .
+ex:AS002 a rheo:0000020 ; rdfs:label "Utility of progressed disease is 0.50" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.50 ] ; rheop:unitCode "1" ;
+    rheop:unitLabel "utility (0 = dead, 1 = full health)" ; rheo:1000002 ex:MDS_progressed ; rheo:1000001 ex:P003 ;
+    rheop:rationale "No published utility for progressed disease when version 1.0 was built; value agreed with clinical advisers." .
+
+# ---------------- parameter assignments
+ex:A001 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_stable ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U011 ; rheop:rationale "Only available source at the time." .
+ex:A002 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_progressed ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000011 ex:AS002 ; rheop:rationale "No estimate available." .
+ex:A003 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_c_admission ; rheo:1000010 ex:C003 ; rheop:rationale "Latest national schedule at the time." .
+ex:A004 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_p_progress_sc ; rheo:1000010 ex:PR002 ; rheop:rationale "Longest follow-up available." .
+ex:A005 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V001 ; rheo:1000012 ex:PAR_p_progress_zel ; rheo:1000010 ex:PR005 ; rheop:rationale "Hazard ratio applied to the standard-care rate." .
+
+ex:A012 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_u_stable ; rheo:1000030 ex:HS_stable ; rheo:1000010 ex:U017 ; rheop:rationale "Trial population matches the decision population (moderate disease)." .
+ex:A013 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_progressed ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000010 ex:U020 ; rheop:rationale "First published estimate for progressed disease; replaces assumption AS002." .
+ex:A014 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_c_admission ; rheo:1000010 ex:C004 ; rheop:rationale "Latest national schedule." .
+ex:A015 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_p_progress_sc ; rheo:1000010 ex:PR002 ; rheop:rationale "Unchanged." .
+ex:A016 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_p_progress_zel ; rheo:1000010 ex:PR005 ; rheop:rationale "Unchanged." .
+ex:A018 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_c_zel_drug ; rheo:1000010 ex:C006 ; rheop:rationale "List price; the managed access discount is not yet agreed." .
+ex:A019 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_stable ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_c_state_stable ; rheo:1000010 ex:C007 ; rheop:rationale "State cost from the cohort, which matches the decision population's care pathway." .
+ex:A020 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_progressed ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_c_state_progressed ; rheo:1000010 ex:C008 ; rheop:rationale "State cost from the cohort, which matches the decision population's care pathway." .
+ex:A0M2 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_p_death_bg ; rheo:1000010 ex:PR_BG ; rheop:rationale "National life tables for the age of the decision population; new parameter in version 2.0." .
+ex:A017 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_effect_duration ; rheo:1000011 ex:AS001 ; rheop:rationale "New parameter in version 2.0." .
+
+ex:A021 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_stable ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_u_stable ; rheo:1000010 ex:U017 ; rheop:rationale "Unchanged." .
+ex:A022 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_progressed ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000010 ex:U021 ; rheop:rationale "Utility study S007 was retracted; cohort estimate used instead." .
+ex:A023 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_c_admission ; rheo:1000010 ex:C005 ; rheop:rationale "2024 schedule inflated to 2025 prices; 2025 schedule not yet published." .
+ex:A024 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_p_progress_sc ; rheo:1000010 ex:PR002 ; rheop:rationale "Unchanged." .
+ex:A025 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_p_progress_zel ; rheo:1000010 ex:PR005 ; rheop:rationale "Unchanged." .
+ex:A027 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_c_zel_drug ; rheo:1000010 ex:C006 ; rheop:rationale "Unchanged." .
+ex:A028 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_stable ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_c_state_stable ; rheo:1000010 ex:C007 ; rheop:rationale "Unchanged." .
+ex:A029 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000030 ex:HS_progressed ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_c_state_progressed ; rheo:1000010 ex:C008 ; rheop:rationale "Unchanged." .
+ex:A0M3 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_p_death_bg ; rheo:1000010 ex:PR_BG ; rheop:rationale "Unchanged." .
+ex:A026 a rheo:0000030 ; rheop:analysisLabel "base case" ; rheo:1000013 ex:V003 ; rheo:1000012 ex:PAR_effect_duration ; rheo:1000011 ex:AS001 ; rheop:rationale "Unchanged." .
+
+# ---------------- model runs and results
+ex:RUN002 a rheo:0000031 ; rdfs:label "Version 2.0 base case run" ; rheo:1000017 ex:V002 ; rheop:analysisLabel "base case" ;
+    rheo:1000018 ex:A012, ex:A013, ex:A014, ex:A015, ex:A016, ex:A017, ex:A018, ex:A019, ex:A020, ex:A0M2 .
+ex:RUN003 a rheo:0000031 ; rdfs:label "Version 3.0 base case run" ; rheo:1000017 ex:V003 ; rheop:analysisLabel "base case" ;
+    rheo:1000018 ex:A021, ex:A022, ex:A023, ex:A024, ex:A025, ex:A026, ex:A027, ex:A028, ex:A029, ex:A0M3 .
+# 0.3.0 (final checklist recheck): totals per option and the net monetary benefit; every value below is recomputed from the
+# records by src/u017_model.py, and run_demo.py checks that the stored values match.
+ex:R012 a rheo:0000032 ; rdfs:label "Total cost per person, zelvatrine, version 2.0 base case (R012)" ;
+    rheop:measuredQuantity "total cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 131695 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001 .
+ex:R013 a rheo:0000032 ; rdfs:label "Total cost per person, standard care, version 2.0 base case (R013)" ;
+    rheop:measuredQuantity "total cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 73931 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I002 .
+ex:R014 a rheo:0000032 ; rdfs:label "Total QALYs per person, zelvatrine, version 2.0 base case (R014)" ;
+    rheop:measuredQuantity "total QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11.949 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001 .
+ex:R015 a rheo:0000032 ; rdfs:label "Total QALYs per person, standard care, version 2.0 base case (R015)" ;
+    rheop:measuredQuantity "total QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 11.745 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I002 .
+ex:R016 a rheo:0000032 ; rdfs:label "Incremental net monetary benefit at GBP 25,000 per QALY, version 2.0 base case (R016)" ;
+    rheop:measuredQuantity "incremental net monetary benefit" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -52660 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ;
+    rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001, ex:I002 ; rheo:1000119 ex:R008, ex:R006 .
+ex:R017 a rheo:0000032 ; rdfs:label "Total cost per person, zelvatrine, version 3.0 base case (R017)" ;
+    rheop:measuredQuantity "total cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 131771 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001 .
+ex:R018 a rheo:0000032 ; rdfs:label "Total cost per person, standard care, version 3.0 base case (R018)" ;
+    rheop:measuredQuantity "total cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 74011 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I002 .
+ex:R019 a rheo:0000032 ; rdfs:label "Total QALYs per person, zelvatrine, version 3.0 base case (R019)" ;
+    rheop:measuredQuantity "total QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.317 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001 .
+ex:R020 a rheo:0000032 ; rdfs:label "Total QALYs per person, standard care, version 3.0 base case (R020)" ;
+    rheop:measuredQuantity "total QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.137 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I002 .
+ex:R021 a rheo:0000032 ; rdfs:label "Incremental net monetary benefit at GBP 25,000 per QALY, version 3.0 base case (R021)" ;
+    rheop:measuredQuantity "incremental net monetary benefit" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -53245 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ;
+    rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001, ex:I002 ; rheo:1000119 ex:R010, ex:R009 .
+ex:R008 rheo:1000119 ex:R012, ex:R013 .
+ex:R006 rheo:1000119 ex:R014, ex:R015 .
+ex:R010 rheo:1000119 ex:R017, ex:R018 .
+ex:R009 rheo:1000119 ex:R019, ex:R020 .
+ex:R005 a rheo:0000032 ; rdfs:label "ICER, zelvatrine versus standard care, version 2.0 base case (R005)" ;
+    rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 282934 ] ; rheop:unitLabel "GBP per QALY gained" ;
+    rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001, ex:I002 ;
+    rheo:1000119 ex:R008, ex:R006 .
+ex:R006 a rheo:0000032 ; rdfs:label "Incremental QALYs, version 2.0 base case (R006)" ;
+    rheop:measuredQuantity "incremental QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.204 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001, ex:I002 .
+ex:R007 a rheo:0000032 ; rdfs:label "ICER, zelvatrine versus standard care, version 3.0 base case (R007)" ;
+    rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 319818 ] ; rheop:unitLabel "GBP per QALY gained" ;
+    rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001, ex:I002 ;
+    rheo:1000119 ex:R010, ex:R009 .
+# 0.2.1: incremental costs and QALYs beside each ICER, so a threshold comparison can check the quadrant
+ex:R008 a rheo:0000032 ; rdfs:label "Incremental cost, version 2.0 base case (R008)" ;
+    rheop:measuredQuantity "incremental cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 57764 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2024" ; rheo:1000019 ex:RUN002 ; rheo:1000031 ex:I001, ex:I002 .
+ex:R009 a rheo:0000032 ; rdfs:label "Incremental QALYs, version 3.0 base case (R009)" ;
+    rheop:measuredQuantity "incremental QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.181 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001, ex:I002 .
+ex:R010 a rheo:0000032 ; rdfs:label "Incremental cost, version 3.0 base case (R010)" ;
+    rheop:measuredQuantity "incremental cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 57760 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" ; rheo:1000019 ex:RUN003 ; rheo:1000031 ex:I001, ex:I002 .

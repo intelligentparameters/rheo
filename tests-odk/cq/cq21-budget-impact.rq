@@ -1,0 +1,17 @@
+# CQ21: For each projected year of a budget impact run, how many patients are on treatment, how many patient-years are treated, what is the net budget impact, and does it equal patient-years times the net annual cost (drug minus displaced care)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?year_end ?treated ?patient_years ?net_budget ((?patient_years * (?drug - ?displaced)) AS ?check) WHERE {
+  VALUES ?run { ex:RUN301 }
+  ?run obo:OBI_0000299 ?pc . ?pc a rheo:0000112 ; rheo:1000060 ?group ; rheop:observationDate ?year_end ; obo:OBI_0001938/obo:OBI_0001937 ?treated .
+  ?r1 rheo:1000019 ?run ; rheop:measuredQuantity "net budget impact" ; rheop:periodEnd ?year_end ; obo:OBI_0001938/obo:OBI_0001937 ?net_budget .
+  ?r2 rheo:1000019 ?run ; rheop:measuredQuantity "patient-years on treatment" ; rheop:periodEnd ?year_end ; obo:OBI_0001938/obo:OBI_0001937 ?patient_years .
+  ?run rheo:1000018 ?a1 , ?a2 . ?a1 rheo:1000012 ex:PAR_cost_py ; rheo:1000010 ?c1 . ?c1 obo:OBI_0001938/obo:OBI_0001937 ?drug .
+  ?a2 rheo:1000012 ex:PAR_displaced_py ; rheo:1000010 ?c2 . ?c2 obo:OBI_0001938/obo:OBI_0001937 ?displaced .
+}
+ORDER BY ?year_end

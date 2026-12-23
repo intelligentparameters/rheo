@@ -1,0 +1,262 @@
+Prefix(:=<http://purl.obolibrary.org/obo/rheo/imports/omrse_import.owl#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<http://purl.obolibrary.org/obo/rheo/imports/omrse_import.owl>
+<http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/imports/omrse_import.owl>
+Annotation(<http://purl.org/dc/elements/1.1/source> <http://purl.obolibrary.org/obo/omrse/releases/2026-09-03/omrse.owl>)
+Annotation(owl:versionInfo "0.5.1")
+
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000015>))
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000023>))
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000027>))
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000029>))
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000034>))
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000040>))
+Declaration(Class(<http://purl.obolibrary.org/obo/COB_0000022>))
+Declaration(Class(<http://purl.obolibrary.org/obo/COB_0000082>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000027>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000030>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000310>))
+Declaration(Class(<http://purl.obolibrary.org/obo/NCBITaxon_9606>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OGMS_0000097>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000001>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000010>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000011>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000022>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000023>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000026>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000030>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000074>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000075>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000076>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000089>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000095>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000166>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000172>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000238>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000240>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000262>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000929>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00002059>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00002061>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00002072>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000051>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000054>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000055>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000066>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000052>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000053>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000056>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000112>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000116>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000117>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000118>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000119>))
+Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/source>))
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasDbXref>))
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym>))
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym>))
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000001> (human social role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000001> "A social role inhering in a human being."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000001> "Mathias Brochhausen"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000001> "William R. Hogan"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000001> "human social role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000001> <http://purl.obolibrary.org/obo/OMRSE_00000026>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/NCBITaxon_9606>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000010> (health care role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000010> "A role in human social processes that is realized by health care processes such as seeking or providing treatment for disease and injury, diagnosing disease and injury, or undergoing diagnosis."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000010> "Mathias Brochhausen")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000010> "William R. Hogan"@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000010> "healthcare role"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000010> "health care role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000010> <http://purl.obolibrary.org/obo/OMRSE_00002072>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000010> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000011> (patient role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000011> "A health care role borne by an organism and that is realized by presenting to a health care provider in a clinical encounter."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000011> "Amanda Hicks"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000011> "Mathias Brochhausen"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/OMRSE_00000011> "patient"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/OMRSE_00000011> "CAFE domain expert working group."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000011> "In order to avoid the presumption of the formal structures and institutions of Western civilization, bearing a patient role does not entail that the organism presents at an official place of business, with an organization formally and legally registered with various gov't entities, with a person endowed by the gov't with certain certifications."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000011> "patient role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000011> <http://purl.obolibrary.org/obo/OMRSE_00000010>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000011> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/COB_0000022>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000022> (aggregate of objectual organisms)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000022> "An object aggregate of objectual organisms."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000022> "Any arbitrary collection of organisms.  They need not be of the same taxonomic class.  "@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000022> "aggregate of objectual organisms"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000022> <http://purl.obolibrary.org/obo/BFO_0000027>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000023> (collection of humans)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000023> "An object aggregate all of whose components are human beings."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000023> "collection of humans"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000023> <http://purl.obolibrary.org/obo/OMRSE_00000022>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000026> (organism social role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000026> "A role in human social processes that inheres in an organism."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000026> "William R. Hogan
+Mathias Brochhausen"@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000026> "Defined class that we will ultimately move to an application ontology.  We are leaving here for now until we determine which application ontology: it is likely going to be an ontology that does not currently (2012-06-05) exist.
+
+Ditto for its current descendants."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000026> "Includes animals as well as humans.  For example, pet, assistance animal, animal grown for food, work animal, domesticated animal, K-9, etc.  Human roles include gender role, party to legal entities, health care provider roles like doctor, nurse, etc."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000026> "Previous definition: A role in human social processes played by an organism."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000026> "organism social role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000026> <http://purl.obolibrary.org/obo/OMRSE_00002072>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000026> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/COB_0000022>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000030> (human patient role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000030> "A patient role that inheres in a human being."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000030> "human patient role"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000030> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/OMRSE_00000011> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/NCBITaxon_9606>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000030> <http://purl.obolibrary.org/obo/OMRSE_00000011>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000030> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/NCBITaxon_9606>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000074> (housing unit)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000074> "A material entity that has as parts one or more sites large enough to contain humans, has as part one or more material entities that separates it from other sites, and bears a residence function."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000074> "Amanda Hicks"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/OMRSE_00000074> "https://github.com/ufbmi/OMRSE/wiki/Housing-unit-and-Household"@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000074> "Housing units are individuated by their residence functions."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000074> "housing unit"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000074> <http://purl.obolibrary.org/obo/BFO_0000040>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000074> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000040> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/BFO_0000029>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/BFO_0000040>) ObjectExactCardinality(1 <http://purl.obolibrary.org/obo/RO_0000053> <http://purl.obolibrary.org/obo/OMRSE_00000075>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000074> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/BFO_0000029>))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000074> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/BFO_0000040>))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000074> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000053> <http://purl.obolibrary.org/obo/OMRSE_00000075>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000075> (residence function)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000075> "A function that inheres in a material entity and, if realized, is realized by protecting persons and their possessions from weather and by some person or group of persons habitually sleeping in at least one site that is contained by that material entity."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000075> "Amanda Hicks"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000075> "residence function"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000075> <http://purl.obolibrary.org/obo/BFO_0000034>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000075> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000040> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> <http://purl.obolibrary.org/obo/BFO_0000029>))))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000076> (household)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000076> "A human or collection of humans that occupies a housing unit by storing their possessions there and habitually sleeping there thereby participating in the realization of that housing unit's residence function."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000076> "Amanda Hicks"@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/OMRSE_00000076> <obo:PCO_0000024>)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000076> "Note in OMRSE it is the housing unit, not the people living there, that are the bearers of a \"residence function\".  Note the distinction between being a residence and a resident.")
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000076> "Note that it is not possible in OWL 2, at least that we have yet found, to say that the housing unit in which the process occurs is the same one that is the bearer of the residence function (that the process realizes).")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000076> "household"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000076> ObjectIntersectionOf(ObjectUnionOf(<http://purl.obolibrary.org/obo/NCBITaxon_9606> <http://purl.obolibrary.org/obo/OMRSE_00000023>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000056> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000015> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000055> <http://purl.obolibrary.org/obo/OMRSE_00000075>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>)))))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000076> <http://purl.obolibrary.org/obo/BFO_0000040>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000076> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000056> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000015> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000055> <http://purl.obolibrary.org/obo/OMRSE_00000075>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>))))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000089> (contract)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000089> "A document that records a legally binding agreement between two or more parties."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/OMRSE_00000089> "A contract is a document that is the specified output of a legally binding document act and records a legally binding agreement between two or more parties."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000089> "contract"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000089> <http://purl.obolibrary.org/obo/IAO_0000310>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000095> (payer role)
+
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000095> "payer role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000095> <http://purl.obolibrary.org/obo/OMRSE_00002072>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000166> (home health care encounter)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000166> "A health care encounter that occurs in the housing unit where the patient resides."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000166> "https://orcid.org/0000-0002-5039-2052"@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000166> "home healthcare encounter"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000166> "home health care encounter"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000166> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/OGMS_0000097> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000166> <http://purl.obolibrary.org/obo/OGMS_0000097>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000166> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000172> (health care function)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000172> "healthcare function"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000172> "health care function"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000172> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000034> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000172> <http://purl.obolibrary.org/obo/BFO_0000034>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000172> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000238> (financial transaction)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/OMRSE_00000238> "Apple acquired semiconductors from Samsung in a financial transaction yesterday."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000238> "A planned process whereby one participant partly or completely fulfills an obligation to another participant by transferring ownership of some other debt obligation, which is typically money."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000238> "Matthew Diller"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000118> <http://purl.obolibrary.org/obo/OMRSE_00000238> "monetary transaction"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000238> "financial transaction"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000238> <http://purl.obolibrary.org/obo/COB_0000082>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000240> (financial valuation process)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/OMRSE_00000240> "The financial valuation of Ravi's car today determined that the car is worth $2000."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000240> "A planned process that has as specified output some scalar measurement datum that is about an entity—such as a material good or a service—and is measured in terms of the quantity of some other material entity."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000240> "Matthew Diller"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000240> "financial valuation process"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000240> <http://purl.obolibrary.org/obo/COB_0000082>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000262> (categorization scheme)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000262> "An information content entity that characterizes some aggregate of entities as partitioned into distinct subgroups, thereby demarcating them as categories."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000262> "Matthew Diller"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000262> "categorization scheme"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000262> <http://purl.obolibrary.org/obo/IAO_0000030>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000929> (household income)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000929> "A monetary human income data item that is about the sum of earnings for all the persons in a household."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00000929> "Matthew Diller"@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000929> "household income data item"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000929> "household income"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000929> <http://purl.obolibrary.org/obo/OMRSE_00002061>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00002059> (caregiver role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00002059> "A human social role that, if realized, is realized in providing assistance in the activities of daily living of another human being who possesses reduced capability to complete some of these activities alone."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00002059> "Matthew Diller"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00002059> "caregiver role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002059> <http://purl.obolibrary.org/obo/OMRSE_00000001>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00002061> (monetary human income data item)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/OMRSE_00002061> "Examples of monetary forms of payment include: wages, salary, or tips; interest generated by capital; dividends earned; lottery, game, or contest monetary winnings; alimony; royalties; trusts; pensions; receipt of rental payments; unemployment payments; social security payments; worker's compensation; social security payments; or profit from entrepreneurial activities."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00002061> "A data item that is about the sum of earnings for some person(s) from various forms of payment or profits."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00002061> "Matthew Diller"@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00002061> "monetary personal income data item"@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00002061> "Changing label to use word 'human' in place of 'personal'. Users were concerned that 'personal' made it seem like the income of a single person, rather than one or more persons, per the definition. However, we are keeping the original label as a synonym."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00002061> "We use the phrase ‘some person’ in the definition because this class can be about an individual's or a household's earnings. Similarly, we use 'personal income' in the label because the term is typically restricted to individuals and households. This class is also restricted to being about monetary forms of income."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00002061> "monetary human income data item"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002061> <http://purl.obolibrary.org/obo/IAO_0000027>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00002072> (role in human social processes)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00002072> "A role that inheres in some entity that is realized in a social act."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/OMRSE_00002072> "Matthew Diller"@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00002072> "Previous definition: A role played by an entity in human social processes."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00002072> "role in human social processes"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> <http://purl.obolibrary.org/obo/BFO_0000023>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/BFO_0000040>))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/BFO_0000040>))
+
+
+)

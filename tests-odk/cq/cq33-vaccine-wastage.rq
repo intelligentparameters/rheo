@@ -1,0 +1,17 @@
+# CQ33: Period by period, what share of the vaccine doses used up was wasted, and what did the wasted doses cost?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?period_end ?given ?wasted (?wasted / (?given + ?wasted) AS ?wastage_rate) (?wasted * ?unit_cost AS ?cost_of_wasted) WHERE {
+  VALUES (?stock ?unit) { (ex:STK_DOSES ex:UC_dose) }
+  # rheo:1000051 counts flow from: doses that left the stock, by reason (counts only, since 0.2.2)
+  { SELECT ?stock ?ps ?period_end (SUM(?n1) AS ?given) WHERE {
+      ?f1 a rheo:0000080 ; rheo:1000051 ?stock ; rheop:flowReason "administered" ; rheop:periodStart ?ps ; rheop:periodEnd ?period_end ; obo:OBI_0001938/obo:OBI_0001937 ?n1 } GROUP BY ?stock ?ps ?period_end }
+  { SELECT ?stock ?ps ?period_end (SUM(?n2) AS ?wasted) WHERE {
+      ?f2 a rheo:0000080 ; rheo:1000051 ?stock ; rheop:flowReason "wasted" ; rheop:periodStart ?ps ; rheop:periodEnd ?period_end ; obo:OBI_0001938/obo:OBI_0001937 ?n2 } GROUP BY ?stock ?ps ?period_end }
+  ?unit obo:OBI_0001938/obo:OBI_0001937 ?unit_cost .
+}
+ORDER BY ?period_end

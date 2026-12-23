@@ -1,0 +1,82 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:SCH_DEP a rheo:0000110 ;
+    rdfs:label "Area deprivation quintiles (fictional index, all versions)" .
+
+ex:DEP_v1 a rheo:0000065 ;
+    rdfs:label "Area deprivation quintiles (fictional index), version 1" ;
+    rheo:1000080 ex:SCH_DEP .
+
+ex:DEPQ1 a rheo:0000064 ;
+    rdfs:label "Deprivation quintile 1 (most deprived)" ;
+    rheo:1000044 ex:DEP_v1 .
+
+ex:DEPQ2 a rheo:0000064 ;
+    rdfs:label "Deprivation quintile 2" ;
+    rheo:1000044 ex:DEP_v1 .
+
+ex:DEPQ3 a rheo:0000064 ;
+    rdfs:label "Deprivation quintile 3" ;
+    rheo:1000044 ex:DEP_v1 .
+
+ex:DEPQ4 a rheo:0000064 ;
+    rdfs:label "Deprivation quintile 4" ;
+    rheo:1000044 ex:DEP_v1 .
+
+ex:DEPQ5 a rheo:0000064 ;
+    rdfs:label "Deprivation quintile 5 (least deprived)" ;
+    rheo:1000044 ex:DEP_v1 .
+
+ex:AREA_N1 a rheo:0000116 ;
+    rdfs:label "Small area N1 (fictional)" .
+
+ex:OBS_DEP_AREA_N1 a rheo:0000066 ;
+    rheo:1000040 ex:AREA_N1 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:DEPQ1 ;
+    rheo:1000043 ex:DEP_v1 .
+
+ex:AREA_C3 a rheo:0000116 ;
+    rdfs:label "Small area C3 (fictional)" .
+
+ex:OBS_DEP_AREA_C3 a rheo:0000066 ;
+    rheo:1000040 ex:AREA_C3 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:DEPQ3 ;
+    rheo:1000043 ex:DEP_v1 .
+
+ex:AREA_S5 a rheo:0000116 ;
+    rdfs:label "Small area S5 (fictional)" .
+
+ex:OBS_DEP_AREA_S5 a rheo:0000066 ;
+    rheo:1000040 ex:AREA_S5 ;
+    rheop:observationDate "2024-01-15"^^xsd:date ;
+    rheo:1000042 ex:DEPQ5 ;
+    rheo:1000043 ex:DEP_v1 .
+
+ex:K01 obo:RO_0001025 ex:AREA_C3 .
+
+ex:K02 obo:RO_0001025 ex:AREA_N1 .
+
+ex:K03 obo:RO_0001025 ex:AREA_N1 .
+
+ex:K04 obo:RO_0001025 ex:AREA_C3 .
+
+ex:K05 obo:RO_0001025 ex:AREA_C3 .
+
+ex:K06 obo:RO_0001025 ex:AREA_S5 .
+
+ex:K07 obo:RO_0001025 ex:AREA_N1 .
+
+ex:K08 obo:RO_0001025 ex:AREA_S5 .
+
+ex:K09 obo:RO_0001025 ex:AREA_S5 .
+
+ex:K10 obo:RO_0001025 ex:AREA_S5 .

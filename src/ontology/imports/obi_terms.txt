@@ -1,0 +1,16 @@
+http://purl.obolibrary.org/obo/OBI_0000066
+http://purl.obolibrary.org/obo/OBI_0000245
+http://purl.obolibrary.org/obo/OBI_0000293
+http://purl.obolibrary.org/obo/OBI_0000295
+http://purl.obolibrary.org/obo/OBI_0000299
+http://purl.obolibrary.org/obo/OBI_0000312
+http://purl.obolibrary.org/obo/OBI_0003705
+http://purl.obolibrary.org/obo/OBI_0200000
+http://purl.obolibrary.org/obo/OBI_0000750 # added in the ODK setup: used by the STATO module, so OBI must label it
+http://purl.obolibrary.org/obo/OBI_0000751 # added in the ODK setup: used by the STATO module, so OBI must label it
+http://purl.obolibrary.org/obo/OBI_0000071
+http://purl.obolibrary.org/obo/OBI_0000260
+http://purl.obolibrary.org/obo/OBI_0000673
+http://purl.obolibrary.org/obo/OBI_0000675
+http://purl.obolibrary.org/obo/OBI_0000938
+http://purl.obolibrary.org/obo/OBI_0600015

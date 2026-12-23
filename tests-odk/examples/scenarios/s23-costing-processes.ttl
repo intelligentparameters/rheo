@@ -1,0 +1,154 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:AGG_EP03 a rheo:0000151 ;
+    rdfs:label "Total cost of K03's emergency admission, NHS and PSS perspective (fictional)" ;
+    obo:OBI_0000293 ex:CRN_RU1, ex:CRN_RU2, ex:CRN_RU3, ex:CRN_RU4, ex:CRN_RU5 ;
+    obo:OBI_0000299 ex:CT_EP03_NHS ;
+    rheo:1000049 ex:PSP_NHS .
+
+ex:CT_EP03_NHS a rheo:0000172 ;
+    rdfs:label "K03's emergency admission, total cost, 2025 prices (fictional)" ;
+    rheo:1000100 ex:CRN_RU1, ex:CRN_RU2, ex:CRN_RU3, ex:CRN_RU4, ex:CRN_RU5 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4210.0 ] ;
+    rheop:priceYear "2025" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .
+
+ex:S019 a rheo:0000022 ;
+    rdfs:label "Fictional pay and prices index 2026" ;
+    dcterms:bibliographicCitation "Fictional Health Costs Unit. Hospital pay and prices index 2026 (fictional)." ;
+    dcterms:issued "2026-09-01"^^xsd:date .
+
+ex:X002 a rheo:0000011 ;
+    rdfs:label "Hospital pay and prices inflation, 2025 to 2026 (X002)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.028 ] ;
+    rheop:unitLabel "index ratio" ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S019 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Ratio of the 2026 to the 2025 index" ;
+    rheo:1000006 ex:UNC_X002 .
+
+ex:UNC_X002 a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.004 ] ] .
+
+ex:ADJ_EP03 a rheo:0000178 ;
+    rdfs:label "Inflation of K03's episode total to 2026 prices (fictional)" ;
+    obo:OBI_0000293 ex:CT_EP03_NHS ;
+    obo:OBI_0000299 ex:CT_EP03_NHS26 ;
+    rheo:1000049 ex:PSP_NHS .
+
+ex:CT_EP03_NHS26 a rheo:0000172 ;
+    rdfs:label "K03's emergency admission, total cost, inflated to 2026 prices (fictional)" ;
+    rheo:1000101 ex:CT_EP03_NHS ;
+    rheo:1000102 ex:X002 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4327.88 ] ;
+    rheop:priceYear "2026" ;
+    rheop:adjustmentKind "inflation" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .
+
+ex:AS2301 a rheo:0000020 ;
+    rdfs:label "Episode costs of patients who die in hospital are counted up to the day of death" ;
+    rheop:rationale "Registry episodes end at death; no costs are imputed beyond it. Agreed with the clinical advisers (fictional)." .
+
+ex:EST_GLM a rheo:0000154 ;
+    rdfs:label "Estimation of mean emergency episode cost by treatment, registry 2025 (fictional)" ;
+    obo:OBI_0000293 ex:DS_COH ;
+    obo:OBI_0000299 ex:CE_I001, ex:CE_I002 ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000106 ex:AS2301 .
+
+ex:CE_I001 a rheo:0000172 ;
+    rdfs:label "Mean emergency episode cost, I001, estimated by regression (fictional)" ;
+    rheo:1000103 ex:I001 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4380.0 ] ;
+    rheop:priceYear "2025" ;
+    rheop:estimationMethod "Mean predicted episode cost from a generalised linear model (gamma family, log link) of 2025 episode costs on treatment, age and severity" ;
+    rheo:1000106 ex:AS2301 ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .
+
+ex:CE_I002 a rheo:0000172 ;
+    rdfs:label "Mean emergency episode cost, I002, estimated by regression (fictional)" ;
+    rheo:1000103 ex:I002 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 4020.0 ] ;
+    rheop:priceYear "2025" ;
+    rheop:estimationMethod "Mean predicted episode cost from a generalised linear model (gamma family, log link) of 2025 episode costs on treatment, age and severity" ;
+    rheo:1000106 ex:AS2301 ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .
+
+ex:CMP_ZEL a rheo:0000153 ;
+    rdfs:label "Comparison of mean episode costs, zelvatrine against standard care (fictional)" ;
+    obo:OBI_0000293 ex:CE_I001, ex:CE_I002 ;
+    obo:OBI_0000299 ex:CI_ZEL ;
+    rheo:1000049 ex:PSP_NHS .
+
+ex:CI_ZEL a rheo:0000172 ;
+    rdfs:label "Incremental mean episode cost, zelvatrine against standard care (fictional)" ;
+    rheo:1000105 ex:CE_I001, ex:CE_I002 ;
+    rheo:1000103 ex:I001 ;
+    rheo:1000104 ex:I002 ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 360.0 ] ;
+    rheop:priceYear "2025" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .
+
+ex:CT_elective a rheo:0000122 ;
+    rdfs:label "Elective hip replacement admission (care process type, fictional)" .
+
+ex:AS2302 a rheo:0000020 ;
+    rdfs:label "Two elective hip replacements were postponed by four weeks because of the bed days K03 used" ;
+    rheop:rationale "Bed manager's log for June 2025 (fictional); each postponement costs 0.038 QALYs (fictional)." .
+
+ex:EST_OC_Q a obo:OBI_0200000 ;
+    rdfs:label "Estimation of the QALYs forgone because of K03's bed days (fictional)" ;
+    obo:OBI_0000293 ex:RU3, ex:AS2302 ;
+    obo:OBI_0000299 ex:OC_BED03_Q .
+
+ex:S_CLAXTON2015 a rheo:0000022 ;
+    rdfs:label "Claxton et al. 2015, estimation of the NICE cost-effectiveness threshold" ;
+    dcterms:bibliographicCitation "Claxton K, Martin S, Soares M, et al. Methods for the estimation of the National Institute for Health and Care Excellence cost-effectiveness threshold. Health Technology Assessment 2015;19(14)." .
+
+ex:EST_KPROD a rheo:0000011 ;
+    rdfs:label "Marginal productivity of NHS spending, GBP per QALY (Claxton et al. 2015)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12936.0 ] ;
+    rheop:unitLabel "GBP per QALY" ;
+    rheop:jurisdictionCode "GB" ;
+    rheop:estimationMethod "Central estimate of the cost per QALY of NHS spending at the margin, taken from Claxton et al. 2015" ;
+    rheo:1000025 ex:S_CLAXTON2015 .
+
+ex:EST_OC a rheo:0000154 ;
+    rdfs:label "Estimation of the opportunity cost of K03's bed days (fictional)" ;
+    obo:OBI_0000293 ex:OC_BED03_Q, ex:EST_KPROD ;
+    obo:OBI_0000299 ex:OC_BED03 ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000106 ex:AS2302 .
+
+ex:OC_BED03_Q a rheo:0000156 ;
+    rdfs:label "Health opportunity cost of the 4 bed days K03 used: QALYs forgone by two postponed elective patients (fictional)" ;
+    rheo:1000107 ex:CT_elective ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.076 ] ;
+    rheop:unitLabel "QALYs" ;
+    rheop:estimationMethod "Two postponed patients losing 0.038 QALYs each" ;
+    rheo:1000106 ex:AS2302 ;
+    rheo:1000049 ex:PSP_NHS .
+
+ex:OC_BED03 a rheo:0000179 ;
+    rdfs:label "Opportunity cost of the 4 bed days K03 used, in money: elective admissions postponed (fictional)" ;
+    rheo:1000107 ex:CT_elective ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 983.14 ] ;
+    rheop:priceYear "2025" ;
+    rheop:estimationMethod "0.076 QALYs forgone valued at GBP 12,936 per QALY, the marginal productivity of NHS spending estimated by Claxton et al. 2015" ;
+    rheo:1000026 ex:OC_BED03_Q, ex:EST_KPROD ;
+    rheo:1000106 ex:AS2302 ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheop:currencyCode "GBP" .

@@ -1,0 +1,35 @@
+@prefix rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:   <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+# ROBUSTNESS ADDITIONS (fictional). Legitimate records of the kinds the independent re-check added on top of the scenarios.
+# run_demo.py reruns the affected competency questions with them and checks cq/expected-with-additions.json.
+# CQ13: a top-up payment for the same admitted spell, outside the tariff
+ex:ADD_PAY03b a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; rheo:1000062 ex:IPS03 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 200.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2025-08-15"^^xsd:date ; rheo:1000056 ex:MECH_FFS .
+# CQ19: an income record for HH2 over the same period
+ex:ADD_HHINC2 a <http://purl.obolibrary.org/obo/OMRSE_00000929> ; rheo:1000040 ex:HH2 ; rheop:measuredQuantity "total household income" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 150000.0 ] ; rheop:currencyCode "XTS" ; rheop:periodStart "2025-01-01"^^xsd:date ; rheop:periodEnd "2025-12-31"^^xsd:date .
+# CQ25: a second undiscounted QALY record for K01, for the first year only
+ex:ADD_QR_K01 a rheo:0000092 ; rheo:1000040 ex:K01 ; rheop:isDiscounted false ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.79 ] ; rheop:unitLabel "QALYs" ; rheop:periodStart "2024-01-15"^^xsd:date ; rheop:periodEnd "2025-01-15"^^xsd:date .
+# CQ27, CQ28: a second payment tranche from the ministry to the implementing partner
+ex:ADD_PAY_PRG1b a rheo:0000077 ; rheo:1000053 ex:ORG_MOH_XA ; rheo:1000054 ex:ORG_NGO_XA ; rheo:1000062 ex:PRG1 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500000.0 ] ; rheop:currencyCode "XTS" ; rheop:observationDate "2025-09-01"^^xsd:date ; rheo:1000056 ex:MECH_GRANT .
+# CQ29: a quarter with leavers only
+ex:ADD_SM_WF2 a rheo:0000079 ; rheo:1000060 ex:WF_WARD ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 24.0 ] ; rheop:observationDate "2025-09-30"^^xsd:date ; rheop:measurementBasis "observed" .
+ex:ADD_FM_WF_out2 a rheo:0000080 ; rheo:1000051 ex:WF_WARD ; rheop:flowReason "left" ; rheop:periodStart "2025-07-01"^^xsd:date ; rheop:periodEnd "2025-09-30"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ; rheop:measurementBasis "observed" .
+# CQ30: a tariff payment for OB4's admission, not made under the agreement
+ex:ADD_PAY_OB4 a rheo:0000077 ; rheo:1000053 ex:ORG_COMM ; rheo:1000054 ex:ORG_TRUST ; rheo:1000040 ex:OB4 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 3410.0 ] ; rheop:currencyCode "GBP" ; rheop:observationDate "2026-08-10"^^xsd:date ; rheo:1000056 ex:MECH_CASE .
+# CQ33: October's doses
+ex:ADD_FM_D_given10 a rheo:0000080 ; rheo:1000051 ex:STK_DOSES ; rheop:flowReason "administered" ; rheop:periodStart "2025-10-01"^^xsd:date ; rheop:periodEnd "2025-10-31"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 100.0 ] ; rheop:measurementBasis "observed" .
+ex:ADD_FM_D_wasted10 a rheo:0000080 ; rheo:1000051 ex:STK_DOSES ; rheop:flowReason "wasted" ; rheop:periodStart "2025-10-01"^^xsd:date ; rheop:periodEnd "2025-10-31"^^xsd:date ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 10.0 ] ; rheop:measurementBasis "observed" .
+# CQ36: a later re-review that does not recommend zelvatrine
+ex:ADD_REC3 a rheo:0000083 ; rheo:1000057 ex:ORG_HTA ; rheo:1000059 ex:I001 ; rheop:decision "not recommended" ; rheop:observationDate "2026-05-20"^^xsd:date .
+# CQ37: the same staff time also costed from the societal perspective
+ex:ADD_CR_S13a a rheo:0000172 ; rheo:1000047 ex:RU_S13a ; rheo:1000048 ex:UC_cons ; rheo:1000049 ex:PSP_SOC ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 60.0 ] ; rheop:currencyCode "GBP" ; rheop:priceYear "2025" .
+# CQ38: a dominated option (costs more, fewer QALYs), whose ICER is negative
+ex:ADD_R_DOM a rheo:0000032 ; rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -20000 ] ; rheop:unitLabel "GBP per QALY gained" ; rheop:currencyCode "GBP" ; rheo:1000019 ex:ADD_RUN_DOM ; rheo:1000031 ex:I003, ex:I002 .
+ex:ADD_R_DOM_C a rheo:0000032 ; rheop:measuredQuantity "incremental cost" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2000 ] ; rheop:unitLabel "GBP" ; rheop:currencyCode "GBP" ; rheo:1000019 ex:ADD_RUN_DOM ; rheo:1000031 ex:I003, ex:I002 .
+ex:ADD_R_DOM_Q a rheo:0000032 ; rheop:measuredQuantity "incremental QALYs" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 -0.1 ] ; rheop:unitLabel "QALYs" ; rheo:1000019 ex:ADD_RUN_DOM ; rheo:1000031 ex:I003, ex:I002 .
+# CQ38: an ICER reported without its incremental cost and QALYs (it must be reported as not judgeable, not dropped)
+ex:ADD_R_ONLY a rheo:0000032 ; rheop:measuredQuantity "incremental cost-effectiveness ratio" ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12000 ] ; rheop:unitLabel "GBP per QALY gained" ; rheop:currencyCode "GBP" ; rheo:1000019 ex:ADD_RUN_X ; rheo:1000031 ex:I003, ex:I002 .

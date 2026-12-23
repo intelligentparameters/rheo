@@ -1,0 +1,22 @@
+# CQ19: Which households spent more than 10% of their consumption on health out of pocket in the same period and currency, how many people live in them, and how much is that in international (PPP) dollars?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?household ?people ?oop ?consumption ?share ?oop_intl_dollars WHERE {
+  VALUES (?threshold ?conversion) { (0.10 ex:CONV1) }
+  ?h a rheo:0000175 ; rheo:1000040 ?household ; rheop:measuredQuantity "total household consumption expenditure" ; obo:OBI_0001938/obo:OBI_0001937 ?consumption ;
+     rheop:currencyCode ?cur ; rheop:periodStart ?ps .
+  { SELECT ?h (SUM(?amount) AS ?oop) WHERE {
+      ?h a rheo:0000175 ; rheop:measuredQuantity "total household consumption expenditure" ; rheo:1000040 ?hh ; rheop:currencyCode ?c ; rheop:periodStart ?s ; rheop:periodEnd ?e .
+      ?p a rheo:0000077 ; rheo:1000053 ?hh ; rheo:1000041 ?proc . ?proc a rheo:0000160 . ?p obo:OBI_0001938/obo:OBI_0001937 ?amount ; rheop:currencyCode ?c ; rheop:observationDate ?d .
+      FILTER (STR(?d) >= STR(?s) && STR(?d) <= STR(?e)) } GROUP BY ?h }
+  ?conversion obo:OBI_0001938/obo:OBI_0001937 ?rate ; rheop:currencyCode ?cur ; rheop:conversionYear ?cy . FILTER (STRSTARTS(STR(?ps), STR(?cy)))
+  OPTIONAL { ?household rheop:householdSize ?people }
+  BIND(?oop / ?consumption AS ?share) BIND(?oop * ?rate AS ?oop_intl_dollars)
+  FILTER (?share > ?threshold)
+}
+ORDER BY ?household

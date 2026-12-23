@@ -1,0 +1,343 @@
+rheo_id	obo_iri	former_iri	label	entity_type	status	product	since_0.4.0
+RHEO:0000001	http://purl.obolibrary.org/obo/RHEO_0000001	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000001	obsolete health care process	class	obsolete	rheo.owl	
+RHEO:0000002	http://purl.obolibrary.org/obo/RHEO_0000002	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000002	health care resource role	class	live	rheo.owl	
+RHEO:0000003	http://purl.obolibrary.org/obo/RHEO_0000003	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000003	obsolete clinical event	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000170
+RHEO:0000004	http://purl.obolibrary.org/obo/RHEO_0000004	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000004	population specification	class	live	rheo.owl	
+RHEO:0000005	http://purl.obolibrary.org/obo/RHEO_0000005	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000005	clinical event type specification	class	live	rheo.owl	
+RHEO:0000006	http://purl.obolibrary.org/obo/RHEO_0000006	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000006	obsolete care process or resource type specification	class	obsolete	rheo.owl	
+RHEO:0000010	http://purl.obolibrary.org/obo/RHEO_0000010	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000010	estimand	class	live	rheo.owl	
+RHEO:0000011	http://purl.obolibrary.org/obo/RHEO_0000011	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011	economic evaluation estimate	class	live	rheo.owl	
+RHEO:0000012	http://purl.obolibrary.org/obo/RHEO_0000012	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000012	utility estimate	class	live	rheo.owl	
+RHEO:0000013	http://purl.obolibrary.org/obo/RHEO_0000013	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000013	cost estimate	class	live	rheo.owl	
+RHEO:0000014	http://purl.obolibrary.org/obo/RHEO_0000014	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000014	unit cost estimate	class	live	rheo.owl	
+RHEO:0000015	http://purl.obolibrary.org/obo/RHEO_0000015	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000015	resource use estimate	class	live	rheo.owl	
+RHEO:0000016	http://purl.obolibrary.org/obo/RHEO_0000016	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000016	probability estimate	class	live	rheo.owl	
+RHEO:0000017	http://purl.obolibrary.org/obo/RHEO_0000017	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000017	event rate estimate	class	live	rheo.owl	
+RHEO:0000018	http://purl.obolibrary.org/obo/RHEO_0000018	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000018	relative effect estimate	class	live	rheo.owl	
+RHEO:0000019	http://purl.obolibrary.org/obo/RHEO_0000019	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000019	uncertainty specification	class	live	rheo.owl	
+RHEO:0000020	http://purl.obolibrary.org/obo/RHEO_0000020	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020	modelling assumption	class	live	rheo.owl	
+RHEO:0000021	http://purl.obolibrary.org/obo/RHEO_0000021	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000021	health state description	class	live	rheo.owl	
+RHEO:0000022	http://purl.obolibrary.org/obo/RHEO_0000022	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000022	evidence source document	class	live	rheo.owl	
+RHEO:0000023	http://purl.obolibrary.org/obo/RHEO_0000023	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000023	correction notice	class	live	rheo.owl	
+RHEO:0000024	http://purl.obolibrary.org/obo/RHEO_0000024	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000024	retraction notice	class	live	rheo.owl	clarification
+RHEO:0000025	http://purl.obolibrary.org/obo/RHEO_0000025	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000025	decision problem specification	class	live	rheo.owl	
+RHEO:0000026	http://purl.obolibrary.org/obo/RHEO_0000026	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000026	evaluated intervention specification	class	live	rheo.owl	clarification
+RHEO:0000027	http://purl.obolibrary.org/obo/RHEO_0000027	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000027	economic model	class	live	rheo.owl	
+RHEO:0000028	http://purl.obolibrary.org/obo/RHEO_0000028	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000028	economic model version	class	live	rheo.owl	
+RHEO:0000029	http://purl.obolibrary.org/obo/RHEO_0000029	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000029	economic model parameter	class	live	rheo.owl	clarification
+RHEO:0000030	http://purl.obolibrary.org/obo/RHEO_0000030	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000030	parameter assignment	class	live	rheo.owl	clarification
+RHEO:0000031	http://purl.obolibrary.org/obo/RHEO_0000031	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000031	model run	class	live	rheo.owl	clarification
+RHEO:0000032	http://purl.obolibrary.org/obo/RHEO_0000032	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000032	model result	class	live	rheo.owl	
+RHEO:0000033	http://purl.obolibrary.org/obo/RHEO_0000033	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000033	health state classification profile	class	live	rheo.owl	
+RHEO:0000034	http://purl.obolibrary.org/obo/RHEO_0000034	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000034	model state	class	live	rheo.owl	clarification
+RHEO:0000035	http://purl.obolibrary.org/obo/RHEO_0000035	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000035	evidence dataset	class	live	rheo.owl	clarification
+RHEO:0000040	http://purl.obolibrary.org/obo/RHEO_0000040	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000040	health care payer role	class	live	rheo.owl	clarification
+RHEO:0000041	http://purl.obolibrary.org/obo/RHEO_0000041	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000041	informal carer role	class	live	rheo.owl	clarification
+RHEO:0000042	http://purl.obolibrary.org/obo/RHEO_0000042	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000042	care setting	class	live	rheo.owl	
+RHEO:0000043	http://purl.obolibrary.org/obo/RHEO_0000043	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000043	health care resource stock	class	live	rheo.owl	
+RHEO:0000044	http://purl.obolibrary.org/obo/RHEO_0000044	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000044	medicinal product	class	live	rheo.owl	
+RHEO:0000045	http://purl.obolibrary.org/obo/RHEO_0000045	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000045	obsolete medical device	class	obsolete	rheo.owl	
+RHEO:0000046	http://purl.obolibrary.org/obo/RHEO_0000046	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000046	obsolete inpatient stay	class	obsolete	rheo.owl	obsolete in 0.5.1, replaced by OGMS_0000100
+RHEO:0000047	http://purl.obolibrary.org/obo/RHEO_0000047	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000047	obsolete emergency department attendance	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000171
+RHEO:0000048	http://purl.obolibrary.org/obo/RHEO_0000048	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000048	health care consultation	class	live	rheo.owl	clarification
+RHEO:0000049	http://purl.obolibrary.org/obo/RHEO_0000049	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000049	diagnostic testing process	class	live	rheo.owl	clarification
+RHEO:0000050	http://purl.obolibrary.org/obo/RHEO_0000050	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000050	obsolete medicine dispensing	class	obsolete	rheo.owl	obsolete in 0.5.1, replaced by PDRO_0000100
+RHEO:0000051	http://purl.obolibrary.org/obo/RHEO_0000051	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000051	patient transport	class	live	rheo.owl	
+RHEO:0000052	http://purl.obolibrary.org/obo/RHEO_0000052	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000052	care episode	class	live	rheo.owl	
+RHEO:0000053	http://purl.obolibrary.org/obo/RHEO_0000053	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000053	behavioural support session	class	live	rheo.owl	
+RHEO:0000054	http://purl.obolibrary.org/obo/RHEO_0000054	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000054	social care process	class	live	rheo.owl	clarification
+RHEO:0000055	http://purl.obolibrary.org/obo/RHEO_0000055	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000055	informal care process	class	live	rheo.owl	
+RHEO:0000056	http://purl.obolibrary.org/obo/RHEO_0000056	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000056	paid work process	class	live	rheo.owl	clarification
+RHEO:0000057	http://purl.obolibrary.org/obo/RHEO_0000057	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000057	resource use process	class	live	rheo.owl	
+RHEO:0000058	http://purl.obolibrary.org/obo/RHEO_0000058	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000058	patient movement	class	live	rheo.owl	
+RHEO:0000059	http://purl.obolibrary.org/obo/RHEO_0000059	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000059	payment process	class	live	rheo.owl	clarification
+RHEO:0000060	http://purl.obolibrary.org/obo/RHEO_0000060	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000060	infection transmission	class	live	rheo.owl	clarification
+RHEO:0000061	http://purl.obolibrary.org/obo/RHEO_0000061	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000061	health-related behaviour	class	live	rheo.owl	
+RHEO:0000062	http://purl.obolibrary.org/obo/RHEO_0000062	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000062	health technology assessment decision process	class	live	rheo.owl	
+RHEO:0000063	http://purl.obolibrary.org/obo/RHEO_0000063	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000063	death	class	live	rheo.owl	
+RHEO:0000064	http://purl.obolibrary.org/obo/RHEO_0000064	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000064	state description	class	live	rheo.owl	
+RHEO:0000065	http://purl.obolibrary.org/obo/RHEO_0000065	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000065	classification scheme version	class	live	rheo.owl	clarification
+RHEO:0000066	http://purl.obolibrary.org/obo/RHEO_0000066	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000066	state observation	class	live	rheo.owl	
+RHEO:0000067	http://purl.obolibrary.org/obo/RHEO_0000067	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000067	transition record	class	live	rheo.owl	
+RHEO:0000068	http://purl.obolibrary.org/obo/RHEO_0000068	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000068	replacement transition record	class	live	rheo-rni.owl	
+RHEO:0000069	http://purl.obolibrary.org/obo/RHEO_0000069	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000069	novation transition record	class	live	rheo-rni.owl	
+RHEO:0000070	http://purl.obolibrary.org/obo/RHEO_0000070	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000070	innovation transition record	class	live	rheo-rni.owl	
+RHEO:0000071	http://purl.obolibrary.org/obo/RHEO_0000071	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000071	resource use record	class	live	rheo.owl	
+RHEO:0000072	http://purl.obolibrary.org/obo/RHEO_0000072	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000072	perspective specification	class	live	rheo.owl	
+RHEO:0000073	http://purl.obolibrary.org/obo/RHEO_0000073	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000073	costing process	class	live	rheo.owl	clarification
+RHEO:0000074	http://purl.obolibrary.org/obo/RHEO_0000074	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000074	obsolete cost record	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000172
+RHEO:0000075	http://purl.obolibrary.org/obo/RHEO_0000075	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000075	health care tariff	class	live	rheo.owl	clarification
+RHEO:0000076	http://purl.obolibrary.org/obo/RHEO_0000076	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000076	obsolete payment mechanism specification	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000173
+RHEO:0000077	http://purl.obolibrary.org/obo/RHEO_0000077	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000077	payment record	class	live	rheo.owl	
+RHEO:0000078	http://purl.obolibrary.org/obo/RHEO_0000078	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000078	obsolete price agreement	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000174
+RHEO:0000079	http://purl.obolibrary.org/obo/RHEO_0000079	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000079	stock measurement	class	live	rheo.owl	
+RHEO:0000080	http://purl.obolibrary.org/obo/RHEO_0000080	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000080	flow measurement	class	live	rheo.owl	
+RHEO:0000081	http://purl.obolibrary.org/obo/RHEO_0000081	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000081	obsolete household economic record	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000175
+RHEO:0000082	http://purl.obolibrary.org/obo/RHEO_0000082	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000082	monetary conversion rate estimate	class	live	rheo.owl	clarification
+RHEO:0000083	http://purl.obolibrary.org/obo/RHEO_0000083	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000083	health technology assessment recommendation	class	live	rheo.owl	
+RHEO:0000084	http://purl.obolibrary.org/obo/RHEO_0000084	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000084	test accuracy estimate	class	live	rheo.owl	
+RHEO:0000090	http://purl.obolibrary.org/obo/RHEO_0000090	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000090	utility measurement record	class	live	rheo.owl	
+RHEO:0000091	http://purl.obolibrary.org/obo/RHEO_0000091	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000091	quality-adjusted life year calculation process	class	live	rheo.owl	clarification
+RHEO:0000092	http://purl.obolibrary.org/obo/RHEO_0000092	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000092	quality-adjusted life year record	class	live	rheo.owl	clarification
+RHEO:0000093	http://purl.obolibrary.org/obo/RHEO_0000093	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000093	discounting specification	class	live	rheo.owl	
+RHEO:0000094	http://purl.obolibrary.org/obo/RHEO_0000094	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000094	disability-adjusted life year record	class	live	rheo.owl	clarification
+RHEO:0000095	http://purl.obolibrary.org/obo/RHEO_0000095	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000095	disability weight estimate	class	live	rheo.owl	
+RHEO:0000096	http://purl.obolibrary.org/obo/RHEO_0000096	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000096	public health programme	class	live	rheo.owl	clarification
+RHEO:0000097	http://purl.obolibrary.org/obo/RHEO_0000097	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000097	health workforce	class	live	rheo.owl	clarification
+RHEO:0000098	http://purl.obolibrary.org/obo/RHEO_0000098	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000098	outcomes-based agreement	class	live	rheo.owl	
+RHEO:0000099	http://purl.obolibrary.org/obo/RHEO_0000099	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000099	trial arm specification	class	live	rheo.owl	clarification
+RHEO:0000100	http://purl.obolibrary.org/obo/RHEO_0000100	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000100	allocation record	class	live	rheo.owl	
+RHEO:0000101	http://purl.obolibrary.org/obo/RHEO_0000101	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000101	care home stay	class	live	rheo.owl	
+RHEO:0000102	http://purl.obolibrary.org/obo/RHEO_0000102	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000102	home care visit	class	live	rheo.owl	clarification
+RHEO:0000103	http://purl.obolibrary.org/obo/RHEO_0000103	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000103	benefit package specification	class	live	rheo.owl	clarification
+RHEO:0000104	http://purl.obolibrary.org/obo/RHEO_0000104	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000104	insurance enrolment record	class	live	rheo.owl	
+RHEO:0000105	http://purl.obolibrary.org/obo/RHEO_0000105	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000105	emission factor estimate	class	live	rheo.owl	
+RHEO:0000106	http://purl.obolibrary.org/obo/RHEO_0000106	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000106	emissions record	class	live	rheo.owl	
+RHEO:0000107	http://purl.obolibrary.org/obo/RHEO_0000107	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000107	obsolete regulatory decision process	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000176
+RHEO:0000108	http://purl.obolibrary.org/obo/RHEO_0000108	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000108	marketing authorisation	class	live	rheo.owl	clarification
+RHEO:0000109	http://purl.obolibrary.org/obo/RHEO_0000109	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000109	funding rule	class	live	rheo.owl	clarification
+RHEO:0000110	http://purl.obolibrary.org/obo/RHEO_0000110	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000110	classification scheme	class	live	rheo.owl	clarification
+RHEO:0000111	http://purl.obolibrary.org/obo/RHEO_0000111	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000111	state change process	class	live	rheo.owl	clarification
+RHEO:0000112	http://purl.obolibrary.org/obo/RHEO_0000112	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000112	projected count	class	live	rheo.owl	clarification
+RHEO:0000113	http://purl.obolibrary.org/obo/RHEO_0000113	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000113	work absence record	class	live	rheo.owl	
+RHEO:0000114	http://purl.obolibrary.org/obo/RHEO_0000114	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000114	case-mix group assignment	class	live	rheo.owl	
+RHEO:0000115	http://purl.obolibrary.org/obo/RHEO_0000115	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000115	case-mix grouping process	class	live	rheo.owl	
+RHEO:0000116	http://purl.obolibrary.org/obo/RHEO_0000116	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000116	geographic area	class	live	rheo.owl	clarification
+RHEO:0000117	http://purl.obolibrary.org/obo/RHEO_0000117	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000117	decision threshold specification	class	live	rheo.owl	
+RHEO:0000118	http://purl.obolibrary.org/obo/RHEO_0000118	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000118	member group	class	live	rheo.owl	clarification
+RHEO:0000119	http://purl.obolibrary.org/obo/RHEO_0000119	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000119	economic indicator record	class	live	rheo.owl	
+RHEO:0000120	http://purl.obolibrary.org/obo/RHEO_0000120	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000120	international reference pricing rule	class	live	rheo.owl	clarification
+RHEO:0000121	http://purl.obolibrary.org/obo/RHEO_0000121	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000121	costed item type specification	class	live	rheo.owl	
+RHEO:0000122	http://purl.obolibrary.org/obo/RHEO_0000122	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000122	care process type specification	class	live	rheo.owl	
+RHEO:0000123	http://purl.obolibrary.org/obo/RHEO_0000123	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000123	resource type specification	class	live	rheo.owl	
+RHEO:0000124	http://purl.obolibrary.org/obo/RHEO_0000124	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000124	obsolete possibility change process	class	obsolete	rheo.owl	obsolete since 0.5.0
+RHEO:0000125	http://purl.obolibrary.org/obo/RHEO_0000125	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000125	obsolete entity change process	class	obsolete	rheo.owl	obsolete in 0.5.1, consider RHEO_0000111
+RHEO:0000126	http://purl.obolibrary.org/obo/RHEO_0000126	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000126	classification revision process	class	live	rheo.owl	clarification
+RHEO:0000127	http://purl.obolibrary.org/obo/RHEO_0000127	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000127	knowledge change process	class	live	rheo.owl	clarification
+RHEO:0000128	http://purl.obolibrary.org/obo/RHEO_0000128	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000128	obsolete possibility change record	class	obsolete	rheo.owl	obsolete since 0.5.0
+RHEO:0000129	http://purl.obolibrary.org/obo/RHEO_0000129	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000129	classification revision record	class	live	rheo.owl	
+RHEO:0000130	http://purl.obolibrary.org/obo/RHEO_0000130	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000130	knowledge change record	class	live	rheo.owl	clarification
+RHEO:0000131	http://purl.obolibrary.org/obo/RHEO_0000131	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000131	unclassified transition record	class	live	rheo-rni.owl	
+RHEO:0000133	http://purl.obolibrary.org/obo/RHEO_0000133	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000133	actively reproduced replacement record	class	live	rheo-rni.owl	
+RHEO:0000134	http://purl.obolibrary.org/obo/RHEO_0000134	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000134	transition specification	class	live	rheo.owl	
+RHEO:0000140	http://purl.obolibrary.org/obo/RHEO_0000140	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000140	distribution parameter specification	class	live	rheo.owl	
+RHEO:0000141	http://purl.obolibrary.org/obo/RHEO_0000141	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000141	joint uncertainty specification	class	live	rheo.owl	
+RHEO:0000142	http://purl.obolibrary.org/obo/RHEO_0000142	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000142	correlation specification	class	live	rheo.owl	
+RHEO:0000143	http://purl.obolibrary.org/obo/RHEO_0000143	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000143	probabilistic analysis draw set	class	live	rheo.owl	
+RHEO:0000150	http://purl.obolibrary.org/obo/RHEO_0000150	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000150	unit cost valuation process	class	live	rheo.owl	clarification
+RHEO:0000151	http://purl.obolibrary.org/obo/RHEO_0000151	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000151	cost aggregation process	class	live	rheo.owl	clarification
+RHEO:0000152	http://purl.obolibrary.org/obo/RHEO_0000152	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000152	obsolete cost adjustment process	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000178
+RHEO:0000153	http://purl.obolibrary.org/obo/RHEO_0000153	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000153	cost comparison process	class	live	rheo.owl	clarification
+RHEO:0000154	http://purl.obolibrary.org/obo/RHEO_0000154	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000154	cost estimation process	class	live	rheo.owl	clarification
+RHEO:0000155	http://purl.obolibrary.org/obo/RHEO_0000155	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000155	obsolete opportunity cost record	class	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_0000179
+RHEO:0000156	http://purl.obolibrary.org/obo/RHEO_0000156	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000156	health opportunity cost record	class	live	rheo.owl	
+RHEO:0000157	http://purl.obolibrary.org/obo/RHEO_0000157	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000157	discounting process	class	live	rheo.owl	
+RHEO:0000158	http://purl.obolibrary.org/obo/RHEO_0000158	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000158	list price specification	class	live	rheo.owl	
+RHEO:0000159	http://purl.obolibrary.org/obo/RHEO_0000159	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000159	obsolete household income record	class	obsolete	rheo.owl	
+RHEO:0000160	http://purl.obolibrary.org/obo/RHEO_0000160	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000160	out-of-pocket payment	class	live	rheo.owl	
+RHEO:0000161	http://purl.obolibrary.org/obo/RHEO_0000161	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000161	uptake estimate	class	live	rheo.owl	
+RHEO:0000162	http://purl.obolibrary.org/obo/RHEO_0000162	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000162	health care claim	class	live	rheo.owl	
+RHEO:0000163	http://purl.obolibrary.org/obo/RHEO_0000163	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000163	third-party payer role	class	live	rheo.owl	
+RHEO:0000164	http://purl.obolibrary.org/obo/RHEO_0000164	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000164	case-mix group weight specification	class	live	rheo.owl	
+RHEO:0000165	http://purl.obolibrary.org/obo/RHEO_0000165	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000165	health care budget	class	live	rheo.owl	
+RHEO:0000166	http://purl.obolibrary.org/obo/RHEO_0000166	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000166	internal reference pricing rule	class	live	rheo.owl	
+RHEO:0000167	http://purl.obolibrary.org/obo/RHEO_0000167	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000167	capital cost annualisation process	class	live	rheo.owl	
+RHEO:0000168	http://purl.obolibrary.org/obo/RHEO_0000168	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000168	reduced work productivity record	class	live	rheo.owl	
+RHEO:0000169	http://purl.obolibrary.org/obo/RHEO_0000169	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000169	health or social care referral	class	live	rheo.owl	
+RHEO:0000170	http://purl.obolibrary.org/obo/RHEO_0000170		clinical event	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000003
+RHEO:0000171	http://purl.obolibrary.org/obo/RHEO_0000171		emergency department attendance	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000047
+RHEO:0000172	http://purl.obolibrary.org/obo/RHEO_0000172		cost record	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000074
+RHEO:0000173	http://purl.obolibrary.org/obo/RHEO_0000173		payment mechanism specification	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000076
+RHEO:0000174	http://purl.obolibrary.org/obo/RHEO_0000174		price agreement	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000078
+RHEO:0000175	http://purl.obolibrary.org/obo/RHEO_0000175		household consumption expenditure record	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000081
+RHEO:0000176	http://purl.obolibrary.org/obo/RHEO_0000176		regulatory decision process	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000107
+RHEO:0000178	http://purl.obolibrary.org/obo/RHEO_0000178		cost adjustment process	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000152
+RHEO:0000179	http://purl.obolibrary.org/obo/RHEO_0000179		opportunity cost record	class	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_0000155
+RHEO:1000001	http://purl.obolibrary.org/obo/RHEO_1000001	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000001	applies to population	object property	live	rheo.owl	clarification
+RHEO:1000002	http://purl.obolibrary.org/obo/RHEO_1000002	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000002	values health state	object property	live	rheo.owl	clarification
+RHEO:1000003	http://purl.obolibrary.org/obo/RHEO_1000003	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000003	concerns event type	object property	live	rheo.owl	clarification
+RHEO:1000004	http://purl.obolibrary.org/obo/RHEO_1000004	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000004	concerns costed item type	object property	live	rheo.owl	clarification
+RHEO:1000005	http://purl.obolibrary.org/obo/RHEO_1000005	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000005	is estimate of	object property	live	rheo.owl	
+RHEO:1000006	http://purl.obolibrary.org/obo/RHEO_1000006	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000006	has uncertainty specification	object property	live	rheo.owl	
+RHEO:1000007	http://purl.obolibrary.org/obo/RHEO_1000007	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000007	reports investigation	object property	live	rheo.owl	clarification
+RHEO:1000008	http://purl.obolibrary.org/obo/RHEO_1000008	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000008	corrects	object property	live	rheo.owl	clarification
+RHEO:1000009	http://purl.obolibrary.org/obo/RHEO_1000009	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000009	retracts	object property	live	rheo.owl	clarification
+RHEO:1000010	http://purl.obolibrary.org/obo/RHEO_1000010	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000010	selects estimate	object property	live	rheo.owl	
+RHEO:1000011	http://purl.obolibrary.org/obo/RHEO_1000011	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000011	adopts assumption	object property	live	rheo.owl	
+RHEO:1000012	http://purl.obolibrary.org/obo/RHEO_1000012	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000012	assigns parameter	object property	live	rheo.owl	clarification
+RHEO:1000013	http://purl.obolibrary.org/obo/RHEO_1000013	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000013	for model version	object property	live	rheo.owl	
+RHEO:1000014	http://purl.obolibrary.org/obo/RHEO_1000014	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000014	is version of economic model	object property	live	rheo.owl	
+RHEO:1000015	http://purl.obolibrary.org/obo/RHEO_1000015	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000015	has previous version	object property	live	rheo.owl	
+RHEO:1000016	http://purl.obolibrary.org/obo/RHEO_1000016	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000016	has model parameter	object property	live	rheo.owl	clarification
+RHEO:1000017	http://purl.obolibrary.org/obo/RHEO_1000017	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000017	executes model version	object property	live	rheo.owl	
+RHEO:1000018	http://purl.obolibrary.org/obo/RHEO_1000018	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000018	uses assignment	object property	live	rheo.owl	clarification
+RHEO:1000019	http://purl.obolibrary.org/obo/RHEO_1000019	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000019	produced by run	object property	live	rheo.owl	clarification
+RHEO:1000020	http://purl.obolibrary.org/obo/RHEO_1000020	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000020	addresses decision problem	object property	live	rheo.owl	
+RHEO:1000021	http://purl.obolibrary.org/obo/RHEO_1000021	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000021	has decision option	object property	live	rheo.owl	clarification
+RHEO:1000022	http://purl.obolibrary.org/obo/RHEO_1000022	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000022	has decision population	object property	live	rheo.owl	
+RHEO:1000023	http://purl.obolibrary.org/obo/RHEO_1000023	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000023	has decision comparator	object property	live	rheo.owl	clarification
+RHEO:1000024	http://purl.obolibrary.org/obo/RHEO_1000024	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000024	measured in population	object property	live	rheo.owl	
+RHEO:1000025	http://purl.obolibrary.org/obo/RHEO_1000025	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000025	taken from source	object property	live	rheo.owl	
+RHEO:1000026	http://purl.obolibrary.org/obo/RHEO_1000026	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000026	estimate derived from	object property	live	rheo.owl	clarification
+RHEO:1000027	http://purl.obolibrary.org/obo/RHEO_1000027	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000027	supersedes earlier value	object property	live	rheo.owl	
+RHEO:1000028	http://purl.obolibrary.org/obo/RHEO_1000028	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000028	has estimand population	object property	live	rheo.owl	
+RHEO:1000029	http://purl.obolibrary.org/obo/RHEO_1000029	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000029	has compared condition	object property	live	rheo.owl	clarification
+RHEO:1000030	http://purl.obolibrary.org/obo/RHEO_1000030	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000030	for model state	object property	live	rheo.owl	clarification
+RHEO:1000031	http://purl.obolibrary.org/obo/RHEO_1000031	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000031	concerns option	object property	live	rheo.owl	clarification
+RHEO:1000040	http://purl.obolibrary.org/obo/RHEO_1000040	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000040	records entity	object property	live	rheo.owl	clarification
+RHEO:1000041	http://purl.obolibrary.org/obo/RHEO_1000041	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000041	records process	object property	live	rheo.owl	
+RHEO:1000042	http://purl.obolibrary.org/obo/RHEO_1000042	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000042	has observed state	object property	live	rheo.owl	
+RHEO:1000043	http://purl.obolibrary.org/obo/RHEO_1000043	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000043	under scheme	object property	live	rheo.owl	
+RHEO:1000044	http://purl.obolibrary.org/obo/RHEO_1000044	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000044	belongs to scheme	object property	live	rheo.owl	clarification
+RHEO:1000045	http://purl.obolibrary.org/obo/RHEO_1000045	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000045	from observation	object property	live	rheo.owl	
+RHEO:1000046	http://purl.obolibrary.org/obo/RHEO_1000046	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000046	to observation	object property	live	rheo.owl	
+RHEO:1000047	http://purl.obolibrary.org/obo/RHEO_1000047	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000047	values resource use	object property	live	rheo.owl	clarification
+RHEO:1000048	http://purl.obolibrary.org/obo/RHEO_1000048	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000048	uses unit cost	object property	live	rheo.owl	clarification
+RHEO:1000049	http://purl.obolibrary.org/obo/RHEO_1000049	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000049	under perspective	object property	live	rheo.owl	
+RHEO:1000050	http://purl.obolibrary.org/obo/RHEO_1000050	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000050	includes costed item type	object property	live	rheo.owl	clarification
+RHEO:1000051	http://purl.obolibrary.org/obo/RHEO_1000051	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000051	counts flow from	object property	live	rheo.owl	clarification
+RHEO:1000052	http://purl.obolibrary.org/obo/RHEO_1000052	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000052	counts flow to	object property	live	rheo.owl	clarification
+RHEO:1000053	http://purl.obolibrary.org/obo/RHEO_1000053	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000053	records payer	object property	live	rheo.owl	clarification
+RHEO:1000054	http://purl.obolibrary.org/obo/RHEO_1000054	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000054	records payee	object property	live	rheo.owl	clarification
+RHEO:1000055	http://purl.obolibrary.org/obo/RHEO_1000055	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000055	records tariff applied	object property	live	rheo.owl	
+RHEO:1000056	http://purl.obolibrary.org/obo/RHEO_1000056	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000056	under payment mechanism	object property	live	rheo.owl	
+RHEO:1000057	http://purl.obolibrary.org/obo/RHEO_1000057	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000057	directive issued by	object property	live	rheo.owl	clarification
+RHEO:1000058	http://purl.obolibrary.org/obo/RHEO_1000058	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000058	sets price for	object property	live	rheo.owl	
+RHEO:1000059	http://purl.obolibrary.org/obo/RHEO_1000059	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000059	applies to technology	object property	live	rheo.owl	clarification
+RHEO:1000060	http://purl.obolibrary.org/obo/RHEO_1000060	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000060	counts members of	object property	live	rheo.owl	clarification
+RHEO:1000061	http://purl.obolibrary.org/obo/RHEO_1000061	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000061	based on result	object property	live	rheo.owl	clarification
+RHEO:1000062	http://purl.obolibrary.org/obo/RHEO_1000062	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000062	records paid-for process	object property	live	rheo.owl	
+RHEO:1000063	http://purl.obolibrary.org/obo/RHEO_1000063	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000063	has member record	object property	live	rheo.owl	
+RHEO:1000070	http://purl.obolibrary.org/obo/RHEO_1000070	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000070	covers costed item type	object property	live	rheo.owl	clarification
+RHEO:1000071	http://purl.obolibrary.org/obo/RHEO_1000071	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000071	records scheme enrolled in	object property	live	rheo.owl	clarification
+RHEO:1000072	http://purl.obolibrary.org/obo/RHEO_1000072	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000072	accounts for resource use	object property	live	rheo.owl	clarification
+RHEO:1000073	http://purl.obolibrary.org/obo/RHEO_1000073	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000073	uses emission factor	object property	live	rheo.owl	clarification
+RHEO:1000074	http://purl.obolibrary.org/obo/RHEO_1000074	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000074	allocated to arm	object property	live	rheo.owl	clarification
+RHEO:1000075	http://purl.obolibrary.org/obo/RHEO_1000075	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000075	authorises technology	object property	live	rheo.owl	clarification
+RHEO:1000076	http://purl.obolibrary.org/obo/RHEO_1000076	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000076	requires document type	object property	live	rheo.owl	clarification
+RHEO:1000077	http://purl.obolibrary.org/obo/RHEO_1000077	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000077	arm intervention	object property	live	rheo.owl	clarification
+RHEO:1000080	http://purl.obolibrary.org/obo/RHEO_1000080	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000080	is version of scheme	object property	live	rheo.owl	
+RHEO:1000081	http://purl.obolibrary.org/obo/RHEO_1000081	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000081	refines state	object property	live	rheo.owl	
+RHEO:1000082	http://purl.obolibrary.org/obo/RHEO_1000082	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000082	same state as	object property	live	rheo.owl	
+RHEO:1000083	http://purl.obolibrary.org/obo/RHEO_1000083	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000083	has from state	object property	live	rheo.owl	
+RHEO:1000084	http://purl.obolibrary.org/obo/RHEO_1000084	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000084	has to state	object property	live	rheo.owl	
+RHEO:1000085	http://purl.obolibrary.org/obo/RHEO_1000085	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000085	defined by state	object property	live	rheo.owl	
+RHEO:1000086	http://purl.obolibrary.org/obo/RHEO_1000086	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000086	assigned to group	object property	live	rheo.owl	clarification
+RHEO:1000087	http://purl.obolibrary.org/obo/RHEO_1000087	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000087	merges state	object property	live	rheo.owl	
+RHEO:1000088	http://purl.obolibrary.org/obo/RHEO_1000088	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000088	records governing agreement	object property	live	rheo.owl	
+RHEO:1000089	http://purl.obolibrary.org/obo/RHEO_1000089	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000089	references area	object property	live	rheo.owl	clarification
+RHEO:1000090	http://purl.obolibrary.org/obo/RHEO_1000090	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000090	model state represents	object property	live	rheo.owl	clarification
+RHEO:1000091	http://purl.obolibrary.org/obo/RHEO_1000091	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000091	obsolete records opened state	object property	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_1000122
+RHEO:1000092	http://purl.obolibrary.org/obo/RHEO_1000092	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000092	revises scheme version	object property	live	rheo.owl	clarification
+RHEO:1000093	http://purl.obolibrary.org/obo/RHEO_1000093	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000093	results in scheme version	object property	live	rheo.owl	clarification
+RHEO:1000094	http://purl.obolibrary.org/obo/RHEO_1000094	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000094	introduces state	object property	live	rheo.owl	clarification
+RHEO:1000095	http://purl.obolibrary.org/obo/RHEO_1000095	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000095	concerns observation	object property	live	rheo.owl	clarification
+RHEO:1000096	http://purl.obolibrary.org/obo/RHEO_1000096	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000096	specifies transitions for	object property	live	rheo.owl	
+RHEO:1000097	http://purl.obolibrary.org/obo/RHEO_1000097	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000097	treats as absorbing	object property	live	rheo.owl	
+RHEO:1000098	http://purl.obolibrary.org/obo/RHEO_1000098	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000098	has value basis	object property	live	rheo.owl	clarification
+RHEO:1000099	http://purl.obolibrary.org/obo/RHEO_1000099	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000099	record reviewed by	object property	live	rheo.owl	clarification
+RHEO:1000100	http://purl.obolibrary.org/obo/RHEO_1000100	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000100	sums cost record	object property	live	rheo.owl	clarification
+RHEO:1000101	http://purl.obolibrary.org/obo/RHEO_1000101	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000101	adjusts cost record	object property	live	rheo.owl	clarification
+RHEO:1000102	http://purl.obolibrary.org/obo/RHEO_1000102	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000102	uses adjustment factor	object property	live	rheo.owl	clarification
+RHEO:1000103	http://purl.obolibrary.org/obo/RHEO_1000103	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000103	cost of alternative	object property	live	rheo.owl	
+RHEO:1000104	http://purl.obolibrary.org/obo/RHEO_1000104	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000104	compared with alternative	object property	live	rheo.owl	
+RHEO:1000105	http://purl.obolibrary.org/obo/RHEO_1000105	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000105	compares cost record	object property	live	rheo.owl	clarification
+RHEO:1000106	http://purl.obolibrary.org/obo/RHEO_1000106	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000106	valuation rests on assumption	object property	live	rheo.owl	
+RHEO:1000107	http://purl.obolibrary.org/obo/RHEO_1000107	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000107	forgoes alternative	object property	live	rheo.owl	clarification
+RHEO:1000110	http://purl.obolibrary.org/obo/RHEO_1000110	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000110	has state maintenance resource use	object property	live	rheo.owl	clarification
+RHEO:1000111	http://purl.obolibrary.org/obo/RHEO_1000111	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000111	has distribution parameter	object property	live	rheo.owl	
+RHEO:1000112	http://purl.obolibrary.org/obo/RHEO_1000112	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000112	has marginal	object property	live	rheo.owl	
+RHEO:1000113	http://purl.obolibrary.org/obo/RHEO_1000113	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000113	has correlated uncertainty specification	object property	live	rheo.owl	
+RHEO:1000114	http://purl.obolibrary.org/obo/RHEO_1000114	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000114	drawn in draw set	object property	live	rheo.owl	
+RHEO:1000115	http://purl.obolibrary.org/obo/RHEO_1000115	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000115	draw set for run	object property	live	rheo.owl	
+RHEO:1000116	http://purl.obolibrary.org/obo/RHEO_1000116	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000116	obsolete records opened area	object property	obsolete	rheo.owl	meaning changed; obsolete, see RHEO_1000123
+RHEO:1000117	http://purl.obolibrary.org/obo/RHEO_1000117	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000117	uses discounting specification	object property	live	rheo.owl	clarification
+RHEO:1000118	http://purl.obolibrary.org/obo/RHEO_1000118	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000118	part of joint specification	object property	live	rheo.owl	
+RHEO:1000119	http://purl.obolibrary.org/obo/RHEO_1000119	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000119	computed from result	object property	live	rheo.owl	clarification
+RHEO:1000120	http://purl.obolibrary.org/obo/RHEO_1000120	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000120	cost borne by	object property	live	rheo.owl	clarification
+RHEO:1000121	http://purl.obolibrary.org/obo/RHEO_1000121	https://healtheconomics.wiki/ontologies/rheo/RHEO_1000121	counts costs borne by	object property	live	rheo.owl	clarification
+RHEO:1000122	http://purl.obolibrary.org/obo/RHEO_1000122		opens state	object property	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_1000091
+RHEO:1000123	http://purl.obolibrary.org/obo/RHEO_1000123		opens state in area	object property	live	rheo.owl	new ID for the 0.5.1 meaning of RHEO_1000116
+RHEO:2000001	http://purl.obolibrary.org/obo/RHEO_2000001	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000001	obsolete has numeric value	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000002	http://purl.obolibrary.org/obo/RHEO_2000002	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000002	obsolete has unit label	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000003	http://purl.obolibrary.org/obo/RHEO_2000003	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000003	obsolete has currency code	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000004	http://purl.obolibrary.org/obo/RHEO_2000004	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000004	obsolete has price year	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000005	http://purl.obolibrary.org/obo/RHEO_2000005	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000005	obsolete has jurisdiction code	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000006	http://purl.obolibrary.org/obo/RHEO_2000006	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000006	obsolete has time interval	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000007	http://purl.obolibrary.org/obo/RHEO_2000007	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000007	obsolete has value set	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000008	http://purl.obolibrary.org/obo/RHEO_2000008	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000008	obsolete has source location	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000009	http://purl.obolibrary.org/obo/RHEO_2000009	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000009	obsolete has estimation method	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000010	http://purl.obolibrary.org/obo/RHEO_2000010	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000010	obsolete has standard error	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000011	http://purl.obolibrary.org/obo/RHEO_2000011	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000011	obsolete has lower limit	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000012	http://purl.obolibrary.org/obo/RHEO_2000012	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000012	obsolete has upper limit	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000013	http://purl.obolibrary.org/obo/RHEO_2000013	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000013	obsolete has interval level	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000014	http://purl.obolibrary.org/obo/RHEO_2000014	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000014	obsolete has distribution family	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000015	http://purl.obolibrary.org/obo/RHEO_2000015	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000015	obsolete has distribution parameters	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000016	http://purl.obolibrary.org/obo/RHEO_2000016	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000016	obsolete has rationale	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000017	http://purl.obolibrary.org/obo/RHEO_2000017	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000017	obsolete has version label	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000018	http://purl.obolibrary.org/obo/RHEO_2000018	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000018	obsolete has release date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000019	http://purl.obolibrary.org/obo/RHEO_2000019	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000019	obsolete has notice date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000020	http://purl.obolibrary.org/obo/RHEO_2000020	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000020	obsolete has analysis label	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000021	http://purl.obolibrary.org/obo/RHEO_2000021	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000021	obsolete has population criteria	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000022	http://purl.obolibrary.org/obo/RHEO_2000022	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000022	obsolete has measured quantity	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000023	http://purl.obolibrary.org/obo/RHEO_2000023	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000023	obsolete has valuation method	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000024	http://purl.obolibrary.org/obo/RHEO_2000024	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000024	obsolete has reference period	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000025	http://purl.obolibrary.org/obo/RHEO_2000025	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000025	obsolete has probability basis	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000026	http://purl.obolibrary.org/obo/RHEO_2000026	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000026	obsolete has code	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000027	http://purl.obolibrary.org/obo/RHEO_2000027	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000027	obsolete has perspective label	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000028	http://purl.obolibrary.org/obo/RHEO_2000028	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000028	obsolete has time horizon	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000029	http://purl.obolibrary.org/obo/RHEO_2000029	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000029	obsolete has cycle length	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000030	http://purl.obolibrary.org/obo/RHEO_2000030	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000030	obsolete has cost discount rate	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000031	http://purl.obolibrary.org/obo/RHEO_2000031	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000031	obsolete has outcome discount rate	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000032	http://purl.obolibrary.org/obo/RHEO_2000032	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000032	obsolete has variable	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000033	http://purl.obolibrary.org/obo/RHEO_2000033	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000033	obsolete has summary measure	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000034	http://purl.obolibrary.org/obo/RHEO_2000034	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000034	obsolete has intercurrent event strategy	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000035	http://purl.obolibrary.org/obo/RHEO_2000035	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000035	obsolete has publication date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000036	http://purl.obolibrary.org/obo/RHEO_2000036	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000036	obsolete has missingness reason	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000037	http://purl.obolibrary.org/obo/RHEO_2000037	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000037	obsolete has record status	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000040	http://purl.obolibrary.org/obo/RHEO_2000040	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000040	obsolete has observation date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000041	http://purl.obolibrary.org/obo/RHEO_2000041	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000041	obsolete has period start	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000042	http://purl.obolibrary.org/obo/RHEO_2000042	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000042	obsolete has period end	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000043	http://purl.obolibrary.org/obo/RHEO_2000043	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000043	obsolete has quantity	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000044	http://purl.obolibrary.org/obo/RHEO_2000044	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000044	obsolete has count	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000045	http://purl.obolibrary.org/obo/RHEO_2000045	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000045	obsolete has price type	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000046	http://purl.obolibrary.org/obo/RHEO_2000046	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000046	obsolete is confidential	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000047	http://purl.obolibrary.org/obo/RHEO_2000047	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000047	obsolete has target currency code	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000048	http://purl.obolibrary.org/obo/RHEO_2000048	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000048	obsolete has measurement basis	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000050	http://purl.obolibrary.org/obo/RHEO_2000050	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000050	obsolete has decision	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000051	http://purl.obolibrary.org/obo/RHEO_2000051	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000051	obsolete has conversion year	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000060	http://purl.obolibrary.org/obo/RHEO_2000060	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000060	obsolete has time point	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000062	http://purl.obolibrary.org/obo/RHEO_2000062	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000062	obsolete is discounted	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000063	http://purl.obolibrary.org/obo/RHEO_2000063	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000063	obsolete has years of life lost	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000064	http://purl.obolibrary.org/obo/RHEO_2000064	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000064	obsolete has years lived with disability	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000065	http://purl.obolibrary.org/obo/RHEO_2000065	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000065	obsolete has payment condition	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000066	http://purl.obolibrary.org/obo/RHEO_2000066	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000066	obsolete has full-time equivalents	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000067	http://purl.obolibrary.org/obo/RHEO_2000067	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000067	obsolete has household size	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000068	http://purl.obolibrary.org/obo/RHEO_2000068	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000068	obsolete is absorbing	data property	obsolete	rheo.owl	
+RHEO:2000069	http://purl.obolibrary.org/obo/RHEO_2000069	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000069	obsolete has flow reason	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000070	http://purl.obolibrary.org/obo/RHEO_2000070	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000070	obsolete has benchmark rank	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000071	http://purl.obolibrary.org/obo/RHEO_2000071	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000071	obsolete has effective date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000072	http://purl.obolibrary.org/obo/RHEO_2000072	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000072	obsolete has recording time	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000073	http://purl.obolibrary.org/obo/RHEO_2000073	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000073	obsolete has review date	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000074	http://purl.obolibrary.org/obo/RHEO_2000074	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000074	obsolete has approval scope	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000076	http://purl.obolibrary.org/obo/RHEO_2000076	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000076	obsolete has instrument	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000077	http://purl.obolibrary.org/obo/RHEO_2000077	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000077	obsolete has instrument version	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000080	http://purl.obolibrary.org/obo/RHEO_2000080	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000080	obsolete has RNI exclusion reason	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000081	http://purl.obolibrary.org/obo/RHEO_2000081	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000081	obsolete has parameter name	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000082	http://purl.obolibrary.org/obo/RHEO_2000082	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000082	obsolete has correlation coefficient	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000083	http://purl.obolibrary.org/obo/RHEO_2000083	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000083	obsolete has correlation kind	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000084	http://purl.obolibrary.org/obo/RHEO_2000084	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000084	obsolete has covariance	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000085	http://purl.obolibrary.org/obo/RHEO_2000085	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000085	obsolete has draw count	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000086	http://purl.obolibrary.org/obo/RHEO_2000086	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000086	obsolete has random seed	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000087	http://purl.obolibrary.org/obo/RHEO_2000087	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000087	obsolete has joint form	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000088	http://purl.obolibrary.org/obo/RHEO_2000088	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000088	obsolete has observation method	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000089	http://purl.obolibrary.org/obo/RHEO_2000089	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000089	obsolete has adjustment kind	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000090	http://purl.obolibrary.org/obo/RHEO_2000090	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000090	obsolete has dependence method	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000091	http://purl.obolibrary.org/obo/RHEO_2000091	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000091	obsolete has fixed-value reason	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:2000092	http://purl.obolibrary.org/obo/RHEO_2000092	https://healtheconomics.wiki/ontologies/rheo/RHEO_2000092	obsolete has unit code	data property	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:3000001	http://purl.obolibrary.org/obo/RHEO_3000001	https://healtheconomics.wiki/ontologies/rheo/RHEO_3000001	obsolete ISO 8601 calendar date	datatype	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:3000002	http://purl.obolibrary.org/obo/RHEO_3000002	https://healtheconomics.wiki/ontologies/rheo/RHEO_3000002	obsolete ISO 8601 duration	datatype	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:3000003	http://purl.obolibrary.org/obo/RHEO_3000003	https://healtheconomics.wiki/ontologies/rheo/RHEO_3000003	obsolete price year	datatype	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:3000004	http://purl.obolibrary.org/obo/RHEO_3000004	https://healtheconomics.wiki/ontologies/rheo/RHEO_3000004	obsolete time horizon	datatype	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:3000005	http://purl.obolibrary.org/obo/RHEO_3000005	https://healtheconomics.wiki/ontologies/rheo/RHEO_3000005	obsolete calendar year	datatype	obsolete	rheo.owl	obsolete in 0.5.1, moved to the application profile
+RHEO:9000001	http://purl.obolibrary.org/obo/RHEO_9000001	https://healtheconomics.wiki/ontologies/rheo/RHEO_9000001	obsolete closest HEO concept	annotation property	obsolete	rheo.owl	

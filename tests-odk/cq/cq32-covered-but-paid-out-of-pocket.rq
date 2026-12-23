@@ -1,0 +1,12 @@
+# CQ32: Which enrolled households paid out of pocket for care their insurance covers?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?household ?resource ?amount WHERE {
+  ?pay a rheo:0000077 ; rheo:1000041 ?proc . ?proc a rheo:0000160 . ?pay rheo:1000053 ?household ; rheo:1000062 ?service ; obo:OBI_0001938/obo:OBI_0001937 ?amount .
+  ?enrol a rheo:0000104 ; rheo:1000040 ?household ; rheo:1000071 ?insurer .
+  ?package a rheo:0000103 ; rheo:1000057 ?insurer ; rheo:1000070 ?resource .
+  ?use rheo:1000041 ?service ; rheo:1000004 ?resource .
+}

@@ -1,0 +1,105 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:ORG_SUPPLIER a obo:OBI_0000245 ;
+    rdfs:label "Fictional vaccine supplier" .
+
+ex:STK_DOSES a rheo:0000043 ;
+    rdfs:label "Vaccine doses held by the fictional vaccination programme" .
+
+ex:VACCINATED a rheo:0000064 ;
+    rdfs:label "Vaccinated by the programme (fictional)" .
+
+ex:GRP_VACCINATED a rheo:0000118 ;
+    rdfs:label "People vaccinated by the programme (fictional)" ;
+    rheo:1000085 ex:VACCINATED .
+
+ex:SM_D0 a rheo:0000079 ;
+    rheo:1000060 ex:STK_DOSES ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ;
+    rheop:unitLabel "doses" ;
+    rheop:observationDate "2025-08-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_D1 a rheo:0000079 ;
+    rheo:1000060 ex:STK_DOSES ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 80.0 ] ;
+    rheop:unitLabel "doses" ;
+    rheop:observationDate "2025-09-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_D_in a rheo:0000080 ;
+    rheo:1000051 ex:ORG_SUPPLIER ;
+    rheo:1000052 ex:STK_DOSES ;
+    rheop:periodStart "2025-09-01"^^xsd:date ;
+    rheop:periodEnd "2025-09-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 500.0 ] ;
+    rheop:unitLabel "doses" ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_D_given a rheo:0000080 ;
+    rheo:1000051 ex:STK_DOSES ;
+    rheop:periodStart "2025-09-01"^^xsd:date ;
+    rheop:periodEnd "2025-09-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 380.0 ] ;
+    rheop:unitLabel "doses" ;
+    rheop:measurementBasis "observed" ;
+    rheop:flowReason "administered" .
+
+ex:FM_D_wasted a rheo:0000080 ;
+    rheo:1000051 ex:STK_DOSES ;
+    rheop:periodStart "2025-09-01"^^xsd:date ;
+    rheop:periodEnd "2025-09-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 40.0 ] ;
+    rheop:unitLabel "doses" ;
+    rheop:measurementBasis "observed" ;
+    rheop:flowReason "wasted" .
+
+ex:SM_V0 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_VACCINATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.0 ] ;
+    rheop:unitLabel "people" ;
+    rheop:observationDate "2025-08-31"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:SM_V1 a rheo:0000079 ;
+    rheo:1000060 ex:GRP_VACCINATED ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 190.0 ] ;
+    rheop:unitLabel "people" ;
+    rheop:observationDate "2025-09-30"^^xsd:date ;
+    rheop:measurementBasis "observed" .
+
+ex:FM_V_in a rheo:0000080 ;
+    rheo:1000052 ex:GRP_VACCINATED ;
+    rheop:periodStart "2025-09-01"^^xsd:date ;
+    rheop:periodEnd "2025-09-30"^^xsd:date ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 190.0 ] ;
+    rheop:unitLabel "people" ;
+    rheop:measurementBasis "observed" ;
+    rheop:flowReason "completed the two-dose schedule" .
+
+ex:CT_vaccine_dose a rheo:0000123 ;
+    rdfs:label "Vaccine dose (resource type, fictional)" .
+
+ex:UC_dose a rheo:0000014 ;
+    rdfs:label "Unit cost: vaccine dose (fictional)" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 12.0 ] ;
+    rheop:unitLabel "GBP per dose" ;
+    rheop:currencyCode "GBP" ;
+    rheop:priceYear "2025" ;
+    rheo:1000004 ex:CT_vaccine_dose ;
+    rheop:jurisdictionCode "GB-ENG" ;
+    rheo:1000025 ex:S010 ;
+    rheop:sourceLocation "Vaccines table 1" ;
+    rheop:estimationMethod "National average unit cost" ;
+    rheop:perspectiveLabel "NHS and personal social services" ;
+    rheo:1000049 ex:PSP_NHS ;
+    rheo:1000006 ex:UNC_UC_dose .
+ex:UNC_UC_dose a rheo:0000019 ;
+    obo:BFO_0000051 [ a obo:STATO_0000562 ; obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 1.0 ] ] .

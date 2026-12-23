@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <group id="odk-managed-catalog" prefer="public">
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/omo_import.owl" uri="imports/omo_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/bfo_import.owl" uri="imports/bfo_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/ro_import.owl" uri="imports/ro_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/iao_import.owl" uri="imports/iao_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/obi_import.owl" uri="imports/obi_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/stato_import.owl" uri="imports/stato_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/omrse_import.owl" uri="imports/omrse_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/ogms_import.owl" uri="imports/ogms_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/cob_import.owl" uri="imports/cob_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/pdro_import.owl" uri="imports/pdro_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/trans_import.owl" uri="imports/trans_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/ncbitaxon_import.owl" uri="imports/ncbitaxon_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/components/rheo-uncertainty.owl" uri="components/rheo-uncertainty.owl" />
+  </group>
+  <uri name="http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/rheo.owl" uri="rheo.owl" />
+</catalog>

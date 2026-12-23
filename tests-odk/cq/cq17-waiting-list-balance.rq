@@ -1,0 +1,19 @@
+# CQ17: For each period, does the waiting list balance (start + referrals in - people leaving = end)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?end_date ?start_count ?inflow ?outflow ?end_count ((?start_count + ?inflow - ?outflow) AS ?expected_end) WHERE {
+  VALUES ?x { ex:GRP_WAIT }
+  ?m a rheo:0000079 ; rheo:1000060 ?x ; obo:OBI_0001938/obo:OBI_0001937 ?end_count ; rheop:observationDate ?end_date .
+  ?m0 a rheo:0000079 ; rheo:1000060 ?x ; obo:OBI_0001938/obo:OBI_0001937 ?start_count ; rheop:observationDate ?t0 . FILTER (STR(?t0) < STR(?end_date))
+  FILTER NOT EXISTS { ?m1 a rheo:0000079 ; rheo:1000060 ?x ; rheop:observationDate ?t1 . FILTER (STR(?t1) > STR(?t0) && STR(?t1) < STR(?end_date)) }
+  # flow measurements: rheo:1000052 counts flow to, rheo:1000051 counts flow from (counts only, since 0.2.2)
+  OPTIONAL { SELECT ?x ?end_date (SUM(?n) AS ?in0) WHERE { ?f a rheo:0000080 ; rheo:1000052 ?x ; rheop:periodEnd ?end_date ; obo:OBI_0001938/obo:OBI_0001937 ?n } GROUP BY ?x ?end_date }
+  OPTIONAL { SELECT ?x ?end_date (SUM(?k) AS ?out0) WHERE { ?g a rheo:0000080 ; rheo:1000051 ?x ; rheop:periodEnd ?end_date ; obo:OBI_0001938/obo:OBI_0001937 ?k } GROUP BY ?x ?end_date }
+  BIND (COALESCE(?in0, 0) AS ?inflow) BIND (COALESCE(?out0, 0) AS ?outflow)
+}
+ORDER BY ?end_date

@@ -1,0 +1,13 @@
+# CQ10 (from the briefing): Which assignments, model runs and results depend on a given estimate, directly or through a derived estimate?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?assignment ?selected ?run ?result WHERE {
+  VALUES ?estimate { ex:HR001 }
+  ?assignment rheo:1000010 ?selected .
+  ?selected rheo:1000026* ?estimate .
+  ?run rheo:1000018 ?assignment .
+  OPTIONAL { ?result rheo:1000019 ?run }
+}
+ORDER BY ?assignment ?result

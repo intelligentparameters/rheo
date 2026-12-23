@@ -1,0 +1,12 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# NEGATIVE TEST CASE FOR MEANING (fictional, 0.3.0). One assignment with two bases: it selects estimate U020 and adopts
+# assumption AS002. 'Has basis' (the parent of both) has at most one value on an assignment, so the two would be the same
+# thing; but estimates and assumptions are disjoint, so reasoning must find a contradiction. Two estimates as two bases would
+# not contradict under open-world semantics (they would be read as one): the record rules catch that case.
+ex:BAD90 a rheo:0000030 ; rheo:1000013 ex:V002 ; rheo:1000012 ex:PAR_u_progressed ; rheo:1000010 ex:U020 ; rheo:1000011 ex:AS002 .

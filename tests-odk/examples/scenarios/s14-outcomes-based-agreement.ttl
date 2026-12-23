@@ -1,0 +1,103 @@
+@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rheop:   <http://purl.obolibrary.org/obo/rheo/profile#> .
+
+# Fictional data. See src/write_scenarios.py for the scenario list.
+ex:MECH_OUTCOME a rheo:0000173 ;
+    rdfs:label "Payment by outcome (fictional example)" .
+
+ex:OBA1 a rheo:0000098 ;
+    rdfs:label "Outcomes-based agreement for zelvatrine: pay per responding patient (fictional)" ;
+    rheo:1000059 ex:I001 ;
+    rheop:priceType "net" ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2700.0 ] ;
+    rheop:unitLabel "GBP per patient who responds" ;
+    rheop:currencyCode "GBP" ;
+    rheo:1000057 ex:ORG_COMM ;
+    rheop:periodStart "2026-04-01"^^xsd:date ;
+    rheop:isConfidential "true"^^xsd:boolean ;
+    rheop:paymentCondition "Response at 12 weeks: at least a 50% fall in the symptom score" .
+
+ex:SCH_RESP a rheo:0000110 ;
+    rdfs:label "Response at 12 weeks (all versions)" .
+
+ex:RESP_v1 a rheo:0000065 ;
+    rdfs:label "Response at 12 weeks (responder, non-responder)" ;
+    rheo:1000080 ex:SCH_RESP .
+
+ex:RESP_Y a rheo:0000064 ;
+    rdfs:label "Responder at 12 weeks" ;
+    rheo:1000044 ex:RESP_v1 .
+
+ex:RESP_N a rheo:0000064 ;
+    rdfs:label "Non-responder at 12 weeks" ;
+    rheo:1000044 ex:RESP_v1 .
+
+ex:OB1 a obo:NCBITaxon_9606 ;
+    rdfs:label "Patient OB1 treated under the agreement (fictional)" .
+
+ex:OBS_OB1 a rheo:0000066 ;
+    rheo:1000040 ex:OB1 ;
+    rheop:observationDate "2026-07-01"^^xsd:date ;
+    rheo:1000042 ex:RESP_Y ;
+    rheo:1000043 ex:RESP_v1 .
+
+ex:OB2 a obo:NCBITaxon_9606 ;
+    rdfs:label "Patient OB2 treated under the agreement (fictional)" .
+
+ex:OBS_OB2 a rheo:0000066 ;
+    rheo:1000040 ex:OB2 ;
+    rheop:observationDate "2026-07-01"^^xsd:date ;
+    rheo:1000042 ex:RESP_N ;
+    rheo:1000043 ex:RESP_v1 .
+
+ex:OB3 a obo:NCBITaxon_9606 ;
+    rdfs:label "Patient OB3 treated under the agreement (fictional)" .
+
+ex:OBS_OB3 a rheo:0000066 ;
+    rheo:1000040 ex:OB3 ;
+    rheop:observationDate "2026-07-01"^^xsd:date ;
+    rheo:1000042 ex:RESP_Y ;
+    rheo:1000043 ex:RESP_v1 .
+
+ex:OB4 a obo:NCBITaxon_9606 ;
+    rdfs:label "Patient OB4 treated under the agreement (fictional)" .
+
+ex:OBS_OB4 a rheo:0000066 ;
+    rheo:1000040 ex:OB4 ;
+    rheop:observationDate "2026-07-01"^^xsd:date ;
+    rheo:1000042 ex:RESP_Y ;
+    rheo:1000043 ex:RESP_v1 .
+
+ex:OB5 a obo:NCBITaxon_9606 ;
+    rdfs:label "Patient OB5 treated under the agreement (fictional)" .
+
+ex:OBS_OB5 a rheo:0000066 ;
+    rheo:1000040 ex:OB5 ;
+    rheop:observationDate "2026-07-01"^^xsd:date ;
+    rheo:1000042 ex:RESP_N ;
+    rheo:1000043 ex:RESP_v1 .
+
+ex:PAY_OB1 a rheo:0000077 ;
+    rheo:1000053 ex:ORG_COMM ;
+    rheo:1000054 ex:ORG_MAH ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2700.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2026-07-31"^^xsd:date ;
+    rheo:1000040 ex:OB1 ;
+    rheo:1000056 ex:MECH_OUTCOME ;
+    rheo:1000088 ex:OBA1 .
+
+ex:PAY_OB3 a rheo:0000077 ;
+    rheo:1000053 ex:ORG_COMM ;
+    rheo:1000054 ex:ORG_MAH ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 2700.0 ] ;
+    rheop:currencyCode "GBP" ;
+    rheop:observationDate "2026-07-31"^^xsd:date ;
+    rheo:1000040 ex:OB3 ;
+    rheo:1000056 ex:MECH_OUTCOME ;
+    rheo:1000088 ex:OBA1 .

@@ -1,0 +1,98 @@
+# ODK-managed rules, do not modify
+# If you need to add your own ignore rules, you may do so below
+# the "End ODK-managed rules" marker at the end of this file.
+.DS_Store
+semantic.cache
+bin/
+
+*.tmp
+*.tmp.obo
+*.tmp.owl
+*.tmp.json
+*-relation-graph.tsv.gz
+.template.db
+
+.github/token.txt
+
+/rheo.owl
+/rheo.obo
+/rheo.json
+/rheo.db
+/rheo-base.*
+/rheo-basic.*
+/rheo-full.*
+/rheo-simple.*
+/rheo-simple-non-classified.*
+/mappings/
+/patterns/
+/reports/
+/subsets/
+
+src/ontology/mirror
+src/ontology/mirror/*
+src/ontology/reports/*
+!src/ontology/reports/release-diff.md
+src/ontology/rheo.owl
+src/ontology/rheo.obo
+src/ontology/rheo.json
+src/ontology/rheo.db
+src/ontology/rheo-base.*
+src/ontology/rheo-basic.*
+src/ontology/rheo-full.*
+src/ontology/rheo-simple.*
+src/ontology/rheo-simple-non-classified.*
+
+src/ontology/seed.txt
+src/ontology/dosdp-tools.log
+src/ontology/ed_definitions_merged.owl
+src/ontology/ontologyterms.txt
+src/ontology/simple_seed.txt
+src/ontology/patterns
+src/ontology/merged-rheo-edit.owl
+src/ontology/rheo-edit.properties
+
+src/ontology/target/
+src/ontology/tmp/*
+!src/ontology/tmp/.gitkeep
+!src/ontology/tmp/README.md
+
+src/ontology/run.sh.conf
+src/ontology/run.sh.env
+
+src/ontology/imports/*_terms_combined.txt
+
+src/patterns/data/**/*.ofn
+src/patterns/data/**/*.txt
+src/patterns/pattern_owl_seed.txt
+src/patterns/all_pattern_terms.txt
+
+# End of ODK-managed rules
+
+# RHEO: commit the released files and the mapping files, which the PURL
+# configuration (src/metadata/rheo.yml) serves from the main branch and from
+# the release tags. rheo-core.* and rheo-rni.* are not ignored above, so they need no rule. rheo-full.* is
+# ignored by the ODK rules but has its own version IRI and PURL, so it is kept (audit round 3 fix).
+!/rheo.owl
+!/rheo.obo
+!/rheo.json
+!/rheo-base.owl
+!/rheo-base.obo
+!/rheo-base.json
+!/rheo-full.owl
+!/rheo-full.obo
+!/rheo-full.json
+!/mappings/
+
+# RHEO: working files that are not part of the public repository (audit round 2, E17). The backup folders are kept
+# outside the repository folder; the setup scripts, the request draft and the working notes of 21 November 2026 name
+# paths on the curators' computer and internal records.
+backup-*/
+# Copies of the core and RNI products that the build writes in src/ontology; the committed copies are at the root.
+src/ontology/rheo-core.*
+src/ontology/rheo-rni.*
+__pycache__/
+*.pyc
+/setup/
+/obo-request/
+/ADDED-9-CLASSES-2026-11-21.md
+/review-9-classes-*.md

@@ -1,0 +1,44 @@
+site_name: Real Health Economics Ontology
+theme:
+  name: material
+  features:
+    - content.tabs.link
+plugins:
+  - search
+  #- table-reader (see https://github.com/INCATools/ontology-development-kit/issues/1028)
+markdown_extensions:
+  - pymdownx.highlight:
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+  - pymdownx.critic
+  - pymdownx.caret
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+
+site_url: https://intelligentparameters.github.io/rheo/
+repo_url: https://github.com/intelligentparameters/rheo/
+
+nav:
+  - Getting started: index.md
+  - Scope and overlap: scope.md
+  - Worked example: worked-example.md
+  - Building on RHEO: building-on-rheo.md
+  - Identifier policy: id-policy.md
+  - Cite: cite.md
+  - Contributing: contributing.md
+  - How-to guides:
+      - Standard ODK workflows:
+          - Overview: odk-workflows/index.md
+          - Editors Workflow: odk-workflows/EditorsWorkflow.md
+          - Release Workflow: odk-workflows/ReleaseWorkflow.md
+          - Manage your ODK Repository: odk-workflows/RepoManagement.md
+          - Setting up Docker for ODK: odk-workflows/SettingUpDockerForODK.md
+          - Imports management: odk-workflows/UpdateImports.md
+          - Components management: odk-workflows/components.md
+          - Managing the documentation: odk-workflows/ManageDocumentation.md
+          - Managing your automated testing: odk-workflows/ManageAutomatedTest.md
+          - Continuous Integration: odk-workflows/ContinuousIntegration.md
+          - Your ODK Repository Overview: odk-workflows/RepositoryFileStructure.md

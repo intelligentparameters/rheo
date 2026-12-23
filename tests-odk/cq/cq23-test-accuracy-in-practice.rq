@@ -1,0 +1,16 @@
+# CQ23: How did the test perform in practice against the later reference standard, and what did the test kits cost per case detected (a stated perspective)?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+
+SELECT ?tp ?fn ?fp ?tn ((?tp / (?tp + ?fn)) AS ?observed_sensitivity) ?published_sensitivity ((?kit_cost / ?tp) AS ?kit_cost_per_case_detected) WHERE {
+  { SELECT (SUM(IF(?t = ex:TPOS && ?r = ex:RDIS, 1, 0)) AS ?tp) (SUM(IF(?t = ex:TNEG && ?r = ex:RDIS, 1, 0)) AS ?fn)
+           (SUM(IF(?t = ex:TPOS && ?r = ex:RNO, 1, 0)) AS ?fp) (SUM(IF(?t = ex:TNEG && ?r = ex:RNO, 1, 0)) AS ?tn) WHERE {
+      ?ot rheo:1000043 ex:TEST_v1 ; rheo:1000042 ?t ; rheo:1000040 ?person ; rheop:observationDate ?dt .
+      ?orf rheo:1000043 ex:REF_v1 ; rheo:1000042 ?r ; rheo:1000040 ?person ; rheop:observationDate ?dr . FILTER (STR(?dr) >= STR(?dt)) } }
+  ex:TA_sens obo:OBI_0001938/obo:OBI_0001937 ?published_sensitivity .
+  { SELECT (SUM(?c) AS ?kit_cost) WHERE { ?cr rheo:1000049 ex:PSP_NHS ; rheo:1000047 ?ru ; obo:OBI_0001938/obo:OBI_0001937 ?c . ?ru rheo:1000041 ex:TST_S1 } }
+}

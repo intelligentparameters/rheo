@@ -1,0 +1,16 @@
+# CQ2: What evidence and which assumptions does a result depend on, through any derivation chain?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?parameter ?assignment ?basis ?basis_type ?evidence ?source WHERE {
+  VALUES ?result { ex:R005 }
+  ?result rheo:1000019 ?run .
+  ?run rheo:1000018 ?assignment .
+  ?assignment rheo:1000012 ?parameter .
+  { ?assignment rheo:1000010 ?basis . BIND("estimate" AS ?basis_type) }
+  UNION
+  { ?assignment rheo:1000011 ?basis . BIND("assumption" AS ?basis_type) }
+  OPTIONAL { ?basis rheo:1000026* ?evidence . ?evidence rheo:1000025 ?source . }
+}
+ORDER BY ?parameter ?evidence

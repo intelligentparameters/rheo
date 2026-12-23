@@ -1,0 +1,19 @@
+# CQ22 (from the briefing, taken to the decision): Which recommendations rest on evidence whose source was corrected or withdrawn, before or after the decision?
+PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?recommendation ?estimate ?notice_type ?decision_date ?notice_date ?timing WHERE {
+  ?recommendation a rheo:0000083 ; rheo:1000061 ?result ; rheop:observationDate ?decision_date .
+  ?result rheo:1000019 ?run . ?run rheo:1000018 ?a . ?a rheo:1000010 ?estimate .
+  ?estimate rheo:1000026* ?basis . ?basis rheo:1000025 ?used_doc .
+  { ?notice rheo:1000008 ?source . BIND("correction" AS ?notice_type) } UNION { ?notice rheo:1000009 ?source . BIND("retraction" AS ?notice_type) }
+  ?notice dcterms:issued ?notice_date .
+  FILTER (?source = ?used_doc || EXISTS { ?used_doc rheo:1000007 ?inv . ?source rheo:1000007 ?inv })
+  BIND (IF(STR(?notice_date) > STR(?decision_date), "after the decision", "before the decision") AS ?timing)
+}
+ORDER BY ?estimate
