@@ -15,7 +15,7 @@
    "check": "OWL reasoning",
    "expected": "isjoint",
    "caught": true,
-   "message": "Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/U017"
+   "message": "Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/U017"
   },
   {
    "id": "E01",
@@ -223,7 +223,7 @@
    "check": "OWL reasoning",
    "expected": "isjoint",
    "caught": true,
-   "message": "Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/AS001"
+   "message": "Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/AS001"
   },
   {
    "id": "E18",

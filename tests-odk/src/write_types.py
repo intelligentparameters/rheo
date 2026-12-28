@@ -13,19 +13,23 @@ Each record has the fields of the brief's template: type name, class IRI, defini
 path (showing any intermediate step from a reused ontology), relationships, linked HEO concepts with their /concept/ URLs,
 an example instance, source, version and review status, and the proposed page address /types/<slug of the label>.
 Pages carry <meta name="robots" content="noindex">; nothing is blocked in robots.txt, so crawlers can read that instruction.
-Run after build_rheo.py and the example writers: python src/write_types.py [path to heo-1.1.0.ttl]"""
+Run after a release build: python src/write_types.py [folder of the website's catalog export]"""
 import csv, glob, html, json, os, re, sys
 from rdflib import Graph, Namespace, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, OWL, XSD
 
 HERE = os.path.dirname(os.path.abspath(__file__)); PKG = os.path.dirname(HERE)
-R = Namespace("https://healtheconomics.wiki/ontologies/rheo/RHEO_"); OBO = Namespace("http://purl.obolibrary.org/obo/")
+R = Namespace("http://purl.obolibrary.org/obo/RHEO_"); OBO = Namespace("http://purl.obolibrary.org/obo/")
 CONCEPT = "https://healtheconomics.wiki/concept/"; SITE = "https://healtheconomics.wiki"
-MODULES = {URIRef("https://healtheconomics.wiki/ontologies/rheo"): "core", URIRef("https://healtheconomics.wiki/ontologies/rheo/rni"): "RNI module",
-           URIRef("https://healtheconomics.wiki/ontologies/rheo/uncertainty"): "uncertainty module"}
+ROOT = os.path.dirname(PKG)   # the repository root, where the release files are
+# Every term is defined by rheo.owl, and the release merges the uncertainty component into it, so the terms of the two modules
+# are told apart by the source file that defines them. A module file also repeats the annotations of a few core terms it uses.
+def source_text(name): return open(os.path.join(ROOT, "src", "ontology", name), encoding="utf-8").read()
+def defined_in(name): return {R[i] for i in re.findall(r"^AnnotationAssertion\(rdfs:isDefinedBy obo:RHEO_(\d{7}) ", source_text(name), re.M)}
+CORE_TERMS, RNI_TERMS = defined_in("rheo-edit.owl"), defined_in("rheo-rni-edit.owl")
+def module(c): return "core" if c in CORE_TERMS else "RNI module" if c in RNI_TERMS else "uncertainty module"
 SOURCES = {"BFO": "BFO 2020", "IAO": "IAO", "COB": "COB", "OBI": "OBI", "STATO": "STATO", "OGMS": "OGMS", "OMRSE": "OMRSE", "NCBITaxon": "NCBI Taxonomy", "VO": "VO"}
 VERSION = "0.5.1"
-PURL_T = "http://purl.obolibrary.org/obo/RHEO_"   # audit round 2, E5: published records use OBO PURLs
 FORMER = {r["rheo_id"][5:]: r["former_iri"] for r in csv.DictReader(open(os.path.join(os.path.dirname(PKG), "iri-map.tsv"), encoding="utf-8"), delimiter="\t")}
 PRODUCT_PURL = {"core": "http://purl.obolibrary.org/obo/rheo.owl", "uncertainty module": "http://purl.obolibrary.org/obo/rheo.owl",
                 "RNI module": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"}
@@ -33,11 +37,9 @@ REVIEW = ("Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2
 
 def load(*files):
     g = Graph()
-    for f in files: g.parse(os.path.join(PKG, f), format="turtle")
+    for f in files: g.parse(os.path.join(PKG, f), format="xml" if f.endswith(".owl") else "turtle")
     return g
-IMPORTS = Graph()
-for _f in sorted(glob.glob(os.path.join(PKG, "imports", "*_import.owl"))): IMPORTS.parse(_f, format="xml")
-ont = (load("rheo.ttl") + IMPORTS) + load("rheo-rni.ttl") + load("rheo-uncertainty.ttl")
+ont = load("../rheo.owl", "../rheo-rni.owl")   # the release files; rheo.owl holds the import modules and the uncertainty component
 EXAMPLES = ["examples/rheo-example-u017.ttl", "examples/rheo-example-uncertainty.ttl"] + sorted(
     os.path.relpath(f, PKG) for f in glob.glob(os.path.join(PKG, "examples", "scenarios", "*.ttl"))) + ["examples/rheo-example-edge-cases-valid.ttl"]
 data = load(*EXAMPLES)
@@ -75,8 +77,11 @@ def source(u):
     return SOURCES.get(u[len(str(OBO)):].split("_")[0], "external") if u.startswith(str(OBO)) else "external"
 def slug(label): return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 def sentence(label): return label[:1].upper() + label[1:]
+# the release also states parents that the reasoner inferred; the records show the parent stated in the source files
+STATED = {(OBO[a], OBO[b]) for name in ("rheo-edit.owl", "components/rheo-uncertainty.owl", "rheo-rni-edit.owl")
+          for a, b in re.findall(r"^SubClassOf\(obo:(\w+) obo:(\w+)\)", source_text(name), re.M)}
 def parent(c):
-    ps = sorted((p for p in ont.objects(c, RDFS.subClassOf) if isinstance(p, URIRef)), key=lambda x: (not str(x).startswith(str(R)), str(x)))
+    ps = sorted((p for p in ont.objects(c, RDFS.subClassOf) if isinstance(p, URIRef)), key=lambda x: ((c, x) not in STATED, not str(x).startswith(str(R)), str(x)))
     return ps[0] if ps else None
 def path(c):
     out, seen = [], set()
@@ -90,12 +95,12 @@ def in_union(node, c):
 
 # ------------------------------------------------------------------ mappings (concept to type), from the SSSOM file
 maps = {}
-with open(os.path.join(PKG, "rheo-heo.sssom.tsv"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "mappings", "rheo-heo.sssom.tsv"), encoding="utf-8") as f:
     rows = list(csv.reader((l for l in f if not l.startswith("#")), delimiter="\t"))
 head = rows[0]
 for r in rows[1:]:
     d = dict(zip(head, r))
-    if d["subject_id"].startswith("rheo:") and d["object_id"].startswith("hewc:"):
+    if d["subject_id"].startswith("RHEO:") and d["object_id"].startswith("hewc:"):
         maps.setdefault(R[d["subject_id"][5:]], []).append({"concept_slug": d["object_id"][5:], "concept_url": CONCEPT + d["object_id"][5:],
                                                              "match": d["predicate_id"], "justification": d["comment"]})
 # the live HEO concepts: the website's catalog export (concepts and dictionary), status PUBLISHED
@@ -146,7 +151,7 @@ def kinds_of(values):
 PREFER = {R["0000057"]: URIRef("https://healtheconomics.wiki/ontologies/rheo/example/RUP03_bed")}
 types = []
 classes = sorted({c for c in ont.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and str(c).startswith(str(R))
-                  and (c, OWL.deprecated, Literal(True)) not in ont and ont.value(c, RDFS.isDefinedBy) in MODULES}, key=str)
+                  and (c, OWL.deprecated, Literal(True)) not in ont}, key=str)
 for c in classes:
     label = lab(c); p = parent(c); chain = path(c)
     anc = path(c); anc_set = set(anc)
@@ -218,7 +223,7 @@ for c in classes:
     top = next((x for x in chain if x in (OBO.BFO_0000002, OBO.BFO_0000003)), None)
     types.append({
         "type_name": sentence(label), "label": label, "alternative_labels": sorted(str(a) for a in ont.objects(c, OBO.IAO_0000118)),
-        "class_iri": str(c), "curie": curie(c), "module": MODULES[ont.value(c, RDFS.isDefinedBy)],
+        "class_iri": str(c), "curie": curie(c), "module": module(c),
         "definition": str(ont.value(c, OBO.IAO_0000115)),
         "immediate_parent": {"label": lab(p), "iri": str(p), "source": source(p)} if p is not None else None,
         "bfo_classification": {"bfo_class": {"label": lab(bfo), "iri": str(bfo), "curie": curie(bfo)},
@@ -233,7 +238,7 @@ for c in classes:
         "editor_notes": [str(n) for n in ont.objects(c, OBO.IAO_0000116)],
         "page_path": "/types/" + slug(label), "page_url": SITE + "/types/" + slug(label), "robots": "noindex",
         "former_iri": FORMER.get(str(c)[len(str(R)):], ""),
-        "machine_readable": {"class_iri": str(c), "ontology_file": PRODUCT_PURL[MODULES[ont.value(c, RDFS.isDefinedBy)]]}})
+        "machine_readable": {"class_iri": str(c), "ontology_file": PRODUCT_PURL[module(c)]}})
 
 # ------------------------------------------------------------------ audit: no type uses a concept URI; definitions and parents
 audit = {"types": len(types),
@@ -254,11 +259,6 @@ audit = {"types": len(types),
          "types_without_bfo_classification": [t["curie"] for t in types if not t["bfo_classification"] or not t["bfo_classification"]["top_category"]],
          "exact_matches": [t["curie"] for t in types for m in t["linked_heo_concepts"] if m["match"] == "skos:exactMatch"]}
 audit["reused_external_classes_in_paths"] = [{"curie": a, "label": b} for a, b in audit["reused_external_classes_in_paths"]]
-def purl(x):
-    if isinstance(x, dict): return {k: (v if k == "former_iri" else purl(v)) for k, v in x.items()}
-    if isinstance(x, list): return [purl(v) for v in x]
-    return x.replace(str(R), PURL_T) if isinstance(x, str) else x
-types = purl(types); audit = purl(audit)
 os.makedirs(os.path.join(PKG, "types"), exist_ok=True)
 json.dump({"title": "RHEO type definitions", "version": VERSION,
            "policy": "HEO identifies concepts (SKOS). RHEO defines types classified within BFO. A concept and its type have different identities, "
@@ -309,7 +309,7 @@ def page(t):
 <p class="muted">A RHEO type. Its concept page explains the idea; this page defines the type and where it sits in BFO.</p>
 <div class="card"><h2>URI</h2><p><code>{e(t['class_iri'])}</code></p><p class="muted">The class IRI is the identifier. This page, at {e(t['page_path'])}, describes the class and is not the class.</p></div>
 <div class="card"><h2>Definition</h2><p>{e(t['definition'])}</p></div>
-<div class="card"><h2>Parent and BFO classification</h2><p>Immediate parent: {e(t['immediate_parent']['label'])} <span class="muted">({e(curie(URIRef(t['immediate_parent']['iri'].replace(PURL_T, str(R)))))})</span></p>
+<div class="card"><h2>Parent and BFO classification</h2><p>Immediate parent: {e(t['immediate_parent']['label'])} <span class="muted">({e(curie(URIRef(t['immediate_parent']['iri'])))})</span></p>
 <p>BFO classification: {e(t['bfo_classification']['bfo_class']['label'])} <span class="muted">({e(t['bfo_classification']['bfo_class']['curie'])})</span>, under {e(t['bfo_classification']['top_category']['label'])} <span class="muted">({e(t['bfo_classification']['top_category']['curie'])})</span>.</p>
 <ol class="path">{path_items}</ol></div>
 <div class="card"><h2>Relationships</h2><table>{rels}</table></div>

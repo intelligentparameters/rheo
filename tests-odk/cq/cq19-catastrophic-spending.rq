@@ -1,5 +1,5 @@
 # CQ19: Which households spent more than 10% of their consumption on health out of pocket in the same period and currency, how many people live in them, and how much is that in international (PPP) dollars?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

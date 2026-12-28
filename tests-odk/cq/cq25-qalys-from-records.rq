@@ -1,5 +1,5 @@
 # CQ25: For each undiscounted QALY record, how many QALYs do the person's utility measurements over the record's period give, and does it match?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

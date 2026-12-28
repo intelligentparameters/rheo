@@ -10,7 +10,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 # Record rules of the RNI module (adopted reading for version 0.3.0, kept apart from the core). Since the audit round 2 fix this file in profile/ is the
-# master. Use with rheo-shapes.ttl and with rheo.ttl and rheo-rni.ttl loaded
+# master. Use with rheo-profile.ttl and with rheo.owl and rheo-rni.owl loaded
 # (run_demo.py does this). The RNI computation is the same text as cq/rni-rules.rq.
 <http://purl.obolibrary.org/obo/rheo/profile/rheo-rni-profile.ttl> a owl:Ontology ;
     owl:versionIRI <http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/profile/rheo-rni-profile.ttl> ;

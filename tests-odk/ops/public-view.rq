@@ -9,7 +9,7 @@
 # text and as structured values) and correlations involving it (the value of a coefficient or covariance part); model results are withheld when any assignment of their run rests
 # on such a record, with or without a currency. run_demo.py tests this on planted records without reusing this logic.
 # A limit remains: a confidential value can sometimes be worked out from published results and other published inputs.
-PREFIX rheo:  <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo:  <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
 PREFIX obo:   <http://purl.obolibrary.org/obo/>
 

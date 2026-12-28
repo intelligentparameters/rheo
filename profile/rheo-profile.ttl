@@ -14,11 +14,11 @@
 #
 # 0.3.0: the rules are published and versioned with the ontology (version IRI below). OWL's open-world semantics do not treat
 # missing information as an error, so requirements such as "exactly one basis", "units present" or "analysis stated" live
-# here, not in the ontology. The RNI rules are in rheo-rni-shapes.ttl (RNI module, kept apart from the core) and the uncertainty rules in
-# rheo-uncertainty-shapes.ttl; this file does not depend on either.
+# here, not in the ontology. The RNI rules are in rheo-rni-profile.ttl (RNI module, kept apart from the core) and the uncertainty rules in
+# rheo-uncertainty-profile.ttl; this file does not depend on either.
 #
 # Validate WITHOUT inference, with the ontology added to the data graph (run_demo.py does this with
-# pyshacl inference="none" and ont_graph=rheo.ttl). The ontology's rdfs:subClassOf triples let targets and sh:class
+# pyshacl inference="none" and ont_graph=rheo.owl). The ontology's rdfs:subClassOf triples let targets and sh:class
 # follow the class hierarchy, while rdfs:range is NOT used to type values, so sh:class checks have force:
 # a population pointing at a document is rejected.
 

@@ -63,7 +63,7 @@ RHEO is built with the Ontology Development Kit (ODK).
 3. From `src/ontology`, run `sh run.sh make test` and fix any failure.
 4. Commit, push and open a pull request that refers to the issue.
 
-Both curators, Darrin Baines and Michelle Ashley, read every change before it is merged. Changes to the meaning of a term, such as a new definition, a new parent or a new label, are decided by the curators. Releases are made by the curators with `sh run.sh make prepare_release`. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md), and the OBO Academy guides on [term requests](https://oboacademy.github.io/obook/howto/term-request/) and [pull requests](https://oboacademy.github.io/obook/howto/github-create-pull-request/) are a good general introduction.
+Both curators, Darrin Baines and Michelle Ashley, read every change before it is merged. Changes to the meaning of a term, such as a new definition, a new parent or a new label, are decided by the curators. Releases are made by the curators with `sh run.sh make prepare_release` and checked with `sh run.sh make release_checks`. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md), and the OBO Academy guides on [term requests](https://oboacademy.github.io/obook/howto/term-request/) and [pull requests](https://oboacademy.github.io/obook/howto/github-create-pull-request/) are a good general introduction.
 
 ## How definitions were drafted
 

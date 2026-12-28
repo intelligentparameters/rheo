@@ -1,7 +1,7 @@
 # CQ1 (from the briefing): Which model versions use an estimate from a source that was later corrected or withdrawn?
 # Follows derivation chains and other reports of the same investigation; compares the notice date with the version's
 # release date; 'check' means a person must look, because the corrected part may or may not be the part used.
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>

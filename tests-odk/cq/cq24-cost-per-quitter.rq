@@ -1,5 +1,5 @@
 # CQ24: Among the clients of a stop smoking service, how many quit at four weeks, what did the service cost from the public sector perspective, and what was the gross cost per quitter?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

@@ -1,5 +1,5 @@
 # CQ40: Two registry patients stayed in stable disease through 2024. Both transitions are replacements (state persistence); for which is the state maintenance resource use recorded, so that it is also an actively reproduced replacement? (RNI module)
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

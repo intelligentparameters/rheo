@@ -28,7 +28,7 @@ from rdflib import Graph, Namespace, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, XSD
 
 HERE = os.path.dirname(os.path.abspath(__file__)); PKG = os.path.dirname(HERE)
-R = Namespace("https://healtheconomics.wiki/ontologies/rheo/RHEO_"); EX = Namespace("https://healtheconomics.wiki/ontologies/rheo/example/")
+R = Namespace("http://purl.obolibrary.org/obo/RHEO_"); EX = Namespace("https://healtheconomics.wiki/ontologies/rheo/example/")
 PR = Namespace("http://purl.obolibrary.org/obo/rheo/profile#")   # application profile (audit round 2 fix, F5)
 OBOX = Namespace("http://purl.obolibrary.org/obo/")
 def num(g, x):

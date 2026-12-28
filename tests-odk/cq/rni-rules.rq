@@ -12,7 +12,7 @@
 #   unclassified the later state is new to the classification and no possibility change is recorded; or it is listed but
 #                its recorded opening is dated after the later observation; or a knowledge change record says the later
 #                observation records what was learnt (rheop:rniExclusionReason gives the reason)
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>

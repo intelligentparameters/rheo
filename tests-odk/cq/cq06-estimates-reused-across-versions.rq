@@ -1,5 +1,5 @@
 # CQ6: Which estimates are used by more than one model version?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

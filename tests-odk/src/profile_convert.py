@@ -13,7 +13,8 @@ rank STATO_0000201); a covariance part is typed STATO_0000301.
 
 The Turtle conversion works on the text, so that comments survive. graph_convert() is the same conversion on an rdflib
 graph and is used to check the text conversion: for every converted file the two results must be isomorphic.
-Run: python -I profile_convert.py <tests-odk folder>. The data files keep the test harness IRIs (healtheconomics.wiki)."""
+Run: python -I profile_convert.py <tests-odk folder>. The terms are matched by their OBO PURLs; records
+that still use the former IRIs (https://healtheconomics.wiki/ontologies/rheo/RHEO_) need those replaced first."""
 import csv, glob, os, re, sys
 from rdflib import Graph, URIRef, Literal, BNode
 from rdflib.namespace import RDF, XSD
@@ -24,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 CW_FILE = os.path.join(ROOT, "profile", "crosswalk-0.5.1.tsv")
 OBO = "http://purl.obolibrary.org/obo/"
 PROF = "http://purl.obolibrary.org/obo/rheo/profile#"
-HARNESS = "https://healtheconomics.wiki/ontologies/rheo/RHEO_"
+RHEO = "http://purl.obolibrary.org/obo/RHEO_"
 DCT_ISSUED = "http://purl.org/dc/terms/issued"
 KIND_CLASS = {"pearson": OBO + "STATO_0000280", "spearman rank": OBO + "STATO_0000201", "covariance": OBO + "STATO_0000301"}
 STATO_OF = {"2000010": OBO + "STATO_0000562", "2000082": OBO + "STATO_0000142", "2000084": OBO + "STATO_0000301"}
@@ -64,14 +65,14 @@ def graph_convert(g):
     kinds = {}
     for s, p, o in g:
         sp = str(p)
-        if sp.startswith(HARNESS) and sp[len(HARNESS):] in CW and CW[sp[len(HARNESS):]]["kind"] != "datatype":
+        if sp.startswith(RHEO) and sp[len(RHEO):] in CW and CW[sp[len(RHEO):]]["kind"] != "datatype":
             continue
         out.add((s, p, o))
     for s, p, o in g:
         sp = str(p)
-        if not sp.startswith(HARNESS):
+        if not sp.startswith(RHEO):
             continue
-        num = sp[len(HARNESS):]
+        num = sp[len(RHEO):]
         if num not in CW:
             continue
         k = CW[num]["kind"]
@@ -90,14 +91,14 @@ def graph_convert(g):
             part, b = BNode(), BNode()
             out.add((s, URIRef(OBO + "BFO_0000051"), part)); out.add((part, RDF.type, URIRef(STATO_OF[num])))
             if num == "2000082":
-                kind = g.value(s, URIRef(HARNESS + "2000083"))
+                kind = g.value(s, URIRef(RHEO + "2000083"))
                 if kind is not None and str(kind).lower() in KIND_CLASS and str(kind).lower() != "covariance":
                     out.add((part, RDF.type, URIRef(KIND_CLASS[str(kind).lower()])))
             out.add((part, URIRef(OBO + "OBI_0001938"), b)); out.add((b, RDF.type, URIRef(OBO + "OBI_0001931"))); out.add((b, URIRef(OBO + "OBI_0001937"), o))
         elif k == "stato-type":
             if num == "2000083":
                 # merged into the coefficient part; a kind without a coefficient becomes a typed part of its own
-                if g.value(s, URIRef(HARNESS + "2000082")) is None and str(o).lower() != "covariance" or (str(o).lower() == "covariance" and g.value(s, URIRef(HARNESS + "2000084")) is None):
+                if g.value(s, URIRef(RHEO + "2000082")) is None and str(o).lower() != "covariance" or (str(o).lower() == "covariance" and g.value(s, URIRef(RHEO + "2000084")) is None):
                     part = BNode()
                     out.add((s, URIRef(OBO + "BFO_0000051"), part))
                     out.add((part, RDF.type, URIRef(KIND_CLASS.get(str(o).lower(), OBO + "STATO_0000142"))))

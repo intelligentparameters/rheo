@@ -46,7 +46,7 @@ Clean records first: 0 violations, contradictions or unclassified transitions (t
 | # | Error planted | What was changed | Expected check | Caught | Message |
 |---|---|---|---|---|---|
 | E01 | Two bases on one assignment | A012 also adopts assumption AS002 besides selecting U017. | record rules | yes | An assignment must select exactly one estimate or adopt exactly one assumption, not both and not neither. |
-| E01 | Two bases on one assignment | A012 also adopts assumption AS002 besides selecting U017. | OWL reasoning | yes | Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologie |
+| E01 | Two bases on one assignment | A012 also adopts assumption AS002 besides selecting U017. | OWL reasoning | yes | Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/U017 |
 | E02 | Model version of an assignment does not match the run | Run RUN002 (version 2.0) also uses A021, which belongs to version 3.0. | record rules | yes | A model run used an assignment that belongs to a different model version. |
 | E03 | Missing units | The unit of U017 is deleted. | record rules | yes | Missing measurement context: an estimate needs its unit or scale. |
 | E03 | Missing units | The unit of U017 is deleted. | record rules | yes | Missing measurement context: the estimate or assumption this assignment uses has no unit or scale. |
@@ -68,7 +68,7 @@ Clean records first: 0 violations, contradictions or unclassified transitions (t
 | E15 | A date that does not exist | The release date of version 2.0 becomes 30 February 2026. | record rules | yes | Not a valid date: 2026-02-30. A profile date field needs an xsd:date YYYY-MM-DD naming a day that exists; dcterms:issued may also be a typed year and month (xsd:gYearMonth, YYYY-MM) or year (xsd:gYear |
 | E16 | Correlation outside its range | The imposed correlation between the two utilities becomes 1.4. | uncertainty module rules | yes | A correlation coefficient lies between -1 and 1. |
 | E17 | An assumption used as an estimate | A017 'selects' assumption AS001 as if it were an estimate, instead of adopting it. | record rules | yes | 'Selects estimate' must point to an estimate. |
-| E17 | An assumption used as an estimate | A017 'selects' assumption AS001 as if it were an estimate, instead of adopting it. | OWL reasoning | yes | Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologie |
+| E17 | An assumption used as an estimate | A017 'selects' assumption AS001 as if it were an estimate, instead of adopting it. | OWL reasoning | yes | Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healtheconomics.wiki/ontologies/rheo/example/AS001 |
 | E18 | A transition out of an absorbing state | K07, recorded dead in January 2026, is recorded in stable disease in June 2026. | record rules | yes | A transition cannot leave a state that the transition specification for this classification scheme version treats as absorbing (such as dead). |
 
 Other findings reported for the same planted errors (secondary effects of the same change):
@@ -80,4 +80,4 @@ Other findings reported for the same planted errors (secondary effects of the sa
 
 What the reasoner can and cannot do here: OWL 2 RL finds E01 and E17 because estimates and assumptions are disjoint and an assignment has at most one basis. Under open-world semantics a missing unit, analysis or reviewer is not a contradiction, and two estimates as two bases would be read as the same thing, so those errors are caught by the record rules, not by reasoning.
 
-OVERALL: EVERY PLANTED ERROR CAUGHT (303 s)
+OVERALL: EVERY PLANTED ERROR CAUGHT (420 s)

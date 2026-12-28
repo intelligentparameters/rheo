@@ -1,5 +1,5 @@
 # CQ27: What did the programme cost the Ministry of Health per DALY averted, in US dollars at the market exchange rate (financial cost; comparison districts as the counterfactual, unadjusted)?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

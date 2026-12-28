@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- For the checks of the released files (release_checks in rheo.Makefile). rheo-rni.owl imports rheo.owl by its version
+     IRI; this maps that IRI to the released rheo.owl at the repository root. Change the date with the release date. -->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <uri name="http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/rheo.owl" uri="../../rheo.owl" />
+</catalog>

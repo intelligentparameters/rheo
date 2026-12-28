@@ -184,3 +184,40 @@ endif # IMP=true
 ## OMO_0003000 SubAnnotationPropertyOf oboInOwl:SynonymTypeProperty is kept in rheo-synonymtype-declaration.ofn and
 ## merged into both (see the two rules above), as the datatype definitions are merged into the base.
 ## ----------------------------------------------------------------------------------------------------------------
+
+## ----------------------------------------------------------------------------------------------------------------
+## Checks of the released files at the repository root (issue 2), run by .github/workflows/release-checks.yml.
+## `make test` checks the edit file, with ELK, and its ROBOT report only counts RHEO's own terms. These targets read the
+## files that users download. rheo-rni.owl is read with rheo.owl, which it imports (catalog-release.xml).
+## - reason_release    HermiT on rheo.owl and on rheo-rni.owl with rheo.owl
+## - report_release    ROBOT report on the same two, with no --base-iri, so an error on an imported term fails as well.
+##                     The import modules are pinned and merged into rheo.owl, so users receive those errors as ours.
+## - mappings_release  validate_mappings, and the released copies in mappings/ are the ones that were validated. sssom
+##                     leaves out a row it cannot read and still ends with success, so that message fails here too.
+## ----------------------------------------------------------------------------------------------------------------
+RELEASE_ROBOT = $(ROBOT_ENV) robot --catalog catalog-release.xml
+
+.PHONY: release_checks
+release_checks: reason_release report_release mappings_release
+
+.PHONY: reason_release
+reason_release: | $(TMPDIR)
+	$(RELEASE_ROBOT) reason --input $(RELEASEDIR)/rheo.owl --reasoner HermiT --equivalent-classes-allowed asserted-only \
+		--output $(TMPDIR)/rheo-hermit.owl
+	$(RELEASE_ROBOT) reason --input $(RELEASEDIR)/rheo-rni.owl --reasoner HermiT --equivalent-classes-allowed asserted-only \
+		--output $(TMPDIR)/rheo-rni-hermit.owl
+
+.PHONY: report_release
+report_release: | $(REPORTDIR)
+	$(RELEASE_ROBOT) report --input $(RELEASEDIR)/rheo.owl $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
+		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-release-report.tsv
+	$(RELEASE_ROBOT) merge --input $(RELEASEDIR)/rheo-rni.owl \
+		report $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
+		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-rni-release-report.tsv
+
+.PHONY: mappings_release
+mappings_release: | $(TMPDIR)
+	@$(MAKE) validate_mappings > $(TMPDIR)/mappings-release.log 2>&1; rc=$$?; cat $(TMPDIR)/mappings-release.log; exit $$rc
+	@if grep -E "not well-formed|: E[0-9]+: |No attr for" $(TMPDIR)/mappings-release.log > /dev/null; then \
+		echo "ERROR: a mapping row or column could not be read, see above"; exit 1; fi
+	$(foreach n,$(MAPPINGS),cmp $(MAPPINGDIR)/$(n).sssom.tsv $(RELEASEDIR)/mappings/$(n).sssom.tsv &&) true

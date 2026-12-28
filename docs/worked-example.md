@@ -4,7 +4,7 @@ This page follows one chain through the RHEO example data, from a source documen
 
 **The data are fictional.** The disease (Merrow's disease), the medicine (zelvatrine), the studies and every number are invented to show how RHEO is used. They describe no real product, study or decision. The records come from `tests-odk/examples/rheo-example-u017.ttl`, and the page is written from that file and the 0.5.1 release of `rheo.owl` by a script, so no value was typed by hand.
 
-The example file uses the test harness IRIs of the form https://healtheconomics.wiki/ontologies/rheo/RHEO_nnnnnnn. On this page each term is given by its OBO PURL, which has the same number. Fields such as price year, source location and estimation method are fields of the RHEO application profile (`rheop:`), not RHEO terms.
+The example file and this page name each term by its OBO PURL. The records themselves have example addresses of the form https://healtheconomics.wiki/ontologies/rheo/example/. Fields such as price year, source location and estimation method are fields of the RHEO application profile (`rheop:`), not RHEO terms.
 
 This example starts at a published cost schedule. It has no resource use records (RHEO:0000071); the scenario files in `tests-odk/examples/scenarios/`, such as `s02-hospital-episode.ttl` and `s08-cohort-to-model.ttl`, show them.
 

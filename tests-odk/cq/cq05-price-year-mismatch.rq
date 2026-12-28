@@ -1,5 +1,5 @@
 # CQ5: Which cost estimates are in a different price year from the model version that uses them, or used by a version with no price year?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>

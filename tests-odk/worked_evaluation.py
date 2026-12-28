@@ -9,26 +9,26 @@ recorded for them. Part 2 plants errors one at a time in a copy of the records, 
 rules, the RNI and uncertainty module rules, OWL 2 RL reasoning and the RNI rule) and reports which check catches each
 error. Each error runs in its own process. Writes worked-evaluation-report.md and worked-evaluation.json (read by
 run_demo.py) and exits with code 1 if an error is missed or the clean records are rejected."""
-import glob, json, os, sys, time
+import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from rdflib import Graph, Namespace, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, XSD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = Namespace("https://healtheconomics.wiki/ontologies/rheo/RHEO_")
+R = Namespace("http://purl.obolibrary.org/obo/RHEO_")
 P = Namespace("http://purl.obolibrary.org/obo/rheo/profile#")   # application profile (audit round 2 fix, F5)
 OBO_ = Namespace("http://purl.obolibrary.org/obo/")
 DCT = Namespace("http://purl.org/dc/terms/")
 EX = Namespace("https://healtheconomics.wiki/ontologies/rheo/example/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
-ONT = ["rheo.ttl", "rheo-rni.ttl", "rheo-uncertainty.ttl"]
-SHAPES = ["rheo-shapes.ttl", "rheo-rni-shapes.ttl", "rheo-uncertainty-shapes.ttl"]
+ONT = ["../rheo.owl", "../rheo-rni.owl"]   # the release files; rheo.owl holds the import modules and the uncertainty component
+SHAPES = ["../profile/rheo-profile.ttl", "../profile/rheo-rni-profile.ttl", "../profile/rheo-uncertainty-profile.ttl"]
 DATA = ["examples/rheo-example-u017.ttl", "examples/rheo-example-uncertainty.ttl", "examples/scenarios/shared.ttl",
         "examples/scenarios/s01-appraisal-and-decision.ttl", "examples/scenarios/s06-vaccination.ttl", "examples/scenarios/s08-cohort-to-model.ttl"]
 
 def load(files):
     g = Graph()
-    for f in files: g.parse(os.path.join(HERE, f), format="turtle")
+    for f in files: g.parse(os.path.join(HERE, f), format="xml" if f.endswith(".owl") else "turtle")
     return g
 def short(v): return "" if v is None else str(v).rsplit("/", 1)[-1].replace("RHEO_", "")
 
@@ -88,7 +88,6 @@ def run_checks(err_id):
     """Runs every check on the records with one planted error (or none, for 'CLEAN'). Returns the findings."""
     import pyshacl, owlrl
     ont, data = load(ONT), load(DATA)
-    for _f in sorted(glob.glob(os.path.join(HERE, "imports", "*_import.owl"))): ont.parse(_f, format="xml")
     shapes = {"record rules": load(SHAPES[:1]), "RNI module rules": load(SHAPES[1:2]), "uncertainty module rules": load(SHAPES[2:])}
     spec = next((e for e in ERRORS if e[0] == err_id), None)
     if spec: spec[3](data)
@@ -121,7 +120,6 @@ def run_checks(err_id):
 # ------------------------------------------------------------------ part 1: the trace
 def trace(lines):
     g = load(ONT + DATA)
-    for _f in sorted(glob.glob(os.path.join(HERE, "imports", "*_import.owl"))): g.parse(_f, format="xml")
     lab = lambda u: str(g.value(u, RDFS.label) or short(u))
     PF = {"2000002": P.unitLabel, "2000003": P.currencyCode, "2000004": P.priceYear, "2000020": P.analysisLabel, "2000018": DCT.issued,
           "2000006": P.timeInterval, "2000016": P.rationale, "2000008": P.sourceLocation, "2000019": DCT.issued, "2000037": P.recordStatus,

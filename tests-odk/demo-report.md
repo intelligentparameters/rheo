@@ -9,33 +9,33 @@ All example data is fictional.
 - [PASS] No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)
 
 ## 1b. Modules (the core does not depend on them)
-- [PASS] The core ontology mentions none of the 15 module terms
+- [PASS] The core (rheo-edit.owl) mentions none of the 15 module terms, and rheo.owl none of the 5 RNI terms
 - [PASS] The core record rules mention no module term, apart from the two uncertainty relations that the distribution rule accepts in place of the parameter text (adapted after curator decision 4, F5): allowed in the distribution rule only: 1000111, 1000114
 - [PASS] ODK layout since audit round 2 (F15): the edit file imports the uncertainty component and no RNI file, the RNI product imports the main release by its 2026-11-21 version IRI, and the uncertainty component imports no RHEO file
 - [PASS] No literal in the ontology files uses xsd:date, which is outside the OWL 2 datatype map
 - [PASS] The RNI module is labelled as the reading adopted for this version, kept apart from the core
-- [PASS] Core alone (no modules): reasoning over the examples finds no contradiction
-- [PASS] Core alone (no modules): the core record rules accept the worked example and every scenario
+- [PASS] rheo.owl alone (without the RNI product): reasoning over the examples finds no contradiction
+- [PASS] rheo.owl alone (without the RNI product): the core record rules accept the worked example and every scenario
 
 ## 2. Meaning (OWL 2 RL reasoning)
 - [PASS] Ontology with both modules, worked example, uncertainty example, 23 scenarios and edge cases: no contradictions
-- [PASS] Planted contradiction detected: an assumption used as an estimate: Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common...
-- [PASS] Planted contradiction detected: two versions each the previous version of the other: Erroneous usage of asymmetric property https://healtheconomics.wiki/ontologies/rheo/RHEO_1000015 on https://healtheconomics.wiki/ontologies/rheo/examp...
-- [PASS] Planted contradiction detected: one assignment with an estimate and an assumption as its two bases (at most one basis): Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 have a common...
+- [PASS] Planted contradiction detected: an assumption used as an estimate: Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healthec...
+- [PASS] Planted contradiction detected: two versions each the previous version of the other: Erroneous usage of asymmetric property http://purl.obolibrary.org/obo/RHEO_1000015 on https://healtheconomics.wiki/ontologies/rheo/example/V001 and ht...
+- [PASS] Planted contradiction detected: one assignment with an estimate and an assumption as its two bases (at most one basis): Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healthec...
 
 ## 3. Records (SHACL: core rules and module rules)
 - [PASS] Worked example, uncertainty example and 23 scenarios pass every record rule
   - warning on S_CLAXTON2015: No publication date recorded.
-  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
-  - warning on REC2: The recommendation does not name the model results it relied on.
-  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
+  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on PR_BG: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
   - warning on EST_KPROD: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
+  - warning on REC2: The recommendation does not name the model results it relied on.
   - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
+  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
+  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
 - [PASS] 35 legitimate edge cases pass
 - [PASS] BAD01 rejected: Missing context: this estimate must say which population it applies to.
 - [PASS] BAD02 rejected: A utility cannot exceed 1 (full health). Negative values (worse than dead) are allowed.
@@ -84,7 +84,7 @@ All example data is fictional.
 - [PASS] BAD55b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56 rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
-- [PASS] BAD57 rejected: 'Counts flow to' is for counts only: record where a patient movement ends with has end location (RO_0002232).
+- [PASS] BAD57 rejected: 'Counts flow from' is for counts only: record where a patient movement starts with has start location (RO_0002231).
 - [PASS] BAD60 rejected: An assignment must state the analysis it belongs to (for example, base case); a missing label is not read as the base case.
 - [PASS] BAD61 rejected: Incomplete justification: a placeholder such as TBC, n/a or an empty text is not a reason.
 - [PASS] BAD62 rejected: Incomplete justification: the assignment says its basis is unchanged, but the previous model version assigned this parameter a different estimate or assumption.
@@ -145,7 +145,7 @@ All example data is fictional.
 ## 4. RNI classification (RNI module: Replacement, Novation, Innovation)
 - [PASS] Every one of 47 transitions gets exactly one result: replacement, novation, innovation or unclassified
   - replacement 29 (of which actively reproduced 1), novation 15, innovation 3, unclassified 0
-- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_TRT_K04_1, TR_C05_2, TR_C02_2
+- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_C05_2, TR_TRT_K04_1, TR_C02_2
 - [PASS] Reasoning over the classified transitions finds no contradiction
 - [PASS] The record rules accept the classified transitions (the rule and the RNI module's record rules agree)
 - [PASS] Edge cases: back over several versions and merged states (OK25 to OK27, OK29); a new category with no new possibility is left unclassified (OK30); a change in knowledge is left unclassified (OK31); a state already listed but opened between the observations is an innovation (OK32); a refinement of dead is not a move out of it (OK37); a local opening counts only in its area (OK38, OK39); maintenance whose period overlaps the interval counts (OK40): {'OK25': ['0000068'], 'OK26': ['0000068'], 'OK27': ['0000069'], 'OK29': ['0000068'], 'OK30': ['0000131'], 'OK31': ['0000131'], 'OK32': ['0000070'], 'OK37': ['0000068'], 'OK38': ['0000070'], 'OK39': ['0000131'], 'OK40': ['0000068', '0000133']}
@@ -306,7 +306,7 @@ Expected years in stable disease, standard care (R201) rests on PR010, calculate
 ## 10. Worked evaluation (worked_evaluation.py)
 - [PASS] The clean records pass every check (record rules, module rules, OWL 2 RL, RNI rule): []
 - [PASS] E01 Two bases on one assignment: caught by record rules: An assignment must select exactly one estimate or adopt exactly one assumption, not both and not neither.
-- [PASS] E01 Two bases on one assignment: caught by OWL reasoning: Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 hav
+- [PASS] E01 Two bases on one assignment: caught by OWL reasoning: Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https:
 - [PASS] E02 Model version of an assignment does not match the run: caught by record rules: A model run used an assignment that belongs to a different model version.
 - [PASS] E03 Missing units: caught by record rules: Missing measurement context: an estimate needs its unit or scale.
 - [PASS] E03 Missing units: caught by record rules: Missing measurement context: the estimate or assumption this assignment uses has no unit or scale.
@@ -328,7 +328,7 @@ Expected years in stable disease, standard care (R201) rests on PR010, calculate
 - [PASS] E15 A date that does not exist: caught by record rules: Not a valid date: 2026-02-30. A profile date field needs an xsd:date YYYY-MM-DD naming a day that exists; dcterms:issued may also be a typed
 - [PASS] E16 Correlation outside its range: caught by uncertainty module rules: A correlation coefficient lies between -1 and 1.
 - [PASS] E17 An assumption used as an estimate: caught by record rules: 'Selects estimate' must point to an estimate.
-- [PASS] E17 An assumption used as an estimate: caught by OWL reasoning: Disjoint classes https://healtheconomics.wiki/ontologies/rheo/RHEO_0000011 and https://healtheconomics.wiki/ontologies/rheo/RHEO_0000020 hav
+- [PASS] E17 An assumption used as an estimate: caught by OWL reasoning: Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https:
 - [PASS] E18 A transition out of an absorbing state: caught by record rules: A transition cannot leave a state that the transition specification for this classification scheme version treats as absorbing (such as dead
 The trace and the full table are in worked-evaluation-report.md.
 

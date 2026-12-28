@@ -8,7 +8,7 @@
 #   - A rule that requires nothing is satisfied by nothing (the record rules also reject such a rule).
 # Load the ontology with the records, so that subclasses are followed. run_demo.py checks that this gives the same answer as
 # CQ36, and that removing a required record, moving the date earlier, or adding a same-day negative decision removes the technology.
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>

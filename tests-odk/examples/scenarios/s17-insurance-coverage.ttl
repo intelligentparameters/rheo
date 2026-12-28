@@ -1,4 +1,4 @@
-@prefix rheo:    <https://healtheconomics.wiki/ontologies/rheo/RHEO_> .
+@prefix rheo:    <http://purl.obolibrary.org/obo/RHEO_> .
 @prefix ex:      <https://healtheconomics.wiki/ontologies/rheo/example/> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .

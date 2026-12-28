@@ -1,5 +1,5 @@
 # CQ3: Which utility estimates exist for a health state, for which population, by which method, from which source?
-PREFIX rheo: <https://healtheconomics.wiki/ontologies/rheo/RHEO_>
+PREFIX rheo: <http://purl.obolibrary.org/obo/RHEO_>
 PREFIX ex:   <https://healtheconomics.wiki/ontologies/rheo/example/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rheop: <http://purl.obolibrary.org/obo/rheo/profile#>
