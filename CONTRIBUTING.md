@@ -60,10 +60,10 @@ RHEO is built with the Ontology Development Kit (ODK).
 
 1. Clone the repository (or fork it, if you are not a curator) and create a branch, for example `git checkout -b issue-123`.
 2. Edit `src/ontology/rheo-edit.owl`, the uncertainty module in `src/ontology/components/` or the RNI typology in `src/ontology/rheo-rni-edit.owl`, in Protege or with a script against the OWL functional syntax file. Do not edit the release files at the repository root.
-3. From `src/ontology`, run `sh run.sh make test` and fix any failure.
+3. From `src/ontology`, run `sh run.sh make test` and `sh run.sh make built_checks IMP=false PAT=false MIR=false`, and fix any failure. The second builds `rheo.owl` and `rheo-rni.owl` from your changes and checks them with HermiT and the full ROBOT report, imported terms included.
 4. Commit, push and open a pull request that refers to the issue.
 
-Both curators, Darrin Baines and Michelle Ashley, read every change before it is merged. Changes to the meaning of a term, such as a new definition, a new parent or a new label, are decided by the curators. Releases are made by the curators with `sh run.sh make prepare_release` and checked with `sh run.sh make release_checks`. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md), and the OBO Academy guides on [term requests](https://oboacademy.github.io/obook/howto/term-request/) and [pull requests](https://oboacademy.github.io/obook/howto/github-create-pull-request/) are a good general introduction.
+Both curators, Darrin Baines and Michelle Ashley, read every change before it is merged. Changes to the meaning of a term, such as a new definition, a new parent or a new label, are decided by the curators. Releases are made by the curators with `sh run.sh make prepare_release` and checked with `sh run.sh make release_checks`. When the release date changes, it is changed first in four files in `src/ontology`: `rheo.Makefile` (VERSION), `rheo-rni-edit.owl` (the import of `rheo.owl`), `catalog-v001.xml` and `catalog-release.xml`. The checks stop if they differ. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md), and the OBO Academy guides on [term requests](https://oboacademy.github.io/obook/howto/term-request/) and [pull requests](https://oboacademy.github.io/obook/howto/github-create-pull-request/) are a good general introduction.
 
 ## How definitions were drafted
 

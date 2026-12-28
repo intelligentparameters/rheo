@@ -8,6 +8,7 @@
 ## http://purl.obolibrary.org/obo/rheo/releases/YYYY-MM-DD/<file>; owl:versionInfo carries the RHEO version number.
 ## ----------------------------------------------------------------------------------------------------------------
 ## Release date of 0.5.1, fixed so that a rebuild on a later day keeps the same version IRIs (audit round 1).
+## A new release date also goes into rheo-rni-edit.owl (import), catalog-v001.xml and catalog-release.xml.
 VERSION = 2026-11-21
 RHEO_VERSION_INFO = 0.5.1
 ANNOTATE_ONTOLOGY_VERSION = annotate -V $(ONTBASE)/releases/$(VERSION)/$@ --annotation owl:versionInfo $(RHEO_VERSION_INFO)
@@ -186,34 +187,72 @@ endif # IMP=true
 ## ----------------------------------------------------------------------------------------------------------------
 
 ## ----------------------------------------------------------------------------------------------------------------
-## Checks of the released files at the repository root (issue 2), run by .github/workflows/release-checks.yml.
-## `make test` checks the edit file, with ELK, and its ROBOT report only counts RHEO's own terms. These targets read the
-## files that users download. rheo-rni.owl is read with rheo.owl, which it imports (catalog-release.xml).
-## - reason_release    HermiT on rheo.owl and on rheo-rni.owl with rheo.owl
-## - report_release    ROBOT report on the same two, with no --base-iri, so an error on an imported term fails as well.
-##                     The import modules are pinned and merged into rheo.owl, so users receive those errors as ours.
+## Checks of the built and of the released ontology (issue 2), run by .github/workflows/release-checks.yml.
+## `make test` checks the edit file, with ELK, and its ROBOT report only counts RHEO's own terms. These targets check
+## rheo.owl and rheo-rni.owl (read with rheo.owl, which it imports) with HermiT, and with the ROBOT report without
+## --base-iri, so an error on an imported term fails as well. The import modules are pinned and merged into rheo.owl, so
+## users receive those errors as ours.
+## - built_checks      builds both files from the sources here and checks them (reason_built, report_built). A mistake in
+##                     an edit file or an import module fails here even when the release files were not rebuilt. With
+##                     `make -k` the report also runs when HermiT fails.
+## - release_checks    checks the committed files at the repository root, which users download (reason_release,
+##                     report_release), and the mapping sets (mappings_release).
 ## - mappings_release  validate_mappings, and the released copies in mappings/ are the ones that were validated. sssom
 ##                     leaves out a row it cannot read and still ends with success, so that message fails here too.
 ## ----------------------------------------------------------------------------------------------------------------
-RELEASE_ROBOT = $(ROBOT_ENV) robot --catalog catalog-release.xml
+
+## rheo-rni.owl imports rheo.owl by its dated version IRI, and the catalogue maps that IRI to the file next to it. With
+## another date in one of them ROBOT would look for rheo.owl on the web, so all three dates must be the same.
+## Arguments of the three recipes: folder of the files, catalogue, name for the output files.
+define same_date
+	@for f in $(2) $(1)/rheo-rni.owl; do grep -q "$(ONTBASE)/releases/$(VERSION)/rheo.owl\"" $$f || \
+		{ echo "ERROR: $$f does not name rheo.owl of $(VERSION), the VERSION in rheo.Makefile"; exit 1; }; done
+endef
+
+define hermit
+	$(same_date)
+	$(ROBOT_ENV) robot --catalog $(2) reason --input $(1)/rheo.owl --reasoner HermiT \
+		--equivalent-classes-allowed asserted-only --output $(TMPDIR)/rheo-$(3)-hermit.owl
+	$(ROBOT_ENV) robot --catalog $(2) reason --input $(1)/rheo-rni.owl --reasoner HermiT \
+		--equivalent-classes-allowed asserted-only --output $(TMPDIR)/rheo-rni-$(3)-hermit.owl
+endef
+
+define full_report
+	$(same_date)
+	$(ROBOT_ENV) robot --catalog $(2) report --input $(1)/rheo.owl $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
+		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-$(3)-report.tsv
+	$(ROBOT_ENV) robot --catalog $(2) merge --input $(1)/rheo-rni.owl \
+		report $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
+		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-rni-$(3)-report.tsv
+endef
+
+.PHONY: built_checks
+built_checks: reason_built report_built
+
+## The old files are deleted first, so that a failed build leaves nothing to check and an older copy is never read.
+.PHONY: build_for_checks
+build_for_checks:
+	rm -f $(EDIT_PREPROCESSED) $(ONT)-full.owl $(ONT).owl rheo-rni.owl
+	$(MAKE) $(ONT).owl rheo-rni.owl
+
+.PHONY: reason_built
+reason_built: build_for_checks | $(TMPDIR)
+	$(call hermit,.,$(CATALOG),built)
+
+.PHONY: report_built
+report_built: build_for_checks | $(REPORTDIR)
+	$(call full_report,.,$(CATALOG),built)
 
 .PHONY: release_checks
 release_checks: reason_release report_release mappings_release
 
 .PHONY: reason_release
 reason_release: | $(TMPDIR)
-	$(RELEASE_ROBOT) reason --input $(RELEASEDIR)/rheo.owl --reasoner HermiT --equivalent-classes-allowed asserted-only \
-		--output $(TMPDIR)/rheo-hermit.owl
-	$(RELEASE_ROBOT) reason --input $(RELEASEDIR)/rheo-rni.owl --reasoner HermiT --equivalent-classes-allowed asserted-only \
-		--output $(TMPDIR)/rheo-rni-hermit.owl
+	$(call hermit,$(RELEASEDIR),catalog-release.xml,release)
 
 .PHONY: report_release
 report_release: | $(REPORTDIR)
-	$(RELEASE_ROBOT) report --input $(RELEASEDIR)/rheo.owl $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
-		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-release-report.tsv
-	$(RELEASE_ROBOT) merge --input $(RELEASEDIR)/rheo-rni.owl \
-		report $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
-		--fail-on $(REPORT_FAIL_ON) --print 20 --output $(REPORTDIR)/rheo-rni-release-report.tsv
+	$(call full_report,$(RELEASEDIR),catalog-release.xml,release)
 
 .PHONY: mappings_release
 mappings_release: | $(TMPDIR)

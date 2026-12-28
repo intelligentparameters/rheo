@@ -48,7 +48,7 @@ The editors' file is [src/ontology/rheo-edit.owl](src/ontology/rheo-edit.owl), w
 
 The PURLs above work only after the OBO Foundry has accepted RHEO and merged its PURL configuration (`src/metadata/rheo.yml`). Until then, the files are available from this repository.
 
-Both mapping files passed `sssom validate` on 22 November 2026, before the link review of 23 and 24 November 2026 and audit round 3 changed the HEO set; the round 3 set has had only a structure check, because sssom-py and Docker were not available, and must be validated again in ODK before the first push. Both converted to JSON and RDF with sssom-py 0.4.18 (the version in ODK 1.6.1), but conversion to OWL fails in that version with an error about a float value. Tests on copies showed that it happens when a set mixes values in its subject_source or object_source column, which both files do on purpose (reused relations and imported classes in the HEO set, other ontologies in the OBO set). It looks like a fault in sssom-py rather than in the files, and it has not yet been tried with a newer sssom-py.
+Both mapping files, as they are now, passed `sssom validate` in ODK 1.6.1 on 27 December 2026. On 22 November 2026 both converted to JSON and RDF with sssom-py 0.4.18 (the version in ODK 1.6.1), but conversion to OWL fails in that version with an error about a float value. Tests on copies showed that it happens when a set mixes values in its subject_source or object_source column, which both files do on purpose (reused relations and imported classes in the HEO set, other ontologies in the OBO set). It looks like a fault in sssom-py rather than in the files, and it has not yet been tried with a newer sssom-py.
 
 ## Counts
 
@@ -108,7 +108,7 @@ Five other ontologies by the same authors use RHEO terms, and they are same-auth
 
 ## Building
 
-RHEO is built with the ODK (image `obolibrary/odkfull:v1.6.1`). From `src/ontology`, `sh run.sh make test` runs the checks and `sh run.sh make prepare_release` builds the release files. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md).
+RHEO is built with the ODK (image `obolibrary/odkfull:v1.6.1`). From `src/ontology`, `sh run.sh make test` checks the edit file, `sh run.sh make built_checks IMP=false PAT=false MIR=false` builds `rheo.owl` and `rheo-rni.owl` from it and checks them with HermiT and the full ROBOT report, `sh run.sh make prepare_release` builds the release files and `sh run.sh make release_checks` checks them. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md).
 
 ## How to cite
 
