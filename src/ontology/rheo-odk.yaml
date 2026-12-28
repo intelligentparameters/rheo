@@ -173,11 +173,12 @@ import_group:
       base_iris:
         - http://purl.obolibrary.org/obo/COB_
     # PDRO 2026-06-09 (audit round 2, F6): drug dispensing process (PDRO_0000100), which replaces the obsolete RHEO
-    # medicine dispensing. Custom rule in rheo.Makefile, copied from the OGMS rule (OBI_0000011 renamed to COB_0000035).
-    # The committed module was written by hand from the EBI OLS4 record of 22 November 2026, because the PDRO file was
-    # not downloaded in the fix run. Rebuild it from the pinned file when the mirror is refreshed.
+    # medicine dispensing. Custom rule in rheo.Makefile, copied from the OGMS rule (OBI_0000011 renamed to COB_0000035),
+    # plus a step that drops labels and definitions in languages other than English (rheo-english-labels-only.ru).
+    # The dated PURL (pdro/2026-06-09/pdro.owl) does not resolve, so the file is pinned to the commit behind the PDRO tag
+    # v2026-06-09. The file has that dated PURL as its versionIRI. SHA-256 in imports/SOURCES.tsv.
     - id: pdro
-      mirror_from: http://purl.obolibrary.org/obo/pdro/2026-06-09/pdro.owl
+      mirror_from: https://raw.githubusercontent.com/OpenLHS/PDRO/123d75e1af605395071b947d1793bd4ea72f20a3/pdro.owl
       mirror_type: base
       module_type: custom
       base_iris:

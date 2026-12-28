@@ -4,6 +4,12 @@
 
 0.5.1 is the first release built with the OBO Ontology Development Kit (ODK 1.6.1). The ODK set-up of 20 and 21 November 2026 is described in `ODK-SETUP-NOTES.md`. Version 0.5.0 was prepared but never published as a file release; the previous published release is 0.4.0 (Zenodo, https://doi.org/10.5281/zenodo.24057151). Release tags take the form vYYYY-MM-DD (v2026-11-21 for 0.5.1).
 
+### Fixes after the first outside review (27 December 2026)
+
+The release date and the version IRIs stay 2026-11-21. No RHEO term, axiom or mapping changed; `rheo-base` and `rheo-rni` are identical to the files before.
+
+- **PDRO import (issue 1).** The PDRO source address in `src/ontology/rheo-odk.yaml` did not resolve. It now names the commit behind the PDRO release tag v2026-06-09, with checksum and size in `src/ontology/imports/SOURCES.tsv`, and `make refresh-imports` runs through all twelve modules. `pdro_import.owl` is built from that file and no longer written by hand. It keeps English labels and definitions only. `rheo.owl`, `rheo-full.owl` and `rheo-core.owl` gain drug dispensing specification (PDRO_0000096), which PDRO uses to define drug dispensing process (PDRO_0000100), with PDRO's own axiom, examples and editor note on that class.
+
 ### Audit round 3 fix (December 2026)
 
 Applied on 10 December 2026, after OHEO 0.4.0 was built on 0.5.1 as the first test. The release date and the version IRIs stay 2026-11-21. No term was added or removed and no IRI changed. The item numbers are those of the round 3 plan, kept with the audit files.

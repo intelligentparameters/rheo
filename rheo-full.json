@@ -2272,13 +2272,33 @@
         } ]
       }
     }, {
+      "id" : "http://purl.obolibrary.org/obo/PDRO_0000096",
+      "lbl" : "drug dispensing specification",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "An action specification that specifies the dispensing of a drug product."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000112",
+          "val" : "'12 x 30 tablets' in the drug administration and dispensing specification 'Aspirin 81 mg tablet PO DIE 12 x 30 tablets'"
+        } ]
+      }
+    }, {
       "id" : "http://purl.obolibrary.org/obo/PDRO_0000100",
       "lbl" : "drug dispensing process",
       "type" : "CLASS",
       "meta" : {
         "definition" : {
           "val" : "A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient."
-        }
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000112",
+          "val" : "A pharmacy technician providing a package of 30 Aspirin 81mg oral tablets to a patient.\nA technician working at a hospital pharmacy sending 3 3mL ampoules of amiadorone 50 mg/mL injectable solution to a ward as part of a prescription for inpatient Harry Thymia.\nA doctor providing a patient with a Respimat Inhaler device containing 60 puffs of Spiriva, 2.5mcg per puff."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "The person who is part of a health care organization may be e.g., a representative of an internet company which sends prescribed medication."
+        } ]
       }
     }, {
       "id" : "http://purl.obolibrary.org/obo/RHEO_0000001",
@@ -15354,10 +15374,6 @@
       "type" : "PROPERTY",
       "propertyType" : "ANNOTATION"
     }, {
-      "id" : "http://www.w3.org/2000/01/rdf-schema#comment",
-      "type" : "PROPERTY",
-      "propertyType" : "ANNOTATION"
-    }, {
       "id" : "http://www.w3.org/2004/02/skos/core#altLabel",
       "type" : "PROPERTY",
       "propertyType" : "ANNOTATION"
@@ -16143,6 +16159,10 @@
       "sub" : "http://purl.obolibrary.org/obo/OMRSE_00002072",
       "pred" : "http://purl.obolibrary.org/obo/RO_0000052",
       "obj" : "http://purl.obolibrary.org/obo/BFO_0000040"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/PDRO_0000096",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/IAO_0000007"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/PDRO_0000100",
       "pred" : "is_a",

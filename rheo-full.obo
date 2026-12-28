@@ -1155,10 +1155,19 @@ relationship: RO:0000052 BFO:0000040 {all_only="true"} ! characteristic of mater
 property_value: IAO:0000117 "Matthew Diller" xsd:string
 
 [Term]
+id: PDRO:0000096
+name: drug dispensing specification
+def: "An action specification that specifies the dispensing of a drug product." []
+is_a: IAO:0000007 ! action specification
+property_value: IAO:0000112 "'12 x 30 tablets' in the drug administration and dispensing specification 'Aspirin 81 mg tablet PO DIE 12 x 30 tablets'" xsd:string
+
+[Term]
 id: PDRO:0000100
 name: drug dispensing process
 def: "A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient." []
 is_a: COB:0000035 ! completely executed planned process
+property_value: IAO:0000112 "A pharmacy technician providing a package of 30 Aspirin 81mg oral tablets to a patient.\nA technician working at a hospital pharmacy sending 3 3mL ampoules of amiadorone 50 mg/mL injectable solution to a ward as part of a prescription for inpatient Harry Thymia.\nA doctor providing a patient with a Respimat Inhaler device containing 60 puffs of Spiriva, 2.5mcg per puff." xsd:string
+property_value: IAO:0000116 "The person who is part of a health care organization may be e.g., a representative of an internet company which sends prescribed medication." xsd:string
 
 [Term]
 id: RHEO:0000001

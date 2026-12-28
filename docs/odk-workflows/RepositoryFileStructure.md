@@ -25,7 +25,7 @@ These are the current imports in RHEO
 | omrse | http://purl.obolibrary.org/obo/omrse/releases/2026-09-03/omrse.owl | slme |
 | ogms | http://purl.obolibrary.org/obo/ogms/2021-08-19/ogms.owl | custom |
 | cob | https://raw.githubusercontent.com/OBOFoundry/COB/ee7ce04dc88ab52e8779c2db270956756405d30b/cob.owl | slme |
-| pdro | http://purl.obolibrary.org/obo/pdro/2026-06-09/pdro.owl | custom |
+| pdro | https://raw.githubusercontent.com/OpenLHS/PDRO/123d75e1af605395071b947d1793bd4ea72f20a3/pdro.owl | custom |
 | trans | http://purl.obolibrary.org/obo/trans/releases/2026-03-13/trans.owl | slme |
 | ncbitaxon | https://github.com/obophenotype/ncbitaxon/releases/download/v2026-11-09/taxslim.owl | minimal |
 ## Components

@@ -368,12 +368,6 @@ We also have the outstanding issue of how to aim different definitions to differ
     
 
 
-    <!-- http://www.w3.org/2000/01/rdf-schema#comment -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/2000/01/rdf-schema#comment"/>
-    
-
-
     <!-- http://www.w3.org/2004/02/skos/core#altLabel -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
@@ -6989,11 +6983,42 @@ Ditto for its current descendants.</rdfs:comment>
     
 
 
+    <!-- http://purl.obolibrary.org/obo/PDRO_0000096 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/PDRO_0000096">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000007"/>
+        <obo:IAO_0000112 xml:lang="en">&apos;12 x 30 tablets&apos; in the drug administration and dispensing specification &apos;Aspirin 81 mg tablet PO DIE 12 x 30 tablets&apos;</obo:IAO_0000112>
+        <obo:IAO_0000115 xml:lang="en">An action specification that specifies the dispensing of a drug product.</obo:IAO_0000115>
+        <rdfs:label xml:lang="en">drug dispensing specification</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/PDRO_0000100 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/PDRO_0000100">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/COB_0000035"/>
-        <obo:IAO_0000115>A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient.</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000017"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000059"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PDRO_0000096"/>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000112 xml:lang="en">A pharmacy technician providing a package of 30 Aspirin 81mg oral tablets to a patient.
+A technician working at a hospital pharmacy sending 3 3mL ampoules of amiadorone 50 mg/mL injectable solution to a ward as part of a prescription for inpatient Harry Thymia.
+A doctor providing a patient with a Respimat Inhaler device containing 60 puffs of Spiriva, 2.5mcg per puff.</obo:IAO_0000112>
+        <obo:IAO_0000115 xml:lang="en">A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">The person who is part of a health care organization may be e.g., a representative of an internet company which sends prescribed medication.</obo:IAO_0000116>
         <rdfs:label xml:lang="en">drug dispensing process</rdfs:label>
     </owl:Class>
     

@@ -10,7 +10,7 @@
 # More information: https://github.com/INCATools/ontology-development-kit/
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH=                36268e78c4af13214c103cebc1f8c8570286413cd4c5a4696349c0609426fc33
+CONFIG_HASH=                83ffb32b09ac25041a122a86a4f8bc15743dfae641ab4d81977028640e8a24c2
 
 
 # ----------------------------------------
@@ -584,7 +584,7 @@ mirror-cob: | $(TMPDIR)
 .PHONY: mirror-pdro
 .PRECIOUS: $(MIRRORDIR)/pdro.owl
 mirror-pdro: | $(TMPDIR)
-	$(ROBOT) remove -I http://purl.obolibrary.org/obo/pdro/2026-06-09/pdro.owl --base-iri http://purl.obolibrary.org/obo/PDRO_  --axioms external --preserve-structure false --trim false -o $(TMPDIR)/$@.owl
+	$(ROBOT) remove -I https://raw.githubusercontent.com/OpenLHS/PDRO/123d75e1af605395071b947d1793bd4ea72f20a3/pdro.owl --base-iri http://purl.obolibrary.org/obo/PDRO_  --axioms external --preserve-structure false --trim false -o $(TMPDIR)/$@.owl
 
 
 ## ONTOLOGY: trans

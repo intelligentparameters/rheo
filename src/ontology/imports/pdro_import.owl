@@ -10,23 +10,42 @@ Ontology(<http://purl.obolibrary.org/obo/rheo/imports/pdro_import.owl>
 <http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/imports/pdro_import.owl>
 Annotation(<http://purl.org/dc/elements/1.1/source> <http://purl.obolibrary.org/obo/pdro/2026-06-09/pdro.owl>)
 Annotation(owl:versionInfo "0.5.1")
-Annotation(rdfs:comment "Written by hand in the audit round 2 fix (22 November 2026) from the EBI OLS4 record of PDRO_0000100 in PDRO release 2026-06-09 (label, definition and parent). PDRO gives the parent as OBI planned process (OBI_0000011), which is renamed to COB completely executed planned process (COB_0000035) as for OGMS (imports/obi_obsolete_replacements.tsv). Rebuild with the custom pdro rule in rheo.Makefile once the pinned PDRO file has been downloaded.")
 
+Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000017>))
 Declaration(Class(<http://purl.obolibrary.org/obo/COB_0000035>))
+Declaration(Class(<http://purl.obolibrary.org/obo/IAO_0000007>))
+Declaration(Class(<http://purl.obolibrary.org/obo/PDRO_0000096>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PDRO_0000100>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000055>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000059>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000112>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000116>))
 Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/source>))
-Declaration(AnnotationProperty(rdfs:comment))
+
+
 
 ############################
 #   Classes
 ############################
 
+# Class: <http://purl.obolibrary.org/obo/PDRO_0000096> (drug dispensing specification)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/PDRO_0000096> "'12 x 30 tablets' in the drug administration and dispensing specification 'Aspirin 81 mg tablet PO DIE 12 x 30 tablets'"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PDRO_0000096> "An action specification that specifies the dispensing of a drug product."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/PDRO_0000096> "drug dispensing specification"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/PDRO_0000096> <http://purl.obolibrary.org/obo/IAO_0000007>)
+
 # Class: <http://purl.obolibrary.org/obo/PDRO_0000100> (drug dispensing process)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PDRO_0000100> "A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/PDRO_0000100> "A pharmacy technician providing a package of 30 Aspirin 81mg oral tablets to a patient.
+A technician working at a hospital pharmacy sending 3 3mL ampoules of amiadorone 50 mg/mL injectable solution to a ward as part of a prescription for inpatient Harry Thymia.
+A doctor providing a patient with a Respimat Inhaler device containing 60 puffs of Spiriva, 2.5mcg per puff."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PDRO_0000100> "A planned process in which a health care provider or person who is part of a health care organization provides a determinate quantity of a particular drug product for use in a particular patient."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/PDRO_0000100> "The person who is part of a health care organization may be e.g., a representative of an internet company which sends prescribed medication."@en)
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/PDRO_0000100> "drug dispensing process"@en)
 SubClassOf(<http://purl.obolibrary.org/obo/PDRO_0000100> <http://purl.obolibrary.org/obo/COB_0000035>)
+SubClassOf(<http://purl.obolibrary.org/obo/PDRO_0000100> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000055> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000017> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000059> <http://purl.obolibrary.org/obo/PDRO_0000096>))))
 
 
 )

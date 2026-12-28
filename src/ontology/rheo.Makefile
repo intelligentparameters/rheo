@@ -157,15 +157,18 @@ $(IMPORTDIR)/ro_import.owl: $(MIRRORDIR)/ro.owl $(IMPORTDIR)/ro_terms.txt $(SPAR
 		 $(ANNOTATE_CONVERT_FILE)
 
 ## PDRO 2026-06-09 (audit round 2, F6): as the OGMS rule. PDRO places drug dispensing process under the obsolete OBI
-## planned process (OBI_0000011), which the rename turns into COB_0000035.
+## planned process (OBI_0000011), which the rename turns into COB_0000035. PDRO has labels and definitions in English and
+## French; ../sparql/rheo-english-labels-only.ru drops those in other languages and keeps the ones without a language tag.
 $(IMPORTDIR)/pdro_import.owl: $(MIRRORDIR)/pdro.owl $(IMPORTDIR)/pdro_terms.txt \
-			      $(IMPORTDIR)/obi_obsolete_replacements.tsv $(IMPORTSEED) | all_robot_plugins
+			      $(IMPORTDIR)/obi_obsolete_replacements.tsv $(IMPORTSEED) \
+			      $(SPARQLDIR)/rheo-english-labels-only.ru | all_robot_plugins
 	$(ROBOT) annotate --input $< --remove-annotations \
 		 odk:normalize --add-source true \
 		 rename --mappings $(IMPORTDIR)/obi_obsolete_replacements.tsv --allow-missing-entities true --allow-duplicates true \
 		 extract --term-file $(IMPORTDIR)/pdro_terms.txt $(T_IMPORTSEED) \
 		         --copy-ontology-annotations true --force true \
 		         --individuals exclude --method BOT \
+		 query --update $(SPARQLDIR)/rheo-english-labels-only.ru \
 		 remove $(foreach p, $(ANNOTATION_PROPERTIES), --term $(p)) \
 		        --term-file $(IMPORTDIR)/pdro_terms.txt $(T_IMPORTSEED) \
 		        --select complement --select annotation-properties \
