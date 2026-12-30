@@ -4,6 +4,10 @@
 
 0.5.1 is the first release built with the OBO Ontology Development Kit (ODK 1.6.1). The ODK set-up of 20 and 21 November 2026 is described in `ODK-SETUP-NOTES.md`. Version 0.5.0 was prepared but never published as a file release; the previous published release is 0.4.0 (Zenodo, https://doi.org/10.5281/zenodo.24057151). Release tags take the form vYYYY-MM-DD (v2026-11-21 for 0.5.1).
 
+### Prevalence borrowed from STATO (30 December 2026)
+
+RHEO had no exact term for how common a condition is, so users had to fall back on economic evaluation estimate (RHEO_0000011). `rheo.owl` now includes prevalence (STATO_0000412) from STATO, with its parent proportion (STATO_0000607). Both keep STATO's own identifiers, labels and definitions. No RHEO term, identifier, definition or mapping changed. `docs/building-on-rheo.md` shows how to record a prevalence that a model uses.
+
 ### Simpler release files (30 December 2026, issue 3)
 
 RHEO is now released as two files, `rheo` and `rheo-base`, each in OWL, OBO and JSON. No RHEO term, identifier, definition or mapping changed.

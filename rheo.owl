@@ -9391,6 +9391,20 @@ http://en.wikipedia.org/wiki/Design_matrix
     
 
 
+    <!-- http://purl.obolibrary.org/obo/STATO_0000412 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000412">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000607"/>
+        <obo:IAO_0000112>disease prevalence is a ratio formed by the number of subjects diagnosed with a disease divided by the total population size.</obo:IAO_0000112>
+        <obo:IAO_0000115 xml:lang="en">A proportion in which the numerator represents all events of interest (for example, both new and preexisting cases of a disease) in the population, which is represented by the denominator.</obo:IAO_0000115>
+        <obo:IAO_0000117>Brian S. Alper, Muhammad Afzal, Joanne Dehnbostel, Janice Tufte, Kenneth Wilkins, Harold Lehmann</obo:IAO_0000117>
+        <obo:IAO_0000117 xml:lang="en">Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000119 xml:lang="en">adapted from: https://www.health.ny.gov/diseases/chronic/basicstat.htm</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">prevalence</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/STATO_0000435 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000435">
@@ -9517,6 +9531,17 @@ https://docs.scipy.org/doc/scipy/reference/tutorial/stats.html#shifting-and-scal
         <obo:IAO_0000117 xml:lang="en">Tom Nichols</obo:IAO_0000117>
         <obo:IAO_0000119 xml:lang="en"></obo:IAO_0000119>
         <rdfs:label xml:lang="en">point estimate</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000607 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000607">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000184"/>
+        <obo:IAO_0000115>a proportion is a ratio which corresponds to the fraction of the total presenting a particular feature</obo:IAO_0000115>
+        <obo:IAO_0000119>COKA group</obo:IAO_0000119>
+        <rdfs:label>proportion</rdfs:label>
     </owl:Class>
     
 
