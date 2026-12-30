@@ -3,9 +3,10 @@
 All example data is fictional.
 
 ## 1. Terms
-- [PASS] 342 RHEO terms (core and both modules) have a label and a definition, and every live term a definition source (obsolete terms carry none since audit round 1)
-- [PASS] All 208 classes, including the reused ones, have a definition, apart from 3 documented exemptions (imported classes whose own source gives none): exempt: COB_0000035 (completely executed planned process; COB 2025-12-15 gives it a label, parents and a disjointness axiom only; parent of RHEO_0000031 model run), NCBITaxon_9606 (Homo sapiens; NCBITaxon taxslim 2026-11-09 gives no taxon a textual definition; used in the agent ranges and record rules), OMRSE_00000095 (payer role; OMRSE 2026-09-03 gives it a label and a parent only; parent of RHEO_0000040 health care payer role, whose editor note says so)
-- [PASS] No live RHEO data property or datatype is left (77 data properties and 5 datatypes, all obsolete), and each one made obsolete in 0.5.1 names its successor with oboInOwl:consider
+- [PASS] 239 RHEO terms (core and both modules) have a label and a definition, and every live term a definition source
+- [PASS] All 189 classes, including the reused ones, have a definition, apart from 3 documented exemptions (imported classes whose own source gives none): exempt: COB_0000035 (completely executed planned process; COB 2025-12-15 gives it a label, parents and a disjointness axiom only; parent of RHEO_0000031 model run), NCBITaxon_9606 (Homo sapiens; NCBITaxon taxslim 2026-11-09 gives no taxon a textual definition; used in the agent ranges and record rules), OMRSE_00000095 (payer role; OMRSE 2026-09-03 gives it a label and a parent only; parent of RHEO_0000040 health care payer role, whose editor note says so)
+- [PASS] No RHEO data property or datatype is left
+- [PASS] None of the 103 retired terms is in the ontology, iri-map.tsv lists exactly the terms that are, and it says for each retired term what to use instead or why there is nothing
 - [PASS] No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)
 
 ## 1b. Modules (the core does not depend on them)
@@ -20,22 +21,22 @@ All example data is fictional.
 ## 2. Meaning (OWL 2 RL reasoning)
 - [PASS] Ontology with both modules, worked example, uncertainty example, 23 scenarios and edge cases: no contradictions
 - [PASS] Planted contradiction detected: an assumption used as an estimate: Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healthec...
-- [PASS] Planted contradiction detected: two versions each the previous version of the other: Erroneous usage of asymmetric property http://purl.obolibrary.org/obo/RHEO_1000015 on https://healtheconomics.wiki/ontologies/rheo/example/V001 and ht...
+- [PASS] Planted contradiction detected: two versions each the previous version of the other: Erroneous usage of asymmetric property http://purl.obolibrary.org/obo/RHEO_1000015 on https://healtheconomics.wiki/ontologies/rheo/example/V002 and ht...
 - [PASS] Planted contradiction detected: one assignment with an estimate and an assumption as its two bases (at most one basis): Disjoint classes http://purl.obolibrary.org/obo/RHEO_0000011 and http://purl.obolibrary.org/obo/RHEO_0000020 have a common individual https://healthec...
 
 ## 3. Records (SHACL: core rules and module rules)
 - [PASS] Worked example, uncertainty example and 23 scenarios pass every record rule
   - warning on S_CLAXTON2015: No publication date recorded.
-  - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
-  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on PR_BG: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
   - warning on EST_KPROD: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on REC2: The recommendation does not name the model results it relied on.
   - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
+  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on REC2: The recommendation does not name the model results it relied on.
+  - warning on PR_BG: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
+  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
 - [PASS] 35 legitimate edge cases pass
 - [PASS] BAD01 rejected: Missing context: this estimate must say which population it applies to.
 - [PASS] BAD02 rejected: A utility cannot exceed 1 (full health). Negative values (worse than dead) are allowed.
@@ -84,7 +85,7 @@ All example data is fictional.
 - [PASS] BAD55b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56 rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
-- [PASS] BAD57 rejected: 'Counts flow from' is for counts only: record where a patient movement starts with has start location (RO_0002231).
+- [PASS] BAD57 rejected: 'Counts flow to' is for counts only: record where a patient movement ends with has end location (RO_0002232).
 - [PASS] BAD60 rejected: An assignment must state the analysis it belongs to (for example, base case); a missing label is not read as the base case.
 - [PASS] BAD61 rejected: Incomplete justification: a placeholder such as TBC, n/a or an empty text is not a reason.
 - [PASS] BAD62 rejected: Incomplete justification: the assignment says its basis is unchanged, but the previous model version assigned this parameter a different estimate or assumption.
@@ -145,7 +146,7 @@ All example data is fictional.
 ## 4. RNI classification (RNI module: Replacement, Novation, Innovation)
 - [PASS] Every one of 47 transitions gets exactly one result: replacement, novation, innovation or unclassified
   - replacement 29 (of which actively reproduced 1), novation 15, innovation 3, unclassified 0
-- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_C05_2, TR_TRT_K04_1, TR_C02_2
+- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_TRT_K04_1, TR_C02_2, TR_C05_2
 - [PASS] Reasoning over the classified transitions finds no contradiction
 - [PASS] The record rules accept the classified transitions (the rule and the RNI module's record rules agree)
 - [PASS] Edge cases: back over several versions and merged states (OK25 to OK27, OK29); a new category with no new possibility is left unclassified (OK30); a change in knowledge is left unclassified (OK31); a state already listed but opened between the observations is an innovation (OK32); a refinement of dead is not a move out of it (OK37); a local opening counts only in its area (OK38, OK39); maintenance whose period overlaps the interval counts (OK40): {'OK25': ['0000068'], 'OK26': ['0000068'], 'OK27': ['0000069'], 'OK29': ['0000068'], 'OK30': ['0000131'], 'OK31': ['0000131'], 'OK32': ['0000070'], 'OK37': ['0000068'], 'OK38': ['0000070'], 'OK39': ['0000131'], 'OK40': ['0000068', '0000133']}

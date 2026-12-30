@@ -1170,19 +1170,6 @@ property_value: IAO:0000112 "A pharmacy technician providing a package of 30 Asp
 property_value: IAO:0000116 "The person who is part of a health care organization may be e.g., a representative of an internet company which sends prescribed medication." xsd:string
 
 [Term]
-id: RHEO:0000001
-name: obsolete health care process
-def: "OBSOLETE. A process in which health care is delivered to one or more persons, such as a consultation, an inpatient stay, an emergency admission or the administration of a medicine." []
-property_value: IAO:0000116 "Out of scope for RHEO, which leaves general health care processes to OGMS. Not replaced by OGMS_0000096, whose meaning differs from this term's, so it is given with consider rather than term replaced by (version 0.5.0)." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000118 "health care process" xsd:string
-property_value: IAO:0000231 OMO:0001000
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: OGMS:0000096
-
-[Term]
 id: RHEO:0000002
 name: health care resource role
 def: "A role borne by a material entity, such as a medicine, a medical device or a hospital bed, that is realised when the entity is consumed or occupied in a health care, social care or informal care process." []
@@ -1194,21 +1181,6 @@ property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Turner et al. 2025. An introduction to costing and the types of costs used within health economic studies. https://doi.org/10.1007/s41669-025-00602-1" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000003
-name: obsolete clinical event
-def: "OBSOLETE. A process in the health course of a person, such as a stroke, a fracture or the progression of a disease." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Death and disease progression are no longer clinical events. In 0.5.1 a clinical event is a process in the health course of a living person that is a clinically relevant occurrence at a point in time or over a time interval, other than death; death is a process boundary (RHEO_0000063) and disease progression is a state change process (RHEO_0000111). The 0.5.1 meaning is the term clinical event (RHEO_0000170). The label and definition of this obsolete term are those of version 0.4.0. The note was corrected in audit round 3, 10 December 2026, because it said that the new term is a point-in-time occurrence, which the definition of RHEO_0000170 does not say." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, clinical event (RHEO_0000170), is narrower than this term. Uses of this term for death or disease progression, for example a fatal adverse event, fall outside RHEO_0000170 and must be checked before they are moved; death (RHEO_0000063) and state change process (RHEO_0000111) are also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000063
-consider: RHEO:0000111
-consider: RHEO:0000170
 
 [Term]
 id: RHEO:0000004
@@ -1236,20 +1208,6 @@ property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, section 4 and Table 2 (author copy arXiv 2001.07824v4)" xsd:string
 property_value: IAO:0000119 "Gidwani and Russell 2020. Estimating transition probabilities from published evidence: a tutorial for decision modelers. https://doi.org/10.1007/s40273-020-00937-z" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000006
-name: obsolete care process or resource type specification
-def: "OBSOLETE. An information content entity that identifies a kind of health care process or a kind of resource that cost and resource use estimates refer to, such as an emergency admission or a hospital bed day, optionally with a code from a classification." []
-property_value: IAO:0000116 "Split in 0.2.2 into care process type specification (RHEO_0000122) and resource type specification (RHEO_0000123), under costed item type specification (RHEO_0000121). Use the subclass that fits. A split term has no single replacement, so costed item type specification (RHEO_0000121) is given with consider, as are the two subclasses." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000121
-consider: RHEO:0000122
-consider: RHEO:0000123
 
 [Term]
 id: RHEO:0000010
@@ -1661,46 +1619,6 @@ property_value: IAO:0000119 "UK Government 2012. The Human Medicines Regulations
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000045
-name: obsolete medical device
-def: "OBSOLETE. An object, other than a medicinal product, used in the prevention, diagnosis, monitoring or treatment of disease, such as a diagnostic test kit or an infusion pump." []
-property_value: IAO:0000116 "Out of scope for RHEO, which leaves devices to COB and to device ontologies. Not replaced by COB_0001300, whose meaning differs from this term's, so it is given with consider rather than term replaced by (version 0.5.0)." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000118 "medical device" xsd:string
-property_value: IAO:0000231 OMO:0001000
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: COB:0001300
-
-[Term]
-id: RHEO:0000046
-name: obsolete inpatient stay
-def: "OBSOLETE. A health care encounter in which a person is formally admitted to a health care facility, such as a hospital, for treatment or care that is expected to include an overnight stay, and is cared for until discharge." []
-property_value: IAO:0000116 "Definition source checked on 21 November 2026 (https://ec.europa.eu/eurostat/documents/3859598/7985806/KS-05-19-103-EN-N.pdf (Chapter 5, modes of provision, Inpatient care)). The definition was reworded on that date so that it says only what the source supports." xsd:string
-property_value: IAO:0000116 "Made obsolete in version 0.5.1 (decision of the curators, 22 November 2026). Once the overnight meaning of A System of Health Accounts 2011 was kept on 21 November 2026, the class meant the same as OGMS inpatient encounter (OGMS_0000100), which RHEO now reuses." xsd:string
-property_value: IAO:0000116 "The class keeps the overnight meaning of A System of Health Accounts 2011 (decision of the curators, 21 November 2026), so day cases (planned admissions with discharge on the same day, which SHA 2011 classes as day care) fall outside it. RHEO has no class for day cases." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000228
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-replaced_by: OGMS:0000100
-
-[Term]
-id: RHEO:0000047
-name: obsolete emergency department attendance
-def: "OBSOLETE. A health care process in which a person is assessed or treated in an emergency department without, or before, admission." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Broadened and changed in kind. Now a health care encounter that includes virtual attendances. The 0.5.1 meaning is the term emergency department attendance (RHEO_0000171). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The obsolescence reason, failed exploratory term (IAO_0000103), was chosen in the audit round 2 fix of 22 November 2026, because the 0.4.0 placement of this class as a health care process was given up for a health care encounter. IAO has no obsolescence reason for a change of meaning, and this was taken as the closest (audit round 3, 10 December 2026)." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000103
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-replaced_by: RHEO:0000171
-
-[Term]
 id: RHEO:0000048
 name: health care consultation
 def: "A health care encounter in which a person is seen by, or has contact with, a care professional in an outpatient, primary care or community setting, face to face or by telephone or telemedicine." []
@@ -1726,19 +1644,6 @@ property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Bossuyt et al. 2015. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. https://doi.org/10.1136/bmj.h5527" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000050
-name: obsolete medicine dispensing
-def: "OBSOLETE. A health care process in which a health care provider supplies a quantity of a medicinal product for use by a particular person." []
-property_value: IAO:0000116 "Definition source checked on 21 November 2026 (EBI OLS4 entry for PDRO_0000100 (PDRO release 2026-06-09). Also seen: NCIt Medication Dispensing (NCIT_C128533), whose definition is circular, and NCIt Dispensing (NCIT_C154629), 'Prescriptions filled through a community, mail-order or hospital pharmacy'). It replaces Harrison et al. 2020. The dispensing of psychotropic medicines to older people before and after they enter residential aged care. https://doi.org/10.5694/mja2.50501 as the definition source, which does not define the class. The definition was reworded on that date so that it says only what the source supports." xsd:string
-property_value: IAO:0000116 "Made obsolete in version 0.5.1. Its definition was taken from PDRO drug dispensing process (PDRO_0000100), so the two classes had the same meaning, and RHEO now reuses the PDRO class." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000228
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-replaced_by: PDRO:0000100
 
 [Term]
 id: RHEO:0000051
@@ -1998,20 +1903,6 @@ property_value: IAO:0000119 "Špacírová et al. 2020. A general framework for c
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000074
-name: obsolete cost record
-def: "OBSOLETE. A data entity recording a value produced by a costing process, from a stated perspective: in money, in a stated currency and price year, such as the cost of one recorded resource use, an episode total, an adjusted or discounted cost, an incremental cost or an estimated cost; or, for a health opportunity cost, in health units such as QALYs." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Money only, so records in health units such as QALYs are no longer cost records. The 0.5.1 meaning is the term cost record (RHEO_0000172). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, cost record (RHEO_0000172), is narrower than this term. Uses of this term for records in health units such as QALYs, for example a health opportunity cost recorded in QALYs, fall outside RHEO_0000172 and must be checked before they are moved; health opportunity cost record (RHEO_0000156) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000156
-consider: RHEO:0000172
-
-[Term]
 id: RHEO:0000075
 name: health care tariff
 def: "A directive information entity, issued by an organisation, that sets the amount to be paid for a stated kind of care process in a stated period, such as a national price for an emergency admission." []
@@ -2029,20 +1920,6 @@ property_value: IAO:0000119 "Grašič, Mason and Street 2015. Paying for the qua
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000076
-name: obsolete payment mechanism specification
-def: "OBSOLETE. A directive information entity stating how a payer pays for care, such as fee for service, case-based payment, capitation, a block contract or payment out of pocket." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Payer to provider payment only, so payment out of pocket is no longer included. The 0.5.1 meaning is the term payment mechanism specification (RHEO_0000173). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, payment mechanism specification (RHEO_0000173), is narrower than this term. Uses of this term for payment out of pocket, for example a specification of what patients pay out of pocket, fall outside RHEO_0000173 and must be checked before they are moved; out-of-pocket payment (RHEO_0000160) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000160
-consider: RHEO:0000173
-
-[Term]
 id: RHEO:0000077
 name: payment record
 def: "A data entity recording a payment, with the amount, currency, date, payer, payee and, where relevant, the care process, tariff and payment mechanism it relates to." []
@@ -2053,20 +1930,6 @@ property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "European Commission, IMF, OECD, United Nations and World Bank 2009. System of National Accounts 2008. https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf, paragraph 3.55." xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000078
-name: obsolete price agreement
-def: "OBSOLETE. A directive information entity recording the price a payer pays for a health technology, such as a list price, a confidential discount or a managed access agreement, and the period it applies to." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Must be agreed between maker or supplier and payer, so a list price is no longer included. The 0.5.1 meaning is the term price agreement (RHEO_0000174). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, price agreement (RHEO_0000174), is narrower than this term. Uses of this term for list prices, for example a list price set by the maker alone, fall outside RHEO_0000174 and must be checked before they are moved; list price (RHEO_0000158) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000158
-consider: RHEO:0000174
 
 [Term]
 id: RHEO:0000079
@@ -2090,20 +1953,6 @@ property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "European Commission, IMF, OECD, United Nations and World Bank 2009. System of National Accounts 2008. https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf, paragraph 3.2. Supporting: Oo et al. 2026. Cost-effectiveness of 6-year school-based caries preventive interventions in Thailand: a system dynamics modeling study. https://doi.org/10.3389/fpubh.2026.1744986" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000081
-name: obsolete household economic record
-def: "OBSOLETE. A data entity recording a household's total consumption expenditure or income over a stated period, in a stated currency." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed and relabelled. Consumption expenditure only, so household income is no longer included. The 0.5.1 meaning is the term household consumption expenditure record (RHEO_0000175). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, household consumption expenditure record (RHEO_0000175), is narrower than this term. Uses of this term for household income, for example a record of household income, fall outside RHEO_0000175 and must be checked before they are moved; OMRSE household income (OMRSE_00000929) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: OMRSE:00000929
-consider: RHEO:0000175
 
 [Term]
 id: RHEO:0000082
@@ -2357,20 +2206,6 @@ property_value: IAO:0000119 "Griffiths, Fox and Williamson 2024. Quantifying the
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000107
-name: obsolete regulatory decision process
-def: "OBSOLETE. A planned process in which a regulatory body decides whether a health technology may be marketed, on the evidence of its quality, safety and efficacy." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Medicinal products only, so decisions on medical devices are no longer included. The 0.5.1 meaning is the term regulatory decision process (RHEO_0000176). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, regulatory decision process (RHEO_0000176), is narrower than this term. Uses of this term for decisions on medical devices, for example a decision on whether a medical device may be marketed, fall outside RHEO_0000176 and must be checked before they are moved (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000116 "The obsolescence reason, out of scope (OMO_0001000), was chosen in the audit round 2 fix of 22 November 2026, because the part of the 0.4.0 meaning that was left out, decisions on medical devices, was taken to be out of scope for the class. Regulatory decisions on medicinal products stay in scope as regulatory decision process (RHEO_0000176). IAO has no obsolescence reason for a change of meaning, and this was taken as the closest (audit round 3, 10 December 2026)." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 OMO:0001000
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000176
-
-[Term]
 id: RHEO:0000108
 name: marketing authorisation
 def: "A directive information entity issued by a regulatory body that permits a medicinal product to be marketed, on stated terms such as its approved indications, from a stated date." []
@@ -2587,31 +2422,6 @@ property_value: IAO:0000119 "Špacírová et al. 2020. A general framework for c
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000124
-name: obsolete possibility change process
-def: "OBSOLETE. An entity change process in which a state becomes open, or ceases to be open, to an entity or to entities of a kind, such as a vaccine programme starting in an area or a new medicine becoming available to patients, whether or not any entity has yet entered the state." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.0 by decision of the creators (13 November 2026), because it is out of scope for RHEO. There is no replacement term." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 OMO:0001000
-property_value: IAO:0000233 "https://github.com/intelligentparameters/rheo/issues" xsd:anyURI
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-
-[Term]
-id: RHEO:0000125
-name: obsolete entity change process
-def: "OBSOLETE. A process in which an entity changes in one or more of its qualities, dispositions or roles, such as a person progressing from stable to progressed disease." []
-property_value: IAO:0000112 "A person's disease progressing from stable to progressed disease between two clinic visits." xsd:string
-property_value: IAO:0000116 "Made obsolete in version 0.5.1. Its definition covered almost every process, so a reasoner could draw nothing from it. State change process (RHEO_0000111) now sits directly under BFO process, and the notes on the RNI classes refer to it." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000103
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000111
-
-[Term]
 id: RHEO:0000126
 name: classification revision process
 def: "A planned process in which an organisation revises a classification scheme, issuing a new version in which states are added, split, merged, renamed or withdrawn." []
@@ -2645,19 +2455,6 @@ property_value: IAO:0000119 "BFO 2020. Basic Formal Ontology (BFO 2020, ISO/IEC 
 property_value: IAO:0000119 "Feinstein, Sosin and Wells 1985. The Will Rogers phenomenon. Stage migration and new diagnostic techniques as a source of misleading statistics for survival in cancer. https://doi.org/10.1056/NEJM198506203122504" xsd:string
 property_value: IAO:0000119 "Nittala et al. 2021. The Will Rogers phenomenon, breast cancer and race. https://doi.org/10.1186/s12885-021-08125-8, Background and Methods (Definitions)" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000128
-name: obsolete possibility change record
-def: "OBSOLETE. A data entity recording that a stated state became open to entities of a stated kind or population from a stated date, because of a possibility change process such as the start of a vaccine programme or the availability of a new medicine." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.0 by decision of the creators (13 November 2026), because it is out of scope for RHEO. The RNI rule now takes as its evidence a recorded institutional act that opened the state (records opened state, records opened area), that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement." xsd:string
-property_value: IAO:0000116 "The relation opens state (RHEO_1000122), from a public health programme or a directive to the state it opened, now records what this class recorded." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 OMO:0001000
-property_value: IAO:0000233 "https://github.com/intelligentparameters/rheo/issues" xsd:anyURI
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
 
 [Term]
 id: RHEO:0000129
@@ -2706,7 +2503,7 @@ name: distribution parameter specification
 def: "A probability distribution parameter that gives one named parameter of a probability distribution and its numeric value, such as alpha = 48 for a beta distribution." []
 is_a: STATO:0000742 ! probability distribution parameter
 property_value: IAO:0000116 "Definition source read 2026-11-22, Alarid-Escudero et al. 2023, Table 2, which gives each parameter its distribution with numeric parameter values, for example gamma(30, 200) for the disease onset rate, and section 7 on their use in the probabilistic sensitivity analysis. Read in the authors' arXiv version 4 (2001.07824v4, 31 March 2022) of the published paper. Davis et al. 2014, NICE DSU TSD 15, section 4.5.1 (https://doi.org/10.15131/shef.data.33746482.v1), names individual distribution parameters, the Weibull shape and scale. The example alpha = 48 for a beta distribution is illustrative. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)." xsd:string
-property_value: IAO:0000116 "Structured and authoritative where given; the text of the application profile field rheop:distributionParameterText, which replaces the obsolete data property RHEO_2000015, is then a copy for display." xsd:string
+property_value: IAO:0000116 "Structured and authoritative where given; the text of the application profile field rheop:distributionParameterText, which replaces the former data property RHEO_2000015, is then a copy for display." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, Table 2 and section 7" xsd:string
@@ -2778,20 +2575,6 @@ property_value: IAO:0000119 "Leusder et al. 2024. Toward value-based care using 
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 
 [Term]
-id: RHEO:0000152
-name: obsolete cost adjustment process
-def: "OBSOLETE. A costing process in which a cost record is converted to another currency, inflated or deflated to another price year, or discounted to a base year, using a stated factor." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Currency and price year adjustment only, so discounting is no longer included. The 0.5.1 meaning is the term cost adjustment process (RHEO_0000178). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, cost adjustment process (RHEO_0000178), is narrower than this term. Uses of this term for discounting, for example the discounting of future costs, fall outside RHEO_0000178 and must be checked before they are moved; discounting process (RHEO_0000157) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000157
-consider: RHEO:0000178
-
-[Term]
 id: RHEO:0000153
 name: cost comparison process
 def: "A costing process in which the costs of two alternatives are compared, producing an incremental cost record, such as the difference in mean cost between a new treatment and standard care." []
@@ -2811,25 +2594,11 @@ def: "A costing process in which a cost is estimated by a statistical model or a
 is_a: OBI:0200000 ! data transformation
 is_a: RHEO:0000073 ! costing process
 property_value: IAO:0000116 "Definition source read 2026-11-22, Špacírová et al. 2020 (PMC8149350), section Methodology of estimating costs, paragraph 1, 'Top-down costing apportions expenditure accumulated at each organisational cost centre down to units of activity', the section Activity-based costing (ABC), and Table 3, which lists step-down allocation among the overhead methods. For Mihaylova et al. 2011 only the abstract was read, which names statistical methods for costs such as generalised linear models and two-part models. PMC, Europe PMC and Wiley refused automated access to the full text (CC BY), which was not bypassed. The example of a statistical model was reworded on that date to what the abstract supports; a curator could read the full text in a browser and restore the regression example if it is supported there. Drummond et al. 2015, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)." xsd:string
-property_value: IAO:0000116 "The method is stated with the application profile field rheop:estimationMethod, which replaces the obsolete data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation." xsd:string
+property_value: IAO:0000116 "The method is stated with the application profile field rheop:estimationMethod, which replaces the former data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Špacírová et al. 2020. A general framework for classifying costing methods for economic evaluation of health care. https://doi.org/10.1007/s10198-019-01157-9 Supporting: Mihaylova et al. 2011. Review of statistical methods for analysing healthcare resources and costs. https://doi.org/10.1002/hec.1653 (abstract only)" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000155
-name: obsolete opportunity cost record
-def: "OBSOLETE. A cost record recording the value of the best alternative use forgone when a resource is used in a stated way, in money or in health (such as QALYs forgone), which names that forgone alternative as an intervention or a kind of care process." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Narrowed. Money only, so health forgone in QALYs is no longer included. The 0.5.1 meaning is the term opportunity cost record (RHEO_0000179). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000116 "The candidate named with consider, opportunity cost record (RHEO_0000179), is narrower than this term. Uses of this term for health forgone in QALYs, for example health forgone recorded in QALYs, fall outside RHEO_0000179 and must be checked before they are moved; health opportunity cost record (RHEO_0000156) is also named with consider (audit round 3, 10 December 2026). Until the audit round 3 fix of the same day this term named the successor with term replaced by, which tools read as an instruction to move every use." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000229
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:0000156
-consider: RHEO:0000179
 
 [Term]
 id: RHEO:0000156
@@ -2877,19 +2646,6 @@ property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
 property_value: IAO:0000119 "Department of Health and Social Care 2023, updated 2026. 2024 voluntary scheme for branded medicines pricing, access and growth (May 2026 update), paragraph 6.5 and glossary. https://www.gov.uk/government/publications/2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth" xsd:string
 property_value: IAO:0000119 "Hernandez et al. 2020. Changes in list prices, net prices, and discounts for branded drugs in the US, 2007-2018. https://doi.org/10.1001/jama.2020.1012" xsd:string
 property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-
-[Term]
-id: RHEO:0000159
-name: obsolete household income record
-def: "OBSOLETE. A household income data item recording the total income of a household over a stated period, in a stated currency." []
-property_value: IAO:0000112 "The total income of a household in 2025, in the local currency." xsd:string
-property_value: IAO:0000116 "Made obsolete in version 0.5.0 (decision of the curators, 15 November 2026), because it duplicated OMRSE household income (OMRSE_00000929), under which it sat. Stating a period and a currency is not a differentia, since every income datum has both. Use OMRSE household income. The term was added in the 0.5.0 drafts, split from household economic record (RHEO_0000081, obsolete since 0.5.1; its 0.5.1 meaning, household consumption expenditure record, is RHEO_0000175), and was never in a release." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 IAO:0000228
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-replaced_by: OMRSE:00000929
 
 [Term]
 id: RHEO:0000160
@@ -3079,7 +2835,7 @@ relationship: RHEO:1000049 RHEO:0000072 ! under perspective perspective specific
 property_value: IAO:0000116 "A cost record is not a cost estimate (RHEO_0000013): the record says what a valuation produced, the estimate is an input of a model. When an estimated cost record is used as a model input, record a cost estimate that is derived from it (taken from the dataset or derived from the record) and assign that estimate." xsd:string
 property_value: IAO:0000116 "Definition source checked on 21 November 2026 (Open access full text via Europe PMC, PMC12559562 (definitions of cost and costing approaches); CHEERS 2022 full text (BMJ open access) via Europe PMC, PMC8749494, Table 1 checklist)." xsd:string
 property_value: IAO:0000116 "Money only. Health forgone, in QALYs or other health units, is recorded as a health opportunity cost record (RHEO_0000156), which is not a cost record." xsd:string
-property_value: IAO:0000116 "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the obsolete data property RHEO_2000009) for an estimate. The record rules check each kind." xsd:string
+property_value: IAO:0000116 "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the former data property RHEO_2000009) for an estimate. The record rules check each kind." xsd:string
 property_value: IAO:0000116 "Who bears the cost is stated with 'cost borne by' (RHEO_1000120). A perspective that lists the bearers it counts ('counts costs borne by') rejects a cost record borne by anyone else; a perspective without such a list counts every bearer (as a societal perspective does)." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
@@ -3145,7 +2901,7 @@ is_a: OBI:0200000 ! data transformation
 is_a: RHEO:0000073 ! costing process
 relationship: OBI:0000293 RHEO:0000082 ! has specified input monetary conversion rate estimate
 relationship: OBI:0000293 RHEO:0000172 ! has specified input cost record
-property_value: IAO:0000116 "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the obsolete data property RHEO_2000089, and the record rules check that the currency and price year fit the kind." xsd:string
+property_value: IAO:0000116 "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the former data property RHEO_2000089, and the record rules check that the currency and price year fit the kind." xsd:string
 property_value: IAO:0000116 "Definition source checked on 21 November 2026 (PMG36 PDF downloaded from nice.org.uk (https://www.nice.org.uk/process/pmg36, 'Last updated: 13 October 2026'), page 75)." xsd:string
 property_value: IAO:0000116 "Definition source read 2026-11-21 and not read again on 2026-11-22, NICE PMG36 sections 4.4.12 and 4.4.13, PDF page 75, as the note of 21 November 2026 records. nice.org.uk refuses automated fetches, and this was not worked around. Turner et al. 2025 (PMC12559562), section Cost Adjustments, subsections Inflation Adjustments and Currency Changes, read 22 November 2026, agrees. Drummond et al. 2015, cited before as a second source, was not read, so it is no longer cited (curator decision, 22 November 2026)." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
@@ -4430,7 +4186,7 @@ is_a: STATO:0000557 ! computed from
 id: RHEO:1000049
 name: under perspective
 def: "Relates a cost record, a costing process, a decision problem or an economic model to the perspective specification it follows." []
-property_value: IAO:0000116 "Authoritative for perspective (0.3.0). The application profile field rheop:perspectiveLabel, which replaces the obsolete data property RHEO_2000027, is a label only." xsd:string
+property_value: IAO:0000116 "Authoritative for perspective (0.3.0). The application profile field rheop:perspectiveLabel, which replaces the former data property RHEO_2000027, is a label only." xsd:string
 property_value: IAO:0000116 "Definition source checked on 21 November 2026 (PMG36 PDF section 4.2.7 and reference-case table; CHEERS 2022 Table 1 item 8)." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
@@ -4837,18 +4593,6 @@ range: RHEO:0000064 ! state description
 is_a: IAO:0000136 ! is about
 
 [Typedef]
-id: RHEO:1000091
-name: obsolete records opened state
-def: "OBSOLETE. Relates a possibility change record to the state description of the state that became open." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Different subject. It now relates a programme or an institutional directive, not a possibility change record, to the state it opened. The 0.5.1 meaning is the term opens state (RHEO_1000122). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 OMO:0001000
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:1000122
-
-[Typedef]
 id: RHEO:1000092
 name: revises scheme version
 def: "Relates a classification revision record to the classification scheme version that was revised." []
@@ -5131,18 +4875,6 @@ property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
 domain: RHEO:0000143 ! probabilistic analysis draw set
 range: RHEO:0000031 ! model run
 is_a: OBI:0000295 ! is specified input of
-
-[Typedef]
-id: RHEO:1000116
-name: obsolete records opened area
-def: "OBSOLETE. Relates a possibility change record to the geographic area in which the state became open, where the opening was local." []
-property_value: IAO:0000116 "Made obsolete in version 0.5.1, because its meaning changed after version 0.4.0 (decision of the curators, 22 November 2026). Different subject. It now relates a programme or an institutional directive, not a possibility change record, to the area where a state opened. The 0.5.1 meaning is the term opens state in area (RHEO_1000123). The label and definition of this obsolete term are those of version 0.4.0." xsd:string
-property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
-property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731
-property_value: IAO:0000231 OMO:0001000
-property_value: isDefinedBy http://purl.obolibrary.org/obo/rheo.owl
-is_obsolete: true
-consider: RHEO:1000123
 
 [Typedef]
 id: RHEO:1000117

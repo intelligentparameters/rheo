@@ -52,7 +52,7 @@ Each class has one asserted parent. A second asserted parent is allowed only whe
 
 - Terms of other ontologies are used by their own IRIs and are not redefined. A new imported term must be added to its term list in `src/ontology/imports/` (for example `obi_terms.txt`), because the import modules are built from those lists only; declaring the term in Protege is not enough.
 - New RHEO identifiers are allocated by the curators, following [docs/id-policy.md](docs/id-policy.md). Identifiers are never reused.
-- A term is withdrawn by making it obsolete, never by deleting it, as described in README.md under "Versioning and deprecation".
+- From the first release with OBO PURLs, a term is withdrawn by making it obsolete, never by deleting it, as described in README.md under "Versioning and deprecation".
 
 ## How changes are made
 

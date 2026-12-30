@@ -28667,7 +28667,7 @@
    "editor_notes": [
     "A further source on the RNI typology is in preparation and not yet citable.",
     "Definition source checked on 21 November 2026 (Feinstein: abstract only, PubMed 4000199 via NCBI E-utilities (NEJM full text paywalled). Harrison: open access full text via Europe PMC, PMC8577172, section on implications for statistics. Baines 2008 (Pharmaceutical Journal 281, 629-630) could not be read: only a bibliographic record was found). The definition was reworded on that date so that it says only what the source supports.",
-    "The reason is given with the application profile field rheop:rniExclusionReason, which replaces the obsolete data property RHEO_2000080. Recording the missing evidence (a record of the opened state) lets the rule classify it.",
+    "The reason is given with the application profile field rheop:rniExclusionReason, which replaces the former data property RHEO_2000080. Recording the missing evidence (a record of the opened state) lets the rule classify it.",
     "The sources support the two non-entity causes of a recorded difference. Leaving such a record unclassified under the RNI rule is RHEO's own design."
    ],
    "page_path": "/types/unclassified-transition-record",
@@ -29434,7 +29434,7 @@
    "review_status": "Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.",
    "editor_notes": [
     "Definition source read 2026-11-22, Alarid-Escudero et al. 2023, Table 2, which gives each parameter its distribution with numeric parameter values, for example gamma(30, 200) for the disease onset rate, and section 7 on their use in the probabilistic sensitivity analysis. Read in the authors' arXiv version 4 (2001.07824v4, 31 March 2022) of the published paper. Davis et al. 2014, NICE DSU TSD 15, section 4.5.1 (https://doi.org/10.15131/shef.data.33746482.v1), names individual distribution parameters, the Weibull shape and scale. The example alpha = 48 for a beta distribution is illustrative. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026).",
-    "Structured and authoritative where given; the text of the application profile field rheop:distributionParameterText, which replaces the obsolete data property RHEO_2000015, is then a copy for display."
+    "Structured and authoritative where given; the text of the application profile field rheop:distributionParameterText, which replaces the former data property RHEO_2000015, is then a copy for display."
    ],
    "page_path": "/types/distribution-parameter-specification",
    "page_url": "https://healtheconomics.wiki/types/distribution-parameter-specification",
@@ -31497,7 +31497,7 @@
    "review_status": "Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.",
    "editor_notes": [
     "Definition source read 2026-11-22, Špacírová et al. 2020 (PMC8149350), section Methodology of estimating costs, paragraph 1, 'Top-down costing apportions expenditure accumulated at each organisational cost centre down to units of activity', the section Activity-based costing (ABC), and Table 3, which lists step-down allocation among the overhead methods. For Mihaylova et al. 2011 only the abstract was read, which names statistical methods for costs such as generalised linear models and two-part models. PMC, Europe PMC and Wiley refused automated access to the full text (CC BY), which was not bypassed. The example of a statistical model was reworded on that date to what the abstract supports; a curator could read the full text in a browser and restore the regression example if it is supported there. Drummond et al. 2015, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026).",
-    "The method is stated with the application profile field rheop:estimationMethod, which replaces the obsolete data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation."
+    "The method is stated with the application profile field rheop:estimationMethod, which replaces the former data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation."
    ],
    "page_path": "/types/cost-estimation-process",
    "page_url": "https://healtheconomics.wiki/types/cost-estimation-process",
@@ -35875,7 +35875,7 @@
    "version": "0.5.1",
    "review_status": "Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.",
    "editor_notes": [
-    "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the obsolete data property RHEO_2000009) for an estimate. The record rules check each kind.",
+    "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the former data property RHEO_2000009) for an estimate. The record rules check each kind.",
     "Who bears the cost is stated with 'cost borne by' (RHEO_1000120). A perspective that lists the bearers it counts ('counts costs borne by') rejects a cost record borne by anyone else; a perspective without such a list counts every bearer (as a societal perspective does).",
     "A cost record is not a cost estimate (RHEO_0000013): the record says what a valuation produced, the estimate is an input of a model. When an estimated cost record is used as a model input, record a cost estimate that is derived from it (taken from the dataset or derived from the record) and assign that estimate.",
     "Money only. Health forgone, in QALYs or other health units, is recorded as a health opportunity cost record (RHEO_0000156), which is not a cost record.",
@@ -37256,7 +37256,7 @@
    "version": "0.5.1",
    "review_status": "Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.",
    "editor_notes": [
-    "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the obsolete data property RHEO_2000089, and the record rules check that the currency and price year fit the kind.",
+    "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the former data property RHEO_2000089, and the record rules check that the currency and price year fit the kind.",
     "Definition source read 2026-11-21 and not read again on 2026-11-22, NICE PMG36 sections 4.4.12 and 4.4.13, PDF page 75, as the note of 21 November 2026 records. nice.org.uk refuses automated fetches, and this was not worked around. Turner et al. 2025 (PMC12559562), section Cost Adjustments, subsections Inflation Adjustments and Currency Changes, read 22 November 2026, agrees. Drummond et al. 2015, cited before as a second source, was not read, so it is no longer cited (curator decision, 22 November 2026).",
     "Definition source checked on 21 November 2026 (PMG36 PDF downloaded from nice.org.uk (https://www.nice.org.uk/process/pmg36, 'Last updated: 13 October 2026'), page 75)."
    ],

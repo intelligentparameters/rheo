@@ -4,6 +4,18 @@
 
 0.5.1 is the first release built with the OBO Ontology Development Kit (ODK 1.6.1). The ODK set-up of 20 and 21 November 2026 is described in `ODK-SETUP-NOTES.md`. Version 0.5.0 was prepared but never published as a file release; the previous published release is 0.4.0 (Zenodo, https://doi.org/10.5281/zenodo.24057151). Release tags take the form vYYYY-MM-DD (v2026-11-21 for 0.5.1).
 
+### Obsolete terms taken out before the first OBO release (30 December 2026, issue 4)
+
+The release date and the version IRIs stay 2026-11-21. The 103 obsolete terms (18 classes, 2 object properties, 77 data properties, 5 datatypes and 1 annotation property) are no longer in the ontology. None of them was ever released with an OBO PURL, and terms released with one have to stay, so this was the last moment to take them out. The 239 live terms keep their identifiers, labels, definitions and axioms; six editor notes now say "former" where they said "obsolete".
+
+- **History.** `iri-map.tsv` keeps a row for each of the 103, with the status retired and the label without the word obsolete. Three new columns give the term that replaces it, the terms to consider, and the reason. `profile/crosswalk-0.5.1.tsv` is unchanged.
+- **Numbers.** The 103 numbers are reserved and listed in `docs/id-policy.md`.
+- **Mappings.** The 6 rows of `rheo-obo.sssom.tsv` whose subject was an obsolete class were taken out, which leaves 73. No row of `rheo-heo.sssom.tsv` changed.
+- **Policy.** README.md, CONTRIBUTING.md and `docs/id-policy.md` now say that the rule never to delete a term applies from the first release with OBO PURLs. `docs/building-on-rheo.md` says how to replace a retired term.
+- **Demonstration.** The check that every obsolete record field names its successor is replaced by two checks: no data property or datatype is left, and no retired term is in the ontology while `iri-map.tsv` lists exactly the terms that are.
+
+Entries below this one, and the counts in them, describe the files as they were before this change.
+
 ### Fixes after the first outside review (27 December 2026)
 
 The release date and the version IRIs stay 2026-11-21. No RHEO term, axiom or mapping changed; `rheo-base` and `rheo-rni` are identical to the files before.
@@ -68,13 +80,13 @@ Applied on 22 November 2026 after the definitions and the modelling fixes. The r
 
 ### Changes of meaning since 0.4.0
 
-RHEO 0.4.0 was published on 8 November 2026 (Zenodo, https://doi.org/10.5281/zenodo.24057151, and BioPortal). This table compares every 0.4.0 term with 0.5.1 and records, term by term, whether the term still denotes the same things. Where it does not, the term has a new ID and the 0.4.0 ID is kept as an obsolete term that keeps its 0.4.0 definition and points to the new term. Where it does, the edit is recorded as a clarification and the ID is kept. The comparison covered labels, definitions, named parents, and the domains and ranges of properties, using the 0.4.0 OWL file in the healtheconomics-ontologies repository.
+RHEO 0.4.0 was published on 8 November 2026 (Zenodo, https://doi.org/10.5281/zenodo.24057151, and BioPortal). This table compares every 0.4.0 term with 0.5.1 and records, term by term, whether the term still denotes the same things. Where it does not, the term has a new ID and the 0.4.0 ID is retired; `iri-map.tsv` points to the new term. Where it does, the edit is recorded as a clarification and the ID is kept. The comparison covered labels, definitions, named parents, and the domains and ranges of properties, using the 0.4.0 OWL file in the healtheconomics-ontologies repository.
 
 Terms whose IRI moved from healtheconomics.wiki to purl.obolibrary.org keep their number unless this table gives a new ID. iri-map.tsv gives both forms for every term.
 
 #### Terms with a new ID, and obsoletions
 
-| 0.4.0 ID | 0.4.0 label | What changed | Decision | New ID | Annotation on the obsolete term |
+| 0.4.0 ID | 0.4.0 label | What changed | Decision | New ID | What to use instead (as in `iri-map.tsv`) |
 |---|---|---|---|---|---|
 | RHEO_0000003 | clinical event | Narrowed. Death and disease progression are no longer clinical events. A clinical event is now a clinically relevant occurrence in a living person, at a point in time or over a time interval, other than death; death is a process boundary and disease progression a state change process. | New ID | RHEO_0000170 (clinical event) | consider RHEO_0000170 and RHEO_0000063 (death) and RHEO_0000111 (state change process) |
 | RHEO_0000047 | emergency department attendance | Broadened and changed in kind. Now a health care encounter that includes virtual attendances. | New ID | RHEO_0000171 (emergency department attendance) | term replaced by RHEO_0000171 |
@@ -93,7 +105,7 @@ Terms whose IRI moved from healtheconomics.wiki to purl.obolibrary.org keep thei
 | RHEO_0000124 | possibility change process | Made obsolete in 0.5.0 as out of scope. No replacement. | Obsolete since 0.5.0 |  | none |
 | RHEO_0000128 | possibility change record | Made obsolete in 0.5.0 as out of scope. | Obsolete since 0.5.0 |  | none; an editor note names opens state (RHEO_1000122), because a class should not name a relation with consider (audit item A2) |
 
-Each obsolete term is labelled "obsolete" followed by its 0.4.0 label, keeps its 0.4.0 definition with the prefix OBSOLETE., and carries owl:deprecated true and an obsolescence reason. The new term carries the 0.5.1 label, definition and axioms.
+The retired terms are not in the ontology since 30 December 2026. "Made obsolete" in the table is what was done to them before that. The new term carries the 0.5.1 label, definition and axioms.
 
 
 #### Clarifications (same ID, same referents)

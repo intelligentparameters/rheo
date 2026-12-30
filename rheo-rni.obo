@@ -90,7 +90,7 @@ def: "A transition record that the RNI rule (the replacement, novation and innov
 is_a: RHEO:0000067 ! transition record
 property_value: IAO:0000116 "A further source on the RNI typology is in preparation and not yet citable." xsd:string
 property_value: IAO:0000116 "Definition source checked on 21 November 2026 (Feinstein: abstract only, PubMed 4000199 via NCBI E-utilities (NEJM full text paywalled). Harrison: open access full text via Europe PMC, PMC8577172, section on implications for statistics. Baines 2008 (Pharmaceutical Journal 281, 629-630) could not be read: only a bibliographic record was found). The definition was reworded on that date so that it says only what the source supports." xsd:string
-property_value: IAO:0000116 "The reason is given with the application profile field rheop:rniExclusionReason, which replaces the obsolete data property RHEO_2000080. Recording the missing evidence (a record of the opened state) lets the rule classify it." xsd:string
+property_value: IAO:0000116 "The reason is given with the application profile field rheop:rniExclusionReason, which replaces the former data property RHEO_2000080. Recording the missing evidence (a record of the opened state) lets the rule classify it." xsd:string
 property_value: IAO:0000116 "The sources support the two non-entity causes of a recorded difference. Leaving such a record unclassified under the RNI rule is RHEO's own design." xsd:string
 property_value: IAO:0000117 https://orcid.org/0000-0001-9502-4678
 property_value: IAO:0000117 https://orcid.org/0009-0006-0231-3731

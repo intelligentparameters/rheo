@@ -21,7 +21,7 @@ middle-income scenario uses the ISO user-assigned country code XA and the ISO te
   6-8. Traces   the briefing's question; a result traced to its evidence; a result traced down to the persons behind it
   9. Hooks      the operational readings of 'requires' and 'is confidential' (ops/*.rq) are tested
   10. Worked evaluation  worked_evaluation.py traces one result and plants eighteen errors; each must be caught"""
-import json, os, sys, glob, re, subprocess
+import csv, json, os, sys, glob, re, subprocess
 from rdflib import Graph, Namespace, URIRef, Literal
 from rdflib.namespace import RDFS, OWL, RDF, XSD
 import pyshacl, owlrl
@@ -82,7 +82,7 @@ NSCEN = len(SCEN) - 1   # shared.ttl is not a scenario
 say("## 1. Terms")
 terms = {s for s in ont.subjects() if str(s).startswith(str(R))}
 miss = [short(t) for t in terms if not (ont.value(t, RDFS.label) and ont.value(t, OBO.IAO_0000115) and (ont.value(t, OBO.IAO_0000119) or str(ont.value(t, OWL.deprecated)).lower() == 'true'))]
-check(f"{len(terms)} RHEO terms (core and both modules) have a label and a definition, and every live term a definition source (obsolete terms carry none since audit round 1)", not miss, ", ".join(miss))
+check(f"{len(terms)} RHEO terms (core and both modules) have a label and a definition, and every live term a definition source", not miss, ", ".join(miss))
 NAMED = set(re.findall(r"\bobo:([A-Za-z]+_\d+)\b", EDIT_TXT + UNC_TXT)) | {str(x).rsplit("/", 1)[-1] for tr in rni for x in tr}
 classes = {c for c in ont.subjects(RDF.type, OWL.Class) if str(c).startswith(str(OBO)) and str(c)[len(str(OBO)):] in NAMED}
 nodef = [short(c) for c in classes if not (ont.value(c, OBO.IAO_0000115) or ont.value(c, URIRef("http://www.w3.org/2004/02/skos/core#definition")))]
@@ -95,15 +95,18 @@ stale = sorted(x_ for x_ in NO_SOURCE_DEFINITION if x_ not in exempt)
 check(f"All {len(classes)} classes, including the reused ones, have a definition, apart from {len(exempt)} documented exemptions (imported classes whose own source gives none)", not nodef and not stale,
       "; ".join(["no definition: " + ", ".join(nodef)] * bool(nodef) + ["exemption no longer needed: " + ", ".join(stale)] * bool(stale)
                 + ["exempt: " + ", ".join(f"{x_} ({NO_SOURCE_DEFINITION[x_]})" for x_ in exempt)] * bool(exempt)))
-# audit round 2 fix (F5): record fields moved to the application profile, so no live data property or datatype is left,
-# and every obsolete one names its successor with oboInOwl:consider
-CONSIDER = URIRef("http://www.geneontology.org/formats/oboInOwl#consider")
+# audit round 2 fix (F5): record fields moved to the application profile, so no data property or datatype is left. The former ones,
+# and the other terms retired before the first OBO release (issue 4), are only in iri-map.tsv, which says what to use instead
+IRI_MAP = list(csv.DictReader(open(os.path.join(os.path.dirname(HERE), "iri-map.tsv"), encoding="utf-8"), delimiter="\t"))
+RETIRED = {r_["rheo_id"][5:]: r_ for r_ in IRI_MAP if r_["status"] == "retired"}
 dprops = {s for g_ in (core, rni) for s in g_.subjects(RDF.type, OWL.DatatypeProperty) if str(s).startswith(str(R))}
 dtypes = {s for g_ in (core, rni) for s in g_.subjects(RDF.type, RDFS.Datatype) if str(s).startswith(str(R))}
-live_dp = sorted(short(s) for s in dprops | dtypes if str(ont.value(s, OWL.deprecated)).lower() != "true")
-no_consider = sorted(short(s) for s in dprops | dtypes if str(ont.value(s, OWL.deprecated)).lower() == "true" and short(s) != "2000068" and ont.value(s, CONSIDER) is None)
-check(f"No live RHEO data property or datatype is left ({len(dprops)} data properties and {len(dtypes)} datatypes, all obsolete), and each one made obsolete in 0.5.1 names its successor with oboInOwl:consider",
-      not live_dp and not no_consider, "; ".join(["live: " + ", ".join(live_dp)] * bool(live_dp) + ["no consider: " + ", ".join(no_consider)] * bool(no_consider)))
+check("No RHEO data property or datatype is left", not dprops and not dtypes, ", ".join(sorted(short(s) for s in dprops | dtypes)))
+back = sorted(short(t_) for t_ in terms if short(t_) in RETIRED)
+unlisted = sorted({short(t_) for t_ in terms} ^ {r_["rheo_id"][5:] for r_ in IRI_MAP if r_["status"] == "live"})
+no_advice = sorted(k_ for k_, r_ in RETIRED.items() if not (r_["replaced_by"] or r_["consider"] or r_["note"]))
+check(f"None of the {len(RETIRED)} retired terms is in the ontology, iri-map.tsv lists exactly the terms that are, and it says for each retired term what to use instead or why there is nothing",
+      not back and not unlisted and not no_advice, "; ".join(["back: " + ", ".join(back)] * bool(back) + ["not as listed: " + ", ".join(unlisted)] * bool(unlisted) + ["no advice: " + ", ".join(no_advice)] * bool(no_advice)))
 dt_defs = [short(s) for s in dtypes if core.value(s, OWL.equivalentClass) is not None]
 check("No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)", not dt_defs, ", ".join(dt_defs))
 
