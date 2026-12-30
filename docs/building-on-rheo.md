@@ -17,7 +17,7 @@ The RHEO PURLs do not resolve until the OBO Foundry has accepted RHEO and merged
 
 ROBOT and Protege read such a catalogue (`--catalog catalog-v001.xml` in ROBOT). Refresh the local copy whenever RHEO is rebuilt. The version IRI stays the same until the release date is set at publication, so the copy is the only way to know which build was used. Record its SHA-256 beside the import.
 
-The RNI typology is a separate product, `rheo-rni.owl`, which imports `rheo.owl`. Import it as well only if you use the five RNI classes.
+`rheo.owl` holds every RHEO term, including the uncertainty module and the five classes of the RNI typology. If you load the imported ontologies yourself, use `rheo-base.owl`, which has RHEO's own axioms only.
 
 ## Move IRIs with iri-map.tsv
 

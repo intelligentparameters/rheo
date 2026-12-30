@@ -25,24 +25,6 @@ entries:
 - exact: /rheo-base.json
   replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-base.json
 
-- exact: /rheo-core.owl
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.owl
-
-- exact: /rheo-core.obo
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.obo
-
-- exact: /rheo-core.json
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-core.json
-
-- exact: /rheo-rni.owl
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.owl
-
-- exact: /rheo-rni.obo
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.obo
-
-- exact: /rheo-rni.json
-  replacement: https://raw.githubusercontent.com/intelligentparameters/rheo/main/rheo-rni.json
-
 ## application profile (audit round 2, F5); the profile namespace is http://purl.obolibrary.org/obo/rheo/profile#
 - exact: /profile
   replacement: https://github.com/intelligentparameters/rheo/tree/main/profile

@@ -4,6 +4,18 @@
 
 0.5.1 is the first release built with the OBO Ontology Development Kit (ODK 1.6.1). The ODK set-up of 20 and 21 November 2026 is described in `ODK-SETUP-NOTES.md`. Version 0.5.0 was prepared but never published as a file release; the previous published release is 0.4.0 (Zenodo, https://doi.org/10.5281/zenodo.24057151). Release tags take the form vYYYY-MM-DD (v2026-11-21 for 0.5.1).
 
+### Simpler release files (30 December 2026, issue 3)
+
+RHEO is now released as two files, `rheo` and `rheo-base`, each in OWL, OBO and JSON. No RHEO term, identifier, definition or mapping changed.
+
+- **RNI typology in the main file.** The five classes of the replacement, novation and innovation typology (RHEO_0000068, 0000069, 0000070, 0000131 and 0000133) are now in `rheo.owl` and `rheo-base.owl`, so both hold all 239 terms. They are edited in `src/ontology/components/rheo-rni.owl`. `rheo-rni.owl` is no longer released.
+- **Files dropped.** `rheo-core` had no known user. `rheo-full` had the same content as `rheo`; the build still makes it, but it is not committed or listed as a product.
+- **Standard ODK rules.** The copied rules for base and full are gone from `rheo.Makefile`, so an ODK update reaches them. `rheo-base` no longer has the labels of IAO_0000109 (measurement datum) and OMRSE_00000929 (household income) or the declaration of OMO_0003000 (abbreviation) as a synonym type. `rheo.owl` still has them.
+- **UBERON import.** The labels of UBERON_0000465 (material anatomical entity) and UBERON_0000477 (anatomical cluster) now come from a small import module, `uberon_import.owl`, which also brings their definitions, cross-references and the subclass link between the two.
+- **Release date.** It is no longer fixed in the build. A release gets the date of the day it is built, or the date given with `VERSION=YYYY-MM-DD`. The files here were built with 2026-11-21, so the version IRIs are the same as before. CONTRIBUTING.md lists what is still changed by hand.
+- **Workflows.** `docs` is out of the ODK workflows, because GitHub Pages is not in use. `built_checks` and `release_checks` check `rheo.owl` only.
+- **Mappings and addresses.** The rows for the RNI classes, `iri-map.tsv`, the PURL configuration and the registry entry name `rheo.owl` in place of `rheo-rni.owl`.
+
 ### Obsolete terms taken out before the first OBO release (30 December 2026, issue 4)
 
 The release date and the version IRIs stay 2026-11-21. The 103 obsolete terms (18 classes, 2 object properties, 77 data properties, 5 datatypes and 1 annotation property) are no longer in the ontology. None of them was ever released with an OBO PURL, and terms released with one have to stay, so this was the last moment to take them out. The 239 live terms keep their identifiers, labels, definitions and axioms; six editor notes now say "former" where they said "obsolete".
@@ -14,7 +26,7 @@ The release date and the version IRIs stay 2026-11-21. The 103 obsolete terms (1
 - **Policy.** README.md, CONTRIBUTING.md and `docs/id-policy.md` now say that the rule never to delete a term applies from the first release with OBO PURLs. `docs/building-on-rheo.md` says how to replace a retired term.
 - **Demonstration.** The check that every obsolete record field names its successor is replaced by two checks: no data property or datatype is left, and no retired term is in the ontology while `iri-map.tsv` lists exactly the terms that are.
 
-Entries below this one, and the counts in them, describe the files as they were before this change.
+Entries below this one, and the counts and file names in them, describe the files as they were before this change.
 
 ### Fixes after the first outside review (27 December 2026)
 

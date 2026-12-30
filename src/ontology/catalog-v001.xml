@@ -13,7 +13,8 @@
     <uri name="http://purl.obolibrary.org/obo/rheo/imports/pdro_import.owl" uri="imports/pdro_import.owl" />
     <uri name="http://purl.obolibrary.org/obo/rheo/imports/trans_import.owl" uri="imports/trans_import.owl" />
     <uri name="http://purl.obolibrary.org/obo/rheo/imports/ncbitaxon_import.owl" uri="imports/ncbitaxon_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/imports/uberon_import.owl" uri="imports/uberon_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/rheo/components/rheo-rni.owl" uri="components/rheo-rni.owl" />
     <uri name="http://purl.obolibrary.org/obo/rheo/components/rheo-uncertainty.owl" uri="components/rheo-uncertainty.owl" />
   </group>
-  <uri name="http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/rheo.owl" uri="rheo.owl" />
 </catalog>

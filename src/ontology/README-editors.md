@@ -25,7 +25,3 @@ sh run.sh make update_repo
 run.bat make update_repo
 ```
 (Windows)
-
-## RHEO: the RNI edit file on a fresh clone
-
-`rheo-rni-edit.owl` imports the main release by its version IRI, and `catalog-v001.xml` points that IRI at `src/ontology/rheo.owl`, which is a build product and is not committed. On a fresh clone, build the release first (`sh run.sh make prepare_release`) before opening `rheo-rni-edit.owl` in Protege or running ROBOT on it. The committed copy at the repository root, `rheo.owl`, is the same file once the release has been built.

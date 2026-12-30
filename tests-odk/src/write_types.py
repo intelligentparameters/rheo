@@ -22,24 +22,24 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PKG = os.path.dirname(HERE)
 R = Namespace("http://purl.obolibrary.org/obo/RHEO_"); OBO = Namespace("http://purl.obolibrary.org/obo/")
 CONCEPT = "https://healtheconomics.wiki/concept/"; SITE = "https://healtheconomics.wiki"
 ROOT = os.path.dirname(PKG)   # the repository root, where the release files are
-# Every term is defined by rheo.owl, and the release merges the uncertainty component into it, so the terms of the two modules
+# Every term is defined by rheo.owl, and the release merges the two components into it, so the terms of the two modules
 # are told apart by the source file that defines them. A module file also repeats the annotations of a few core terms it uses.
 def source_text(name): return open(os.path.join(ROOT, "src", "ontology", name), encoding="utf-8").read()
 def defined_in(name): return {R[i] for i in re.findall(r"^AnnotationAssertion\(rdfs:isDefinedBy obo:RHEO_(\d{7}) ", source_text(name), re.M)}
-CORE_TERMS, RNI_TERMS = defined_in("rheo-edit.owl"), defined_in("rheo-rni-edit.owl")
+CORE_TERMS, RNI_TERMS = defined_in("rheo-edit.owl"), defined_in("components/rheo-rni.owl")
 def module(c): return "core" if c in CORE_TERMS else "RNI module" if c in RNI_TERMS else "uncertainty module"
 SOURCES = {"BFO": "BFO 2020", "IAO": "IAO", "COB": "COB", "OBI": "OBI", "STATO": "STATO", "OGMS": "OGMS", "OMRSE": "OMRSE", "NCBITaxon": "NCBI Taxonomy", "VO": "VO"}
 VERSION = "0.5.1"
 FORMER = {r["rheo_id"][5:]: r["former_iri"] for r in csv.DictReader(open(os.path.join(os.path.dirname(PKG), "iri-map.tsv"), encoding="utf-8"), delimiter="\t")}
 PRODUCT_PURL = {"core": "http://purl.obolibrary.org/obo/rheo.owl", "uncertainty module": "http://purl.obolibrary.org/obo/rheo.owl",
-                "RNI module": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"}
+                "RNI module": "http://purl.obolibrary.org/obo/rheo.owl"}
 REVIEW = ("Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.")
 
 def load(*files):
     g = Graph()
     for f in files: g.parse(os.path.join(PKG, f), format="xml" if f.endswith(".owl") else "turtle")
     return g
-ont = load("../rheo.owl", "../rheo-rni.owl")   # the release files; rheo.owl holds the import modules and the uncertainty component
+ont = load("../rheo.owl")   # the release file; it holds the import modules and the two components
 EXAMPLES = ["examples/rheo-example-u017.ttl", "examples/rheo-example-uncertainty.ttl"] + sorted(
     os.path.relpath(f, PKG) for f in glob.glob(os.path.join(PKG, "examples", "scenarios", "*.ttl"))) + ["examples/rheo-example-edge-cases-valid.ttl"]
 data = load(*EXAMPLES)
@@ -78,7 +78,7 @@ def source(u):
 def slug(label): return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 def sentence(label): return label[:1].upper() + label[1:]
 # the release also states parents that the reasoner inferred; the records show the parent stated in the source files
-STATED = {(OBO[a], OBO[b]) for name in ("rheo-edit.owl", "components/rheo-uncertainty.owl", "rheo-rni-edit.owl")
+STATED = {(OBO[a], OBO[b]) for name in ("rheo-edit.owl", "components/rheo-uncertainty.owl", "components/rheo-rni.owl")
           for a, b in re.findall(r"^SubClassOf\(obo:(\w+) obo:(\w+)\)", source_text(name), re.M)}
 def parent(c):
     ps = sorted((p for p in ont.objects(c, RDFS.subClassOf) if isinstance(p, URIRef)), key=lambda x: ((c, x) not in STATED, not str(x).startswith(str(R)), str(x)))

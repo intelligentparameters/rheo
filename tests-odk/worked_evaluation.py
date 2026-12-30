@@ -21,7 +21,7 @@ OBO_ = Namespace("http://purl.obolibrary.org/obo/")
 DCT = Namespace("http://purl.org/dc/terms/")
 EX = Namespace("https://healtheconomics.wiki/ontologies/rheo/example/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
-ONT = ["../rheo.owl", "../rheo-rni.owl"]   # the release files; rheo.owl holds the import modules and the uncertainty component
+ONT = ["../rheo.owl"]   # the release file; it holds the import modules and the two components
 SHAPES = ["../profile/rheo-profile.ttl", "../profile/rheo-rni-profile.ttl", "../profile/rheo-uncertainty-profile.ttl"]
 DATA = ["examples/rheo-example-u017.ttl", "examples/rheo-example-uncertainty.ttl", "examples/scenarios/shared.ttl",
         "examples/scenarios/s01-appraisal-and-decision.ttl", "examples/scenarios/s06-vaccination.ttl", "examples/scenarios/s08-cohort-to-model.ttl"]

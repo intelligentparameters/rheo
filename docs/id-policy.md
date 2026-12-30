@@ -30,7 +30,7 @@ RHEO_0000000 and the numbers 4000000 to 8999999 are not allocated. A new block n
 
 ## Addresses that do not resolve
 
-The edit file imports the uncertainty component and the import modules by IRIs of the form `http://purl.obolibrary.org/obo/rheo/components/rheo-uncertainty.owl` and `http://purl.obolibrary.org/obo/rheo/imports/<name>_import.owl`. These IRIs are used only while editing, where `src/ontology/catalog-v001.xml` maps them to the files in `src/ontology`. They are not released, and under the PURL configuration they would point at the root of the repository, where the files are not, so they do not resolve. Users never need them, because every released product (rheo.owl, rheo-base.owl, rheo-core.owl and rheo-rni.owl) has the component and the imported terms merged in, and rheo-rni.owl imports rheo.owl by its version IRI, which resolves once the release is tagged.
+The edit file imports the uncertainty component, the RNI component and the import modules by IRIs of the form `http://purl.obolibrary.org/obo/rheo/components/rheo-uncertainty.owl` and `http://purl.obolibrary.org/obo/rheo/imports/<name>_import.owl`. These IRIs are used only while editing, where `src/ontology/catalog-v001.xml` maps them to the files in `src/ontology`. They are not released, and under the PURL configuration they would point at the root of the repository, where the files are not, so they do not resolve. Users never need them, because the released files have the components merged in, and rheo.owl has the imported terms as well.
 
 Reserved numbers in 0.5.1 (unused inside the blocks):
 

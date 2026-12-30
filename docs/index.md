@@ -22,8 +22,6 @@ Version 0.5.1, dated 21 November 2026, is a draft for review and has not been re
 |---|---|
 | Main release | http://purl.obolibrary.org/obo/rheo.owl (also `.obo` and `.json`) |
 | Base release | http://purl.obolibrary.org/obo/rheo/rheo-base.owl |
-| Lean core | http://purl.obolibrary.org/obo/rheo/rheo-core.owl |
-| RNI typology | http://purl.obolibrary.org/obo/rheo/rheo-rni.owl |
 | Mappings | http://purl.obolibrary.org/obo/rheo/mappings/rheo-heo.sssom.tsv and http://purl.obolibrary.org/obo/rheo/mappings/rheo-obo.sssom.tsv |
 | Repository | https://github.com/intelligentparameters/rheo |
 | Issue tracker | https://github.com/intelligentparameters/rheo/issues |
