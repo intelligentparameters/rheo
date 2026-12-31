@@ -23,10 +23,7 @@ namespaces:
   - http://purl.obolibrary.org/obo/RHEO_
 release_artefacts:
   - base
-  - full
-  - custom-rheo-core   # the lean core (rheo-core-terms.txt, 149 terms since audit round 2), rule in src/ontology/rheo.Makefile
-  - custom-rheo-rni    # the RNI typology as its own product, importing rheo.owl (audit round 2, F15), rule in rheo.Makefile
-primary_release: full
+primary_release: full   # rheo.owl is made from it; rheo-full.owl itself is not a release file (issue 3)
 export_formats:
   - owl
   - obo
@@ -41,7 +38,6 @@ robot_relax_options: '--include-subclass-of false'
 ci:
   - github_actions
 workflows:
-  - docs
   - qc
 documentation:
   documentation_system: mkdocs
@@ -197,12 +193,19 @@ import_group:
         - rdfs:label
       base_iris:
         - http://purl.obolibrary.org/obo/NCBITaxon_
+    # UBERON (issue 3): only material anatomical entity and anatomical cluster, which axioms of the OBI and COB modules
+    # name, so that they have labels. From the common-anatomy subset, because the full UBERON file is large.
+    - id: uberon
+      mirror_from: http://purl.obolibrary.org/obo/uberon/releases/2026-11-05/common-anatomy.owl
+      module_type: minimal
+      annotation_properties:
+        - rdfs:label
+      base_iris:
+        - http://purl.obolibrary.org/obo/UBERON_
 
 components:
   products:
-    # rheo-rni.owl left the components in audit round 2 (F15). It is built from src/ontology/rheo-rni-edit.owl as the
-    # custom release artefact rheo-rni and imports the main release; with manage_import_declarations a listed component
-    # would be imported back into the edit file.
+    - filename: rheo-rni.owl
     - filename: rheo-uncertainty.owl
 
 sssom_mappingset_group:

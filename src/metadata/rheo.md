@@ -21,7 +21,7 @@ ontology_purl: http://purl.obolibrary.org/obo/rheo.owl
 products:
   - id: rheo.owl
     title: RHEO
-    description: The main release. Every RHEO term except the replacement, novation and innovation typology, including the uncertainty module, with the parts of the imported ontologies that RHEO uses.
+    description: The main release. Every RHEO term, including the uncertainty module and the replacement, novation and innovation typology, with the parts of the imported ontologies that RHEO uses.
     ontology_purl: http://purl.obolibrary.org/obo/rheo.owl
   - id: rheo.obo
     title: RHEO in OBO format
@@ -43,30 +43,6 @@ products:
     title: RHEO base in OBO Graphs JSON
     description: The base release in OBO Graphs JSON.
     ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-base.json
-  - id: rheo/rheo-core.owl
-    title: RHEO lean core
-    description: A lean core of 147 RHEO terms, without the replacement, novation and innovation typology and the uncertainty module, with the imported terms they use.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-core.owl
-  - id: rheo/rheo-core.obo
-    title: RHEO lean core in OBO format
-    description: The lean core in OBO format.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-core.obo
-  - id: rheo/rheo-core.json
-    title: RHEO lean core in OBO Graphs JSON
-    description: The lean core in OBO Graphs JSON.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-core.json
-  - id: rheo/rheo-rni.owl
-    title: RHEO RNI typology
-    description: The replacement, novation and innovation typology of recorded state transitions. It imports rheo.owl.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-rni.owl
-  - id: rheo/rheo-rni.obo
-    title: RHEO RNI typology in OBO format
-    description: The RNI typology in OBO format.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-rni.obo
-  - id: rheo/rheo-rni.json
-    title: RHEO RNI typology in OBO Graphs JSON
-    description: The RNI typology in OBO Graphs JSON.
-    ontology_purl: http://purl.obolibrary.org/obo/rheo/rheo-rni.json
 dependencies:
   - id: bfo
   - id: ro
@@ -79,6 +55,7 @@ dependencies:
   - id: pdro
   - id: trans
   - id: ncbitaxon
+  - id: uberon
   - id: omo
 taxon:
   id: NCBITaxon:9606

@@ -15069,7 +15069,7 @@
    "version": "0.5.1",
    "review_status": "Alpha (pre-1.0). Checked by two independent reviewers on 16 October 2026 and revised; not yet approved by the creators.",
    "editor_notes": [
-    "Whether a recorded difference reflects a change in the entity, a revision of the classification or a change in what observers know is recorded separately, with records of opened states, classification revision records and knowledge change records. The RNI types of transition records are defined in the RNI module (rheo-rni.ttl), not in the core.",
+    "Whether a recorded difference reflects a change in the entity, a revision of the classification or a change in what observers know is recorded separately, with records of opened states, classification revision records and knowledge change records. The RNI types of transition records are defined in the RNI module (components/rheo-rni.owl).",
     "Definition source checked on 21 November 2026 (Journal of Statistical Software open PDF, https://www.jstatsoft.org/index.php/jss/article/download/v038i08/445 (abstract, section 1.2 and section 2) (section 2); Welton and Ades 2005 abstract only, Europe PMC PMID 16282214 (\"observations are on initial state and final state after a fixed interval of time\"))."
    ],
    "page_path": "/types/transition-record",
@@ -15340,7 +15340,7 @@
    "former_iri": "https://healtheconomics.wiki/ontologies/rheo/RHEO_0000068",
    "machine_readable": {
     "class_iri": "http://purl.obolibrary.org/obo/RHEO_0000068",
-    "ontology_file": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"
+    "ontology_file": "http://purl.obolibrary.org/obo/rheo.owl"
    }
   },
   {
@@ -15609,7 +15609,7 @@
    "former_iri": "https://healtheconomics.wiki/ontologies/rheo/RHEO_0000069",
    "machine_readable": {
     "class_iri": "http://purl.obolibrary.org/obo/RHEO_0000069",
-    "ontology_file": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"
+    "ontology_file": "http://purl.obolibrary.org/obo/rheo.owl"
    }
   },
   {
@@ -15871,7 +15871,7 @@
    "former_iri": "https://healtheconomics.wiki/ontologies/rheo/RHEO_0000070",
    "machine_readable": {
     "class_iri": "http://purl.obolibrary.org/obo/RHEO_0000070",
-    "ontology_file": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"
+    "ontology_file": "http://purl.obolibrary.org/obo/rheo.owl"
    }
   },
   {
@@ -28676,7 +28676,7 @@
    "former_iri": "https://healtheconomics.wiki/ontologies/rheo/RHEO_0000131",
    "machine_readable": {
     "class_iri": "http://purl.obolibrary.org/obo/RHEO_0000131",
-    "ontology_file": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"
+    "ontology_file": "http://purl.obolibrary.org/obo/rheo.owl"
    }
   },
   {
@@ -28952,7 +28952,7 @@
    "former_iri": "https://healtheconomics.wiki/ontologies/rheo/RHEO_0000133",
    "machine_readable": {
     "class_iri": "http://purl.obolibrary.org/obo/RHEO_0000133",
-    "ontology_file": "http://purl.obolibrary.org/obo/rheo/rheo-rni.owl"
+    "ontology_file": "http://purl.obolibrary.org/obo/rheo.owl"
    }
   },
   {

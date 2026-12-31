@@ -10,18 +10,18 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 # Record rules of the RNI module (adopted reading for version 0.3.0, kept apart from the core). Since the audit round 2 fix this file in profile/ is the
-# master. Use with rheo-profile.ttl and with rheo.owl and rheo-rni.owl loaded
+# master. Use with rheo-profile.ttl and with rheo.owl loaded
 # (run_demo.py does this). The RNI computation is the same text as cq/rni-rules.rq.
 <http://purl.obolibrary.org/obo/rheo/profile/rheo-rni-profile.ttl> a owl:Ontology ;
     owl:versionIRI <http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/profile/rheo-rni-profile.ttl> ;
     owl:versionInfo "0.5.1" ;
     dcterms:title "RHEO application profile, RNI record rules"@en ;
-    dcterms:description "The record rules for the replacement, novation and innovation typology (rheo-rni.owl) and its one profile field. It is released with RHEO under the same licence but is not one of its OBO products. Since the audit round 2 fix of 22 November 2026 the fields of records are kept here and not as data properties of the ontology (decision of the curators, 22 November 2026). profile/crosswalk-0.5.1.tsv maps each obsolete RHEO data property and datatype to its successor."@en ;
+    dcterms:description "The record rules for the replacement, novation and innovation typology and its one profile field. It is released with RHEO under the same licence but is not one of its OBO products. Since the audit round 2 fix of 22 November 2026 the fields of records are kept here and not as data properties of the ontology (decision of the curators, 22 November 2026). profile/crosswalk-0.5.1.tsv maps each obsolete RHEO data property and datatype to its successor."@en ;
     dcterms:issued "2026-11-21"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator <https://orcid.org/0000-0001-9502-4678>, <https://orcid.org/0009-0006-0231-3731> ;
     dcterms:publisher "Intelligent Parameters Ltd" ;
-    rdfs:seeAlso <http://purl.obolibrary.org/obo/rheo.owl>, <http://purl.obolibrary.org/obo/rheo/rheo-rni.owl> ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/rheo.owl> ;
     rdfs:comment "Record rules of the RNI module, the adopted reading kept in its own module. Since the fourth pass of 14 November 2026 the evidence for an innovation is a recorded institutional act that opened the state, that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement (decision of the curators, 14 November 2026)."@en .
 
 rheop:AssertedTypeShape a sh:NodeShape ;

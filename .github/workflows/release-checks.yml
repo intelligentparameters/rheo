@@ -22,14 +22,14 @@ jobs:
       - uses: actions/checkout@v4
 
       # First the ontology as this branch builds it, then the committed files that users download.
-      - name: Build rheo.owl and rheo-rni.owl, then HermiT and ROBOT report on them
+      - name: Build rheo.owl, then HermiT and ROBOT report on it
         run: cd src/ontology && make -k ROBOT_ENV="$ROBOT_ENV" built_checks IMP=false PAT=false MIR=false
 
-      - name: HermiT on the released rheo.owl and rheo-rni.owl
+      - name: HermiT on the released rheo.owl
         if: ${{ !cancelled() }}
         run: cd src/ontology && make ROBOT_ENV="$ROBOT_ENV" reason_release IMP=false PAT=false MIR=false
 
-      - name: ROBOT report on the released rheo.owl and rheo-rni.owl, imported terms included
+      - name: ROBOT report on the released rheo.owl, imported terms included
         if: ${{ !cancelled() }}
         run: cd src/ontology && make ROBOT_ENV="$ROBOT_ENV" report_release IMP=false PAT=false MIR=false
 

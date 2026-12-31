@@ -10,13 +10,13 @@ All example data is fictional.
 - [PASS] No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)
 
 ## 1b. Modules (the core does not depend on them)
-- [PASS] The core (rheo-edit.owl) mentions none of the 15 module terms, and rheo.owl none of the 5 RNI terms
+- [PASS] The core (rheo-edit.owl) mentions none of the 15 module terms, and rheo.owl has all of them
 - [PASS] The core record rules mention no module term, apart from the two uncertainty relations that the distribution rule accepts in place of the parameter text (adapted after curator decision 4, F5): allowed in the distribution rule only: 1000111, 1000114
-- [PASS] ODK layout since audit round 2 (F15): the edit file imports the uncertainty component and no RNI file, the RNI product imports the main release by its 2026-11-21 version IRI, and the uncertainty component imports no RHEO file
+- [PASS] The edit file imports the uncertainty component and the RNI component, and neither component imports a RHEO file
 - [PASS] No literal in the ontology files uses xsd:date, which is outside the OWL 2 datatype map
 - [PASS] The RNI module is labelled as the reading adopted for this version, kept apart from the core
-- [PASS] rheo.owl alone (without the RNI product): reasoning over the examples finds no contradiction
-- [PASS] rheo.owl alone (without the RNI product): the core record rules accept the worked example and every scenario
+- [PASS] rheo.owl: reasoning over the examples finds no contradiction
+- [PASS] rheo.owl: the core record rules on their own accept the worked example and every scenario
 
 ## 2. Meaning (OWL 2 RL reasoning)
 - [PASS] Ontology with both modules, worked example, uncertainty example, 23 scenarios and edge cases: no contradictions
@@ -26,17 +26,17 @@ All example data is fictional.
 
 ## 3. Records (SHACL: core rules and module rules)
 - [PASS] Worked example, uncertainty example and 23 scenarios pass every record rule
-  - warning on S_CLAXTON2015: No publication date recorded.
-  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on EST_KPROD: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
   - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on REC2: The recommendation does not name the model results it relied on.
+  - warning on EST_KPROD: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on PR_BG: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
   - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
-  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
+  - warning on S_CLAXTON2015: No publication date recorded.
 - [PASS] 35 legitimate edge cases pass
 - [PASS] BAD01 rejected: Missing context: this estimate must say which population it applies to.
 - [PASS] BAD02 rejected: A utility cannot exceed 1 (full health). Negative values (worse than dead) are allowed.
@@ -129,7 +129,7 @@ All example data is fictional.
 - [PASS] BAD101 rejected: A quantity drawn in a draw set needs its distribution family.
 - [PASS] BAD102 rejected: A correlation specification must belong to one joint uncertainty specification, which states how the correlated draws are produced.
 - [PASS] BAD103 rejected: The correlations stated for three of these quantities cannot hold together: the correlation matrix is not positive semi-definite.
-- [PASS] BAD104 rejected: This probabilistic run neither draws, nor derives from drawn quantities, the value assigned by https://healtheconomics.wiki/ontologies/rheo/example/A016, and gives no reason for holding it fixed.
+- [PASS] BAD104 rejected: This probabilistic run neither draws, nor derives from drawn quantities, the value assigned by https://healtheconomics.wiki/ontologies/rheo/example/A014, and gives no reason for holding it fixed.
 - [PASS] BAD105 rejected: The unit code of the estimate or assumption differs from the unit code of the parameter.
 - [PASS] BAD106 rejected: The cost is borne by https://healtheconomics.wiki/ontologies/rheo/example/HH1, whose costs this perspective does not count.
 - [PASS] BAD107 rejected: The ICER is not the incremental cost divided by the incremental QALYs it is computed from.
@@ -146,7 +146,7 @@ All example data is fictional.
 ## 4. RNI classification (RNI module: Replacement, Novation, Innovation)
 - [PASS] Every one of 47 transitions gets exactly one result: replacement, novation, innovation or unclassified
   - replacement 29 (of which actively reproduced 1), novation 15, innovation 3, unclassified 0
-- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_TRT_K04_1, TR_C02_2, TR_C05_2
+- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_C05_2, TR_C02_2, TR_TRT_K04_1
 - [PASS] Reasoning over the classified transitions finds no contradiction
 - [PASS] The record rules accept the classified transitions (the rule and the RNI module's record rules agree)
 - [PASS] Edge cases: back over several versions and merged states (OK25 to OK27, OK29); a new category with no new possibility is left unclassified (OK30); a change in knowledge is left unclassified (OK31); a state already listed but opened between the observations is an innovation (OK32); a refinement of dead is not a move out of it (OK37); a local opening counts only in its area (OK38, OK39); maintenance whose period overlaps the interval counts (OK40): {'OK25': ['0000068'], 'OK26': ['0000068'], 'OK27': ['0000069'], 'OK29': ['0000068'], 'OK30': ['0000131'], 'OK31': ['0000131'], 'OK32': ['0000070'], 'OK37': ['0000068'], 'OK38': ['0000070'], 'OK39': ['0000131'], 'OK40': ['0000068', '0000133']}

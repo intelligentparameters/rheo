@@ -59,9 +59,9 @@ RHEO:0000064	http://purl.obolibrary.org/obo/RHEO_0000064	https://healtheconomics
 RHEO:0000065	http://purl.obolibrary.org/obo/RHEO_0000065	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000065	classification scheme version	class	live	rheo.owl	clarification			
 RHEO:0000066	http://purl.obolibrary.org/obo/RHEO_0000066	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000066	state observation	class	live	rheo.owl				
 RHEO:0000067	http://purl.obolibrary.org/obo/RHEO_0000067	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000067	transition record	class	live	rheo.owl				
-RHEO:0000068	http://purl.obolibrary.org/obo/RHEO_0000068	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000068	replacement transition record	class	live	rheo-rni.owl				
-RHEO:0000069	http://purl.obolibrary.org/obo/RHEO_0000069	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000069	novation transition record	class	live	rheo-rni.owl				
-RHEO:0000070	http://purl.obolibrary.org/obo/RHEO_0000070	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000070	innovation transition record	class	live	rheo-rni.owl				
+RHEO:0000068	http://purl.obolibrary.org/obo/RHEO_0000068	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000068	replacement transition record	class	live	rheo.owl				
+RHEO:0000069	http://purl.obolibrary.org/obo/RHEO_0000069	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000069	novation transition record	class	live	rheo.owl				
+RHEO:0000070	http://purl.obolibrary.org/obo/RHEO_0000070	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000070	innovation transition record	class	live	rheo.owl				
 RHEO:0000071	http://purl.obolibrary.org/obo/RHEO_0000071	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000071	resource use record	class	live	rheo.owl				
 RHEO:0000072	http://purl.obolibrary.org/obo/RHEO_0000072	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000072	perspective specification	class	live	rheo.owl				
 RHEO:0000073	http://purl.obolibrary.org/obo/RHEO_0000073	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000073	costing process	class	live	rheo.owl	clarification			
@@ -117,8 +117,8 @@ RHEO:0000127	http://purl.obolibrary.org/obo/RHEO_0000127	https://healtheconomics
 RHEO:0000128	http://purl.obolibrary.org/obo/RHEO_0000128	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000128	possibility change record	class	retired		retired in 0.5.0			Made obsolete in version 0.5.0 by decision of the creators (13 November 2026), because it is out of scope for RHEO. The RNI rule now takes as its evidence a recorded institutional act that opened the state (records opened state, records opened area), that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement. The relation opens state (RHEO_1000122), from a public health programme or a directive to the state it opened, now records what this class recorded.
 RHEO:0000129	http://purl.obolibrary.org/obo/RHEO_0000129	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000129	classification revision record	class	live	rheo.owl				
 RHEO:0000130	http://purl.obolibrary.org/obo/RHEO_0000130	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000130	knowledge change record	class	live	rheo.owl	clarification			
-RHEO:0000131	http://purl.obolibrary.org/obo/RHEO_0000131	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000131	unclassified transition record	class	live	rheo-rni.owl				
-RHEO:0000133	http://purl.obolibrary.org/obo/RHEO_0000133	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000133	actively reproduced replacement record	class	live	rheo-rni.owl				
+RHEO:0000131	http://purl.obolibrary.org/obo/RHEO_0000131	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000131	unclassified transition record	class	live	rheo.owl				
+RHEO:0000133	http://purl.obolibrary.org/obo/RHEO_0000133	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000133	actively reproduced replacement record	class	live	rheo.owl				
 RHEO:0000134	http://purl.obolibrary.org/obo/RHEO_0000134	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000134	transition specification	class	live	rheo.owl				
 RHEO:0000140	http://purl.obolibrary.org/obo/RHEO_0000140	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000140	distribution parameter specification	class	live	rheo.owl				
 RHEO:0000141	http://purl.obolibrary.org/obo/RHEO_0000141	https://healtheconomics.wiki/ontologies/rheo/RHEO_0000141	joint uncertainty specification	class	live	rheo.owl				

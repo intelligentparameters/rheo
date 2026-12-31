@@ -1,4 +1,4 @@
-Prefix(:=<http://purl.obolibrary.org/obo/rheo/rheo-rni-edit.owl#>)
+Prefix(:=<http://purl.obolibrary.org/obo/rheo/components/rheo-rni.owl#>)
 Prefix(obo:=<http://purl.obolibrary.org/obo/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
@@ -12,18 +12,17 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(dcterms:=<http://purl.org/dc/terms/>)
 
 
-Ontology(<http://purl.obolibrary.org/obo/rheo/rheo-rni-edit.owl>
-Import(<http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/rheo.owl>)
+Ontology(<http://purl.obolibrary.org/obo/rheo/components/rheo-rni.owl>
 Annotation(dcterms:creator <https://orcid.org/0000-0001-9502-4678>)
 Annotation(dcterms:creator <https://orcid.org/0009-0006-0231-3731>)
-Annotation(dcterms:description "The RNI typology (Replacement, Novation, Innovation) of Darrin Baines, in the reading first adopted for RHEO 0.3.0 and revised in 0.5.0. It classifies recorded transitions as changes in the entity, judged against the states open to it, and only those. Revisions of a classification and changes in what observers know are recorded in the core as their own kinds of change and are never by themselves an innovation. Replacement is state persistence; an optional subclass requires evidence that the state was actively reproduced. The main release of RHEO does not depend on this product, so the typology can be revised in later versions without changing it."@en)
+Annotation(dcterms:description "The RNI typology (Replacement, Novation, Innovation) of Darrin Baines, in the reading first adopted for RHEO 0.3.0 and revised in 0.5.0. It classifies recorded transitions as changes in the entity, judged against the states open to it, and only those. Revisions of a classification and changes in what observers know are recorded in the core as their own kinds of change and are never by themselves an innovation. Replacement is state persistence; an optional subclass requires evidence that the state was actively reproduced. No other RHEO term depends on this module, so the typology can be revised in later versions without changing them."@en)
 Annotation(dcterms:issued "2026-11-21"^^xsd:date)
 Annotation(dcterms:license <https://creativecommons.org/licenses/by/4.0/>)
-Annotation(dcterms:modified "2026-12-10"^^xsd:date)
+Annotation(dcterms:modified "2026-12-30"^^xsd:date)
 Annotation(dcterms:title "RHEO RNI module"@en)
 Annotation(bibo:status "alpha")
 Annotation(doap:bug-database <https://github.com/intelligentparameters/rheo/issues>)
-Annotation(rdfs:comment "Adopted reading of the RNI typology, first adopted for version 0.3.0 and kept in its own module. Version 0.5.0 revises it. Since version 0.5.1 it is released as its own product, rheo-rni.owl, which imports the main release rheo.owl, and entity change process is obsolete (state change process, RHEO_0000111, is in the main release). The evidence for an innovation is now a recorded institutional act that opened the state, that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement, because possibility change record is obsolete and the curators decided so on 14 November 2026. The changes are listed in CHANGELOG.md."@en)
+Annotation(rdfs:comment "Adopted reading of the RNI typology, first adopted for version 0.3.0 and kept in its own module. Version 0.5.0 revises it. Since version 0.5.1 entity change process is retired (state change process, RHEO_0000111, takes its place). The module is merged into the main release rheo.owl. The evidence for an innovation is now a recorded institutional act that opened the state, that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement, because possibility change record is retired and the curators decided so on 14 November 2026. The changes are listed in CHANGELOG.md."@en)
 Annotation(rdfs:comment "Contact person Dr Darrin Baines (ORCID https://orcid.org/0000-0001-9502-4678). Questions, problems and requests for new or changed terms go to the issue tracker at https://github.com/intelligentparameters/rheo/issues."@en)
 Annotation(rdfs:comment "The terms replacement, novation and innovation and their three-level typology are adapted from Baines D. 2008. Innovation, novation and replacement. The Pharmaceutical Journal 281, 629. The tests the module applies to recorded transitions (state persistence, an already open state, a state recorded as opened between the observations) are RHEO's reading, not the paper's type and token distinction."@en)
 Annotation(rdfs:comment "This ontology is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Anyone may copy, redistribute, adapt and build on it for any purpose, including commercially, as long as they give appropriate credit to the creators (Darrin Baines and Michelle Ashley) and to the publisher and copyright holder, Intelligent Parameters Ltd, link to the licence and indicate if changes were made."@en)

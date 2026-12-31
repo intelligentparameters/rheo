@@ -34,17 +34,15 @@ The release files are at the root of this repository, as the Ontology Developmen
 
 | File | What it is | PURL |
 |---|---|---|
-| `rheo.owl` | The main release, in RDF/XML. Every RHEO term except the five classes of the replacement, novation and innovation (RNI) typology, including the uncertainty module, with the parts of the imported ontologies that RHEO uses. It opens on its own. | http://purl.obolibrary.org/obo/rheo.owl |
+| `rheo.owl` | The main release, in RDF/XML. Every RHEO term, including the uncertainty module and the replacement, novation and innovation (RNI) typology, with the parts of the imported ontologies that RHEO uses. It opens on its own. | http://purl.obolibrary.org/obo/rheo.owl |
 | `rheo.obo`, `rheo.json` | The main release in OBO format and OBO Graphs JSON. OBO format cannot hold most OWL axioms other than subclass and relation axioms, so it leaves them out. | http://purl.obolibrary.org/obo/rheo.obo, http://purl.obolibrary.org/obo/rheo.json |
 | `rheo-base.owl`, `.obo`, `.json` | RHEO's own axioms only, without the terms of other ontologies (the ODK base file). For users who load the imported ontologies themselves. | http://purl.obolibrary.org/obo/rheo/rheo-base.owl (and .obo, .json) |
-| `rheo-core.owl`, `.obo`, `.json` | The lean core: 147 RHEO terms, without the RNI typology and the uncertainty module, with the imported terms they use. Built as a ROBOT module of the edit file and the import modules, seeded with `src/ontology/rheo-core-terms.txt`. | http://purl.obolibrary.org/obo/rheo/rheo-core.owl (and .obo, .json) |
-| `rheo-rni.owl`, `.obo`, `.json` | The replacement, novation and innovation (RNI) typology of recorded state transitions, as its own product. It imports `rheo.owl` by its version IRI and adds five classes. Term browsers show the RNI classes only if they load `rheo-rni.owl` as well as `rheo.owl`. | http://purl.obolibrary.org/obo/rheo/rheo-rni.owl (and .obo, .json) |
 | `profile/` | The RHEO application profile, a set of SHACL shapes with its own small vocabulary for the fields of records (amounts, units, dates, codes and labels), with `profile/crosswalk-0.5.1.tsv` from the former data properties and datatypes to the profile terms. Released with RHEO under the same licence, but not one of its OBO products. | http://purl.obolibrary.org/obo/rheo/profile (folder) and http://purl.obolibrary.org/obo/rheo/profile/rheo-profile.ttl; namespace http://purl.obolibrary.org/obo/rheo/profile# |
 | `mappings/rheo-heo.sssom.tsv` | SSSOM mappings from RHEO terms to HEO concepts. Each row names its object source, HEO 2.0.1 or, for the 20 rows to 16 concept pages that are not in HEO 2.0.1, the wiki concept page with the version read. | http://purl.obolibrary.org/obo/rheo/mappings/rheo-heo.sssom.tsv |
 | `mappings/rheo-obo.sssom.tsv` | SSSOM mappings from RHEO terms to terms of OBO ontologies and NCIT, for the terms RHEO does not reuse as parents. | http://purl.obolibrary.org/obo/rheo/mappings/rheo-obo.sssom.tsv |
 | `iri-map.tsv` | Every RHEO term with its OBO PURL, its former healtheconomics.wiki IRI, label, entity type and status (live or retired). For a retired term it also gives the term that replaces it or the terms to consider, and the reason. Retired terms are in no release file, so their PURLs do not resolve. | not given a PURL |
 
-The editors' file is [src/ontology/rheo-edit.owl](src/ontology/rheo-edit.owl), which imports the uncertainty module in `src/ontology/components/`. The RNI typology is edited in [src/ontology/rheo-rni-edit.owl](src/ontology/rheo-rni-edit.owl), which imports the main release. Do not edit the release files.
+The editors' file is [src/ontology/rheo-edit.owl](src/ontology/rheo-edit.owl), which imports the uncertainty module and the RNI typology in `src/ontology/components/`. Do not edit the release files.
 
 The PURLs above work only after the OBO Foundry has accepted RHEO and merged its PURL configuration (`src/metadata/rheo.yml`). Until then, the files are available from this repository.
 
@@ -52,7 +50,7 @@ Both mapping files, as they are now, passed `sssom validate` in ODK 1.6.1 on 27 
 
 ## Counts
 
-Counted from the edit files on 22 November 2026, after the audit round 2 fix, and checked again by script on 10 December 2026 after audit round 3, which added and removed no term (release date unchanged, 21 November 2026), and again on 30 December 2026, when the 103 obsolete terms were taken out before the first OBO release (issue 4). Update this table, and nothing else, when the counts change; the other documents refer to it.
+Counted from the edit files on 22 November 2026, after the audit round 2 fix, and checked again by script on 10 December 2026 after audit round 3, which added and removed no term (release date unchanged, 21 November 2026), and again on 30 December 2026, when the 103 obsolete terms were taken out before the first OBO release (issue 4). Every term is in both `rheo.owl` and `rheo-base.owl`. Update this table, and nothing else, when the counts change; the other documents refer to it.
 
 | Entity type | In the release | Retired before it (in `iri-map.tsv` only) | Numbers issued |
 |---|---|---|---|
@@ -62,9 +60,6 @@ Counted from the edit files on 22 November 2026, after the audit round 2 fix, an
 | Datatypes | 0 | 5 | 5 |
 | Annotation properties | 0 | 1 | 1 |
 | **All RHEO terms** | **239** | **103** | **342** |
-| of which in `rheo.owl` and `rheo-base.owl` | 234 | 0 | 234 |
-| of which only in `rheo-rni.owl` (the RNI classes) | 5 | 0 | 5 |
-| Lean core `rheo-core.owl` (147 RHEO terms; its seed list also names OGMS_0000100 and PDRO_0000100) | 147 | 0 | 147 |
 
 ### Mapping coverage
 
@@ -109,7 +104,7 @@ Five other ontologies by the same authors use RHEO terms, and they are same-auth
 
 ## Building
 
-RHEO is built with the ODK (image `obolibrary/odkfull:v1.6.1`). From `src/ontology`, `sh run.sh make test` checks the edit file, `sh run.sh make built_checks IMP=false PAT=false MIR=false` builds `rheo.owl` and `rheo-rni.owl` from it and checks them with HermiT and the full ROBOT report, `sh run.sh make prepare_release` builds the release files and `sh run.sh make release_checks` checks them. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md).
+RHEO is built with the ODK (image `obolibrary/odkfull:v1.6.1`). From `src/ontology`, `sh run.sh make test` checks the edit file, `sh run.sh make built_checks IMP=false PAT=false MIR=false` builds `rheo.owl` from it and checks it with HermiT and the full ROBOT report, `sh run.sh make prepare_release` builds the release files and `sh run.sh make release_checks` checks them. The release gets the date of the day it is built; for another date add it, as in `sh run.sh make VERSION=2026-11-21 prepare_release`. The standard ODK workflows are described in [docs/odk-workflows](docs/odk-workflows/index.md).
 
 ## How to cite
 

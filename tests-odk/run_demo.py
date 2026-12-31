@@ -3,7 +3,7 @@
 
     python run_demo.py
 
-It reads the release files at the root of the repository (rheo.owl, rheo-rni.owl), the application profile in profile/ and the
+It reads the release files at the root of the repository (rheo.owl), the application profile in profile/ and the
 mapping set in mappings/, so it tests what is published. No copies of them are kept here. It runs the checks below, prints a report, saves it as demo-report.md (overwriting the previous run) and exits with code
 1 if any check fails. All example data is fictional (invented people, organizations, prices and counts; the low- and
 middle-income scenario uses the ISO user-assigned country code XA and the ISO test currency code XTS).
@@ -65,15 +65,14 @@ def norm(s):
     except (TypeError, ValueError):
         return s
 
-# The release files. rheo.owl holds the core, the uncertainty component and the import modules; rheo-rni.owl adds the RNI classes.
-core = load("../rheo.owl"); rni = load("../rheo-rni.owl")
-ont = core + rni
+# The release file. rheo.owl holds the core, the uncertainty and RNI components and the import modules.
+ont = load("../rheo.owl")
 core_shapes = load("../profile/rheo-profile.ttl")
 shapes = load("../profile/rheo-profile.ttl", "../profile/rheo-rni-profile.ttl", "../profile/rheo-uncertainty-profile.ttl")
-# The release merges the import modules and the uncertainty component into rheo.owl. Which reused classes RHEO names itself, and
+# The release merges the import modules and the two components into rheo.owl. Which reused classes RHEO names itself, and
 # which terms belong to the component, is read from the source files that the release is built from.
 def source_text(name): return open(os.path.join(ROOT, "src", "ontology", name), encoding="utf-8").read()
-EDIT_TXT, UNC_TXT = source_text("rheo-edit.owl"), source_text("components/rheo-uncertainty.owl")
+EDIT_TXT, UNC_TXT, RNI_TXT = source_text("rheo-edit.owl"), source_text("components/rheo-uncertainty.owl"), source_text("components/rheo-rni.owl")
 SCEN = sorted(os.path.relpath(f, HERE) for f in glob.glob(os.path.join(HERE, "examples", "scenarios", "*.ttl")))
 EX = ["examples/rheo-example-u017.ttl", "examples/rheo-example-uncertainty.ttl"] + SCEN
 EDGE, BAD = "examples/rheo-example-edge-cases-valid.ttl", "examples/rheo-example-invalid.ttl"
@@ -83,7 +82,7 @@ say("## 1. Terms")
 terms = {s for s in ont.subjects() if str(s).startswith(str(R))}
 miss = [short(t) for t in terms if not (ont.value(t, RDFS.label) and ont.value(t, OBO.IAO_0000115) and (ont.value(t, OBO.IAO_0000119) or str(ont.value(t, OWL.deprecated)).lower() == 'true'))]
 check(f"{len(terms)} RHEO terms (core and both modules) have a label and a definition, and every live term a definition source", not miss, ", ".join(miss))
-NAMED = set(re.findall(r"\bobo:([A-Za-z]+_\d+)\b", EDIT_TXT + UNC_TXT)) | {str(x).rsplit("/", 1)[-1] for tr in rni for x in tr}
+NAMED = set(re.findall(r"\bobo:([A-Za-z]+_\d+)\b", EDIT_TXT + UNC_TXT + RNI_TXT))
 classes = {c for c in ont.subjects(RDF.type, OWL.Class) if str(c).startswith(str(OBO)) and str(c)[len(str(OBO)):] in NAMED}
 nodef = [short(c) for c in classes if not (ont.value(c, OBO.IAO_0000115) or ont.value(c, URIRef("http://www.w3.org/2004/02/skos/core#definition")))]
 NO_SOURCE_DEFINITION = {   # imported classes RHEO uses whose own pinned source release has no textual definition
@@ -99,33 +98,32 @@ check(f"All {len(classes)} classes, including the reused ones, have a definition
 # and the other terms retired before the first OBO release (issue 4), are only in iri-map.tsv, which says what to use instead
 IRI_MAP = list(csv.DictReader(open(os.path.join(os.path.dirname(HERE), "iri-map.tsv"), encoding="utf-8"), delimiter="\t"))
 RETIRED = {r_["rheo_id"][5:]: r_ for r_ in IRI_MAP if r_["status"] == "retired"}
-dprops = {s for g_ in (core, rni) for s in g_.subjects(RDF.type, OWL.DatatypeProperty) if str(s).startswith(str(R))}
-dtypes = {s for g_ in (core, rni) for s in g_.subjects(RDF.type, RDFS.Datatype) if str(s).startswith(str(R))}
+dprops = {s for s in ont.subjects(RDF.type, OWL.DatatypeProperty) if str(s).startswith(str(R))}
+dtypes = {s for s in ont.subjects(RDF.type, RDFS.Datatype) if str(s).startswith(str(R))}
 check("No RHEO data property or datatype is left", not dprops and not dtypes, ", ".join(sorted(short(s) for s in dprops | dtypes)))
 back = sorted(short(t_) for t_ in terms if short(t_) in RETIRED)
 unlisted = sorted({short(t_) for t_ in terms} ^ {r_["rheo_id"][5:] for r_ in IRI_MAP if r_["status"] == "live"})
 no_advice = sorted(k_ for k_, r_ in RETIRED.items() if not (r_["replaced_by"] or r_["consider"] or r_["note"]))
 check(f"None of the {len(RETIRED)} retired terms is in the ontology, iri-map.tsv lists exactly the terms that are, and it says for each retired term what to use instead or why there is nothing",
       not back and not unlisted and not no_advice, "; ".join(["back: " + ", ".join(back)] * bool(back) + ["not as listed: " + ", ".join(unlisted)] * bool(unlisted) + ["no advice: " + ", ".join(no_advice)] * bool(no_advice)))
-dt_defs = [short(s) for s in dtypes if core.value(s, OWL.equivalentClass) is not None]
+dt_defs = [short(s) for s in dtypes if ont.value(s, OWL.equivalentClass) is not None]
 check("No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)", not dt_defs, ", ".join(dt_defs))
 
 say(""); say("## 1b. Modules (the core does not depend on them)")
 # all terms are defined by rheo.owl, so the terms of the two modules are told apart by the file that defines them
-RNI_IRI = URIRef("http://purl.obolibrary.org/obo/rheo/rheo-rni.owl")
 def defined_in(txt): return {R[i_] for i_ in re.findall(r"^AnnotationAssertion\(rdfs:isDefinedBy obo:RHEO_(\d{7}) ", txt, re.M)}
 edit_terms = defined_in(EDIT_TXT)   # a module file also repeats the annotations of a few core terms it uses
-rniterms = {s for s in rni.subjects(RDFS.isDefinedBy, None) if str(s).startswith(str(R))} - edit_terms
+rniterms = defined_in(RNI_TXT) - edit_terms
 uncterms = defined_in(UNC_TXT) - edit_terms
 modterms = rniterms | uncterms
-refs = sorted({i_ for i_ in re.findall(r"obo:RHEO_(\d{7})", EDIT_TXT) if R[i_] in modterms} | {short(x) for tr in core for x in tr if x in rniterms})
-check(f"The core (rheo-edit.owl) mentions none of the {len(modterms)} module terms, and rheo.owl none of the {len(rniterms)} RNI terms",
-      bool(rniterms) and bool(uncterms) and not refs, ", ".join(refs))
+refs = sorted({i_ for i_ in re.findall(r"obo:RHEO_(\d{7})", EDIT_TXT) if R[i_] in modterms})
+check(f"The core (rheo-edit.owl) mentions none of the {len(modterms)} module terms, and rheo.owl has all of them",
+      bool(rniterms) and bool(uncterms) and not refs and modterms <= terms, ", ".join(refs + sorted("not in rheo.owl: " + short(t_) for t_ in modterms - terms)))
 srefs = sorted({short(x) for tr in core_shapes for x in tr if x in modterms} | {t for t in re.findall(r"rheo:(\d{7})", open(os.path.join(ROOT, "profile", "rheo-profile.ttl"), encoding="utf-8").read()) if R[t] in modterms})
 # Adapted in the audit round 2 fix (Builder D, 22 November 2026), after curator decision 4 (F5, record rules moved to the
 # application profile with OBO PURLs). The 0.5.0 rule "a distribution needs its parameters" accepted the uncertainty
 # module's structured parameters by testing rdfs:isDefinedBy of the property; in the released ontology every term,
-# including those of the uncertainty component merged into rheo.owl, is defined by rheo.owl, so the profile names the two
+# including those of the components merged into rheo.owl, is defined by rheo.owl, so the profile names the two
 # relations instead (has distribution parameter RHEO_1000111, drawn in draw set RHEO_1000114). Only those two uncertainty
 # terms are allowed, and only in that rule; any other module term, and any RNI term at all, still fails the check.
 _core_shapes_txt = open(os.path.join(ROOT, "profile", "rheo-profile.ttl"), encoding="utf-8").read()
@@ -137,28 +135,26 @@ check("The core record rules mention no module term, apart from the two uncertai
       not srefs_bad, ", ".join(srefs_bad) if srefs_bad else "allowed in the distribution rule only: " + ", ".join(srefs))
 UNC_COMP = "http://purl.obolibrary.org/obo/rheo/components/rheo-uncertainty.owl"
 def source_imports(txt): return re.findall(r"^Import\(<([^>]+)>\)", txt, re.M)
-MAIN_REL = URIRef("http://purl.obolibrary.org/obo/rheo/releases/2026-11-21/rheo.owl")
-check("ODK layout since audit round 2 (F15): the edit file imports the uncertainty component and no RNI file, the RNI product imports the main release by its 2026-11-21 version IRI, and the uncertainty component imports no RHEO file",
-      UNC_COMP in source_imports(EDIT_TXT) and not [o for o in source_imports(EDIT_TXT) if "rni" in o]
-      and (RNI_IRI, OWL.imports, MAIN_REL) in rni
-      and not [o for o in source_imports(UNC_TXT) if "rheo" in o and "/imports/" not in o])
-xsd_date_lits = [str(s) for g_ in (core, rni) for s, p_, o in g_ if isinstance(o, Literal) and o.datatype == XSD.date and p_ not in (URIRef("http://purl.org/dc/terms/issued"), URIRef("http://purl.org/dc/terms/modified"), URIRef("http://purl.org/dc/terms/created"))]
+check("The edit file imports the uncertainty component and the RNI component, and neither component imports a RHEO file",
+      {UNC_COMP, UNC_COMP.replace("uncertainty", "rni")} <= set(source_imports(EDIT_TXT))
+      and not [o for o in source_imports(UNC_TXT) + source_imports(RNI_TXT) if "rheo" in o and "/imports/" not in o])
+xsd_date_lits = [str(s) for s, p_, o in ont if isinstance(o, Literal) and o.datatype == XSD.date and p_ not in (URIRef("http://purl.org/dc/terms/issued"), URIRef("http://purl.org/dc/terms/modified"), URIRef("http://purl.org/dc/terms/created"))]
 check("No literal in the ontology files uses xsd:date, which is outside the OWL 2 datatype map", not xsd_date_lits, ", ".join(xsd_date_lits[:3]))
 check("The RNI module is labelled as the reading adopted for this version, kept apart from the core",
-      "adopted reading" in " ".join(str(x) for x in rni.objects(RNI_IRI, RDFS.comment)).lower())
+      bool(re.search(r"^Annotation\(rdfs:comment \"Adopted reading", RNI_TXT, re.M)))
 def rl_errors(g):
     c = owlrl.OWLRL_Semantics(g, axioms=False, daxioms=False, rdfs=False); c.closure(); return c.error_messages
-e = rl_errors(core + load(*EX))
-check("rheo.owl alone (without the RNI product): reasoning over the examples finds no contradiction", not e, "; ".join(m[:120] for m in e[:3]))
+e = rl_errors(ont + load(*EX))
+check("rheo.owl: reasoning over the examples finds no contradiction", not e, "; ".join(m[:120] for m in e[:3]))
 def validate(data, shp=None, o=None):
     conforms, rg, _ = pyshacl.validate(data, shacl_graph=shp if shp is not None else shapes, ont_graph=o if o is not None else ont,
                                        inference="none", advanced=True, allow_warnings=True)
     top = set(rg.objects(None, SH.result)) - set(rg.objects(None, SH.detail))      # top-level results only, not nested details
     return conforms, [(short(rg.value(r, SH.focusNode)), short(rg.value(r, SH.resultSeverity)), str(rg.value(r, SH.resultMessage)))
                       for r in top]
-conf, res = validate(load(*EX), core_shapes, core)
+conf, res = validate(load(*EX), core_shapes, ont)
 viol = [r for r in res if r[1] == "shacl#Violation"]
-check("rheo.owl alone (without the RNI product): the core record rules accept the worked example and every scenario", not viol, "; ".join(f"{a}: {m}" for a, _, m in viol[:4]))
+check("rheo.owl: the core record rules on their own accept the worked example and every scenario", not viol, "; ".join(f"{a}: {m}" for a, _, m in viol[:4]))
 
 say(""); say("## 2. Meaning (OWL 2 RL reasoning)")
 e = rl_errors(ont + load(*EX, EDGE))
@@ -427,7 +423,6 @@ SSSOM = [dict(zip(rows_[0], r_)) for r_ in rows_[1:]]
 typed = ont + load(*EX, EDGE); typed += typed.query(RNI_RULE).graph
 with open(os.path.join(HERE, "types", "heo-concepts-checked.csv"), encoding="utf-8") as f_:
     LIVE_CONCEPTS = {r_["slug"]: r_["canonical_uri"] for r_ in _csv.DictReader(f_) if r_["status"] == "PUBLISHED"}
-RNI_TXT = source_text("rheo-rni-edit.owl")
 # The release also states parents that the reasoner inferred. The records show the parent stated in the source files.
 STATED = {(OBO[a_], OBO[b_]) for a_, b_ in re.findall(r"^SubClassOf\(obo:(\w+) obo:(\w+)\)", EDIT_TXT + "\n" + UNC_TXT + "\n" + RNI_TXT, re.M)}
 def ancestors(c):

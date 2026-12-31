@@ -1,4 +1,4 @@
-# RNI rule (RHEO 0.3.0 RNI module, rheo-rni.ttl): the reading of Darrin Baines's typology adopted for version 0.3.0.
+# RNI rule (RHEO RNI module, src/ontology/components/rheo-rni.owl): the reading of Darrin Baines's typology adopted for version 0.3.0.
 # RNI classifies changes in the entity, judged against the states open to it. It does not classify revisions of a classification
 # or changes in what observers know: the first are neutralised, the second leave a transition unclassified.
 #   replacement  state persistence: the later state, related back through refinements, renamings and mergers, is the earlier state

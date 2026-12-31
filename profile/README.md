@@ -10,7 +10,7 @@ Until version 0.5.1 these fields were data properties of the ontology (RHEO_2000
 |---|---|
 | `rheo-profile.ttl` | The record rules for RHEO (`rheo.owl`) and the profile vocabulary for its fields |
 | `rheo-uncertainty-profile.ttl` | The record rules for the uncertainty module and the vocabulary for its fields |
-| `rheo-rni-profile.ttl` | The record rules for the replacement, novation and innovation typology (`rheo-rni.owl`) and its one field |
+| `rheo-rni-profile.ttl` | The record rules for the replacement, novation and innovation typology and its one field |
 | `crosswalk-0.5.1.tsv` | Every former RHEO data property and datatype, with the profile term or pattern that replaces it and its datatype |
 
 The namespace of the profile terms and shapes is `http://purl.obolibrary.org/obo/rheo/profile#`, with the prefix `rheop`. Profile terms have readable names such as `rheop:priceYear`, not RHEO numbers, so they cannot be taken for ontology terms.
