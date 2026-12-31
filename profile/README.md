@@ -2,7 +2,7 @@
 
 The RHEO application profile holds the fields of the records that RHEO describes, such as amounts, units, dates, codes and labels, and the rules a complete record must meet. It is a set of SHACL shapes with its own small vocabulary. It is released with RHEO under the same licence (CC BY 4.0) but is not one of RHEO's OBO products.
 
-Until version 0.5.1 these fields were data properties of the ontology (RHEO_2000001 to RHEO_2000092) with five pattern datatypes (RHEO_3000001 to RHEO_3000005). The curators decided on 22 November 2026 to move them out of the ontology, because OBO ontologies hold classes and relations, and OBO format drops data properties. The 76 data properties and the 5 datatypes are now obsolete in RHEO. Each names its successor with `oboInOwl:consider`, and each profile property names the RHEO term it replaces with `dcterms:replaces`.
+Until version 0.5.1 these fields were data properties of the ontology (RHEO_2000001 to RHEO_2000092) with five pattern datatypes (RHEO_3000001 to RHEO_3000005). The curators decided on 22 November 2026 to move them out of the ontology, because OBO ontologies hold classes and relations, and OBO format drops data properties. The 76 data properties and the 5 datatypes were then taken out before the first release with OBO PURLs. `iri-map.tsv` names the successor of each, and each profile property names the former RHEO term it replaces with `dcterms:replaces`; that address is a reserved number and does not resolve.
 
 ## Files
 
@@ -11,7 +11,7 @@ Until version 0.5.1 these fields were data properties of the ontology (RHEO_2000
 | `rheo-profile.ttl` | The record rules for RHEO (`rheo.owl`) and the profile vocabulary for its fields |
 | `rheo-uncertainty-profile.ttl` | The record rules for the uncertainty module and the vocabulary for its fields |
 | `rheo-rni-profile.ttl` | The record rules for the replacement, novation and innovation typology (`rheo-rni.owl`) and its one field |
-| `crosswalk-0.5.1.tsv` | Every obsolete RHEO data property and datatype, with the profile term or pattern that replaces it and its datatype |
+| `crosswalk-0.5.1.tsv` | Every former RHEO data property and datatype, with the profile term or pattern that replaces it and its datatype |
 
 The namespace of the profile terms and shapes is `http://purl.obolibrary.org/obo/rheo/profile#`, with the prefix `rheop`. Profile terms have readable names such as `rheop:priceYear`, not RHEO numbers, so they cannot be taken for ontology terms.
 

@@ -5,7 +5,7 @@ title: "[Term] "
 labels: term problem
 ---
 
-**Term identifier** (for example RHEO_0000074) and label
+**Term identifier** (for example RHEO_0000172) and label
 
 **What is wrong**
 

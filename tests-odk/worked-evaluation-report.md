@@ -80,4 +80,4 @@ Other findings reported for the same planted errors (secondary effects of the sa
 
 What the reasoner can and cannot do here: OWL 2 RL finds E01 and E17 because estimates and assumptions are disjoint and an assignment has at most one basis. Under open-world semantics a missing unit, analysis or reviewer is not a contradiction, and two estimates as two bases would be read as the same thing, so those errors are caught by the record rules, not by reasoning.
 
-OVERALL: EVERY PLANTED ERROR CAUGHT (420 s)
+OVERALL: EVERY PLANTED ERROR CAUGHT (261 s)

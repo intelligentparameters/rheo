@@ -4421,7 +4421,7 @@
           "val" : "Definition source read 2026-11-22, Špacírová et al. 2020 (PMC8149350), section Methodology of estimating costs, paragraph 1, 'Top-down costing apportions expenditure accumulated at each organisational cost centre down to units of activity', the section Activity-based costing (ABC), and Table 3, which lists step-down allocation among the overhead methods. For Mihaylova et al. 2011 only the abstract was read, which names statistical methods for costs such as generalised linear models and two-part models. PMC, Europe PMC and Wiley refused automated access to the full text (CC BY), which was not bypassed. The example of a statistical model was reworded on that date to what the abstract supports; a curator could read the full text in a browser and restore the regression example if it is supported there. Drummond et al. 2015, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The method is stated with the application profile field rheop:estimationMethod, which replaces the obsolete data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation."
+          "val" : "The method is stated with the application profile field rheop:estimationMethod, which replaces the former data property RHEO_2000009. Bottom-up valuation of items is unit cost valuation (RHEO_0000150), whatever the level of detail. Top-down and activity-based costing, which both sources class as allocation of expenditure, are cost estimation."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -4802,7 +4802,7 @@
           "val" : "Money only. Health forgone, in QALYs or other health units, is recorded as a health opportunity cost record (RHEO_0000156), which is not a cost record."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the obsolete data property RHEO_2000009) for an estimate. The record rules check each kind."
+          "val" : "The record of a valuation, not a property of the resources. Which kind of costing produced it is shown by its links: 'values resource use' and 'uses unit cost' for a unit cost valuation; 'sums cost record' for a total; 'adjusts cost record' and 'uses adjustment factor' for an adjustment; 'compares cost record' with 'cost of alternative' and 'compared with alternative' for an incremental cost; the application profile field rheop:estimationMethod (which replaces the former data property RHEO_2000009) for an estimate. The record rules check each kind."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Who bears the cost is stated with 'cost borne by' (RHEO_1000120). A perspective that lists the bearers it counts ('counts costs borne by') rejects a cost record borne by anyone else; a perspective without such a list counts every bearer (as a societal perspective does)."
@@ -4945,7 +4945,7 @@
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the obsolete data property RHEO_2000089, and the record rules check that the currency and price year fit the kind."
+          "val" : "Covers price year and currency adjustment only, as NICE PMG36 sections 4.4.12 and 4.4.13 describe. Discounting to a base year is a separate step, the discounting process (RHEO_0000157), as in PMG36 section 4.5. The kind of adjustment is stated with the application profile field rheop:adjustmentKind, which replaces the former data property RHEO_2000089, and the record rules check that the currency and price year fit the kind."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (PMG36 PDF downloaded from nice.org.uk (https://www.nice.org.uk/process/pmg36, 'Last updated: 13 October 2026'), page 75)."
@@ -6528,7 +6528,7 @@
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Authoritative for perspective (0.3.0). The application profile field rheop:perspectiveLabel, which replaces the obsolete data property RHEO_2000027, is a label only."
+          "val" : "Authoritative for perspective (0.3.0). The application profile field rheop:perspectiveLabel, which replaces the former data property RHEO_2000027, is a label only."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (PMG36 PDF section 4.2.7 and reference-case table; CHEERS 2022 Table 1 item 8)."
