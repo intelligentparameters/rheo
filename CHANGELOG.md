@@ -4,6 +4,25 @@
 
 0.5.1 is the first release built with the OBO Ontology Development Kit (ODK 1.6.1). The ODK set-up of 20 and 21 November 2026 is described in `ODK-SETUP-NOTES.md`. Version 0.5.0 was prepared but never published as a file release; the previous published release is 0.4.0 (Zenodo, https://doi.org/10.5281/zenodo.24057151). Release tags take the form vYYYY-MM-DD (v2026-11-21 for 0.5.1).
 
+### Changes before the OBO request (31 December 2026)
+
+RHEO was read against the OBO Foundry review guide. These changes came from that reading. No new RHEO identifier was issued.
+
+- **Death.** RHEO_0000063 is withdrawn. UBERON life-death temporal boundary (UBERON_0035944) has the same meaning, and `rheo.owl` now includes it.
+- **Health event type specification (RHEO_0000005)** is the new label of clinical event type specification, because the term also covers state changes and death. Concerns event type (RHEO_1000003) is now concerns health event type. The meanings are unchanged.
+- **Economic evaluation estimate (RHEO_0000011)** moves from STATO point estimate to IAO data entity, because some of its kinds, such as published prices and exchange rates, are not estimates of a population parameter.
+- **Clinical event (RHEO_0000170)** has a new definition and a new source.
+- **Price agreement (RHEO_0000174)** is no longer under OMRSE contract, because not every price agreement is legally binding.
+- **Payment process (RHEO_0000059)** is limited to payments for health care, for social care or for insurance that covers them.
+- **Applies to technology (RHEO_1000059) and authorises technology (RHEO_1000075)** no longer have a range. The range implied that every such technology is compared in an economic evaluation.
+- **Replacement, novation and innovation records (RHEO_0000068, RHEO_0000069, RHEO_0000070, RHEO_0000133)** have clearer definitions, taken from Baines 2008, which has now been read in full. The meanings are unchanged.
+- **Mappings.** 14 rows were added to `rheo-obo.sssom.tsv`, and the 8 rows of RHEO_0000063 were taken out of the two mapping files.
+- **Scope page.** A table of close terms in ontologies RHEO does not import was added.
+
+### Prevalence borrowed from STATO (30 December 2026)
+
+RHEO had no exact term for how common a condition is, so users had to fall back on economic evaluation estimate (RHEO_0000011). `rheo.owl` now includes prevalence (STATO_0000412) from STATO, with its parent proportion (STATO_0000607). Both keep STATO's own identifiers, labels and definitions. No RHEO term, identifier, definition or mapping changed. `docs/building-on-rheo.md` shows how to record a prevalence that a model uses.
+
 ### Simpler release files (30 December 2026, issue 3)
 
 RHEO is now released as two files, `rheo` and `rheo-base`, each in OWL, OBO and JSON. No RHEO term, identifier, definition or mapping changed.
@@ -100,7 +119,7 @@ Terms whose IRI moved from healtheconomics.wiki to purl.obolibrary.org keep thei
 
 | 0.4.0 ID | 0.4.0 label | What changed | Decision | New ID | What to use instead (as in `iri-map.tsv`) |
 |---|---|---|---|---|---|
-| RHEO_0000003 | clinical event | Narrowed. Death and disease progression are no longer clinical events. A clinical event is now a clinically relevant occurrence in a living person, at a point in time or over a time interval, other than death; death is a process boundary and disease progression a state change process. | New ID | RHEO_0000170 (clinical event) | consider RHEO_0000170 and RHEO_0000063 (death) and RHEO_0000111 (state change process) |
+| RHEO_0000003 | clinical event | Narrowed. Death and disease progression are no longer clinical events. A clinical event is now a clinically relevant occurrence in a living person, at a point in time or over a time interval, other than death; death is a process boundary and disease progression a state change process. | New ID | RHEO_0000170 (clinical event) | consider RHEO_0000170 and UBERON_0035944 (life-death temporal boundary) and RHEO_0000111 (state change process) |
 | RHEO_0000047 | emergency department attendance | Broadened and changed in kind. Now a health care encounter that includes virtual attendances. | New ID | RHEO_0000171 (emergency department attendance) | term replaced by RHEO_0000171 |
 | RHEO_0000074 | cost record | Narrowed. Money only, so records in health units such as QALYs are no longer cost records. | New ID | RHEO_0000172 (cost record) | consider RHEO_0000172 and RHEO_0000156 (health opportunity cost record) |
 | RHEO_0000076 | payment mechanism specification | Narrowed. Payer to provider payment only, so payment out of pocket is no longer included. | New ID | RHEO_0000173 (payment mechanism specification) | consider RHEO_0000173 and RHEO_0000160 (out-of-pocket payment) |

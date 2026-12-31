@@ -50,23 +50,23 @@ Both mapping files, as they are now, passed `sssom validate` in ODK 1.6.1 on 27 
 
 ## Counts
 
-Counted from the edit files on 22 November 2026, after the audit round 2 fix, and checked again by script on 10 December 2026 after audit round 3, which added and removed no term (release date unchanged, 21 November 2026), and again on 30 December 2026, when the 103 obsolete terms were taken out before the first OBO release (issue 4). Every term is in both `rheo.owl` and `rheo-base.owl`. Update this table, and nothing else, when the counts change; the other documents refer to it.
+Counted from the edit files on 22 November 2026, after the audit round 2 fix, and checked again by script on 10 December 2026 after audit round 3, which added and removed no term (release date unchanged, 21 November 2026), and again on 30 December 2026, when the 103 obsolete terms were taken out before the first OBO release (issue 4), and on 31 December 2026, when death (RHEO_0000063) was replaced by a term of UBERON. Every term is in both `rheo.owl` and `rheo-base.owl`. Update this table, and nothing else, when the counts change; the other documents refer to it.
 
 | Entity type | In the release | Retired before it (in `iri-map.tsv` only) | Numbers issued |
 |---|---|---|---|
-| Classes | 136 | 18 | 154 |
+| Classes | 135 | 19 | 154 |
 | Object properties | 103 | 2 | 105 |
 | Data properties | 0 | 77 | 77 |
 | Datatypes | 0 | 5 | 5 |
 | Annotation properties | 0 | 1 | 1 |
-| **All RHEO terms** | **239** | **103** | **342** |
+| **All RHEO terms** | **238** | **104** | **342** |
 
 ### Mapping coverage
 
 | Mapping file | Rows | What it covers |
 |---|---|---|
-| `rheo-heo.sssom.tsv` | 301 | All 136 live classes have at least one row. The rows reach 210 concept pages (194 in HEO 2.0.1 and 16 that are not in it) and 1 HEO property, through 2 relation rows. Predicates: relatedMatch 149, closeMatch 57, IAO:0000136 is about 40, narrowMatch 39, broadMatch 16. |
-| `rheo-obo.sssom.tsv` | 73 | 51 live classes and 9 relations, mapped to 69 terms in 18 ontologies and vocabularies (ADDICTO, APOLLO_SV, BCIO, CMEO, DRON, FBcv, GEO, GSSO, NCIT, OBI, OGMS, OMIT, OMRSE, OPMI, STATO, TXPO, XAO, prov). |
+| `rheo-heo.sssom.tsv` | 297 | All 135 live classes have at least one row. The rows reach 206 concept pages (191 in HEO 2.0.1 and 15 that are not in it) and 1 HEO property, through 2 relation rows. Predicates: relatedMatch 146, closeMatch 56, IAO:0000136 is about 40, narrowMatch 39, broadMatch 16. |
+| `rheo-obo.sssom.tsv` | 83 | 54 live classes and 10 relations, mapped to 79 terms in 18 ontologies and vocabularies (ADDICTO, APOLLO_SV, BCIO, CMEO, DRON, FBcv, GEO, GSSO, MAXO, NCIT, OBI, OGMS, OMRSE, OPMI, prov, SCDO, STATO, TXPO). |
 
 Since the audit round 2 fix, record fields (amounts, units, dates, codes and labels) are no longer data properties of the ontology. For the 76 data properties withdrawn in the audit round 2 fix and the 5 datatypes, `iri-map.tsv` and `profile/crosswalk-0.5.1.tsv` name the successor in the RHEO application profile in `profile/`; one more data property, is absorbing (RHEO_2000068), was withdrawn in 0.3.0, which makes the 77 of the table. Eleven terms whose meaning changed since 0.4.0 have new IDs, and their 0.4.0 IDs are retired (CHANGELOG.md, "Changes of meaning since 0.4.0").
 
@@ -82,7 +82,7 @@ Since the audit round 2 fix, record fields (amounts, units, dates, codes and lab
 ## Versioning and deprecation
 
 - Before version 1.0, terms, definitions and mappings may change between minor versions. From version 1.0, a change of meaning of an existing term needs a new major or minor version, and the changelog names every such change.
-- The rules below apply from the first release with OBO PURLs. The 103 terms that were withdrawn before it (issue 4) are not in the release files, because none of them was ever released with an OBO PURL. `iri-map.tsv` keeps their history, and their numbers are reserved.
+- The rules below apply from the first release with OBO PURLs. The 104 terms that were withdrawn before it (103 in issue 4, and death) are not in the release files, because none of them was ever released with an OBO PURL. `iri-map.tsv` keeps their history, and their numbers are reserved.
 - From that release on, a term's IRI is never deleted or reused. A term that is withdrawn is made obsolete in the OBO way: it keeps its IRI, is marked `owl:deprecated true`, has "obsolete " in front of its label and "OBSOLETE." in front of its definition, gives its reason with IAO_0000231 (has obsolescence reason) and keeps no logical axioms.
 - An obsolete term names its successor with IAO_0100001 (term replaced by) only when every use of the obsolete term falls under the successor, that is when the successor means the same or is broader. Otherwise, for example when the successor is narrower, it names candidates with `oboInOwl:consider`, or its editor note says that there is no replacement.
 - Obsolete terms stay in every later release.

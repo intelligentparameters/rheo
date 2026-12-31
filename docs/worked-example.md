@@ -78,7 +78,7 @@ Links:
 Disease progression is a state change, not a clinical event in the 0.5.1 sense. In 0.5.1 the event type specification and the probability estimate name state changes beside clinical events and death, so these records keep their meaning.
 
 - **ET_progression**, Progression of Merrow's disease (event type)
-  - Class: clinical event type specification ([RHEO:0000005](http://purl.obolibrary.org/obo/RHEO_0000005))
+  - Class: health event type specification ([RHEO:0000005](http://purl.obolibrary.org/obo/RHEO_0000005))
 - **PR002**, Annual probability of progression on standard care (PR002)
   - Class: probability estimate ([RHEO:0000016](http://purl.obolibrary.org/obo/RHEO_0000016))
   - Value in the example: 0.12 (probability per year)
@@ -96,8 +96,8 @@ Disease progression is a state change, not a clinical event in the 0.5.1 sense. 
 
 Links:
 
-  - PR002 *concerns event type* ([RHEO:1000003](http://purl.obolibrary.org/obo/RHEO_1000003)) ET_progression
-  - PR005 *concerns event type* ([RHEO:1000003](http://purl.obolibrary.org/obo/RHEO_1000003)) ET_progression
+  - PR002 *concerns health event type* ([RHEO:1000003](http://purl.obolibrary.org/obo/RHEO_1000003)) ET_progression
+  - PR005 *concerns health event type* ([RHEO:1000003](http://purl.obolibrary.org/obo/RHEO_1000003)) ET_progression
   - PR005 *estimate derived from* ([RHEO:1000026](http://purl.obolibrary.org/obo/RHEO_1000026)) PR002
   - PR005 *estimate derived from* ([RHEO:1000026](http://purl.obolibrary.org/obo/RHEO_1000026)) HR001
 

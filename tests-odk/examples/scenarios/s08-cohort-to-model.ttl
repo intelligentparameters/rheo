@@ -359,7 +359,7 @@ ex:TR_K10_2 a rheo:0000067 ;
     rheo:1000045 ex:OBS_K10b ;
     rheo:1000046 ex:OBS_K10c .
 
-ex:DEATH_K07 a rheo:0000063 ;
+ex:DEATH_K07 a obo:UBERON_0035944 ;
     rdfs:label "Death of registry patient K07 (fictional)" ;
     obo:RO_0000057 ex:K07 .
 

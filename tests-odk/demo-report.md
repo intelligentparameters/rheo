@@ -3,10 +3,10 @@
 All example data is fictional.
 
 ## 1. Terms
-- [PASS] 239 RHEO terms (core and both modules) have a label and a definition, and every live term a definition source
+- [PASS] 238 RHEO terms (core and both modules) have a label and a definition, and every live term a definition source
 - [PASS] All 189 classes, including the reused ones, have a definition, apart from 3 documented exemptions (imported classes whose own source gives none): exempt: COB_0000035 (completely executed planned process; COB 2025-12-15 gives it a label, parents and a disjointness axiom only; parent of RHEO_0000031 model run), NCBITaxon_9606 (Homo sapiens; NCBITaxon taxslim 2026-11-09 gives no taxon a textual definition; used in the agent ranges and record rules), OMRSE_00000095 (payer role; OMRSE 2026-09-03 gives it a label and a parent only; parent of RHEO_0000040 health care payer role, whose editor note says so)
 - [PASS] No RHEO data property or datatype is left
-- [PASS] None of the 103 retired terms is in the ontology, iri-map.tsv lists exactly the terms that are, and it says for each retired term what to use instead or why there is nothing
+- [PASS] None of the 104 retired terms is in the ontology, iri-map.tsv lists exactly the terms that are, and it says for each retired term what to use instead or why there is nothing
 - [PASS] No RHEO datatype keeps a datatype definition (the profile uses xsd:date, xsd:duration and xsd:gYear)
 
 ## 1b. Modules (the core does not depend on them)
@@ -26,17 +26,17 @@ All example data is fictional.
 
 ## 3. Records (SHACL: core rules and module rules)
 - [PASS] Worked example, uncertainty example and 23 scenarios pass every record rule
-  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on REC2: The recommendation does not name the model results it relied on.
   - warning on EST_KPROD: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
-  - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on U021: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on PR_BG: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on R304: This result was produced with a confidential value and could reveal it, but is not marked confidential.
-  - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
+  - warning on R303: This result was produced with a confidential value and could reveal it, but is not marked confidential.
+  - warning on X001: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
   - warning on EST_KPROD: No source location recorded: say where in the source the value was taken from (for example, Table 3).
   - warning on S_CLAXTON2015: No publication date recorded.
+  - warning on REC2: The recommendation does not name the model results it relied on.
+  - warning on C006: No uncertainty recorded: this estimate cannot be used in a probabilistic sensitivity analysis.
+  - warning on TR_K03_2: Replacement judged at the coarser of two levels of detail (through a refinement, renaming or merger): progression within the refined or merged state cannot be detected.
 - [PASS] 35 legitimate edge cases pass
 - [PASS] BAD01 rejected: Missing context: this estimate must say which population it applies to.
 - [PASS] BAD02 rejected: A utility cannot exceed 1 (full health). Negative values (worse than dead) are allowed.
@@ -85,7 +85,7 @@ All example data is fictional.
 - [PASS] BAD55b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56 rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
 - [PASS] BAD56b rejected: The same entity is recorded on the same date in states of two versions of one classification that do not correspond (neither refines, renames or merges the other).
-- [PASS] BAD57 rejected: 'Counts flow to' is for counts only: record where a patient movement ends with has end location (RO_0002232).
+- [PASS] BAD57 rejected: 'Counts flow from' is for counts only: record where a patient movement starts with has start location (RO_0002231).
 - [PASS] BAD60 rejected: An assignment must state the analysis it belongs to (for example, base case); a missing label is not read as the base case.
 - [PASS] BAD61 rejected: Incomplete justification: a placeholder such as TBC, n/a or an empty text is not a reason.
 - [PASS] BAD62 rejected: Incomplete justification: the assignment says its basis is unchanged, but the previous model version assigned this parameter a different estimate or assumption.
@@ -129,7 +129,7 @@ All example data is fictional.
 - [PASS] BAD101 rejected: A quantity drawn in a draw set needs its distribution family.
 - [PASS] BAD102 rejected: A correlation specification must belong to one joint uncertainty specification, which states how the correlated draws are produced.
 - [PASS] BAD103 rejected: The correlations stated for three of these quantities cannot hold together: the correlation matrix is not positive semi-definite.
-- [PASS] BAD104 rejected: This probabilistic run neither draws, nor derives from drawn quantities, the value assigned by https://healtheconomics.wiki/ontologies/rheo/example/A014, and gives no reason for holding it fixed.
+- [PASS] BAD104 rejected: This probabilistic run neither draws, nor derives from drawn quantities, the value assigned by https://healtheconomics.wiki/ontologies/rheo/example/A016, and gives no reason for holding it fixed.
 - [PASS] BAD105 rejected: The unit code of the estimate or assumption differs from the unit code of the parameter.
 - [PASS] BAD106 rejected: The cost is borne by https://healtheconomics.wiki/ontologies/rheo/example/HH1, whose costs this perspective does not count.
 - [PASS] BAD107 rejected: The ICER is not the incremental cost divided by the incremental QALYs it is computed from.
@@ -146,7 +146,7 @@ All example data is fictional.
 ## 4. RNI classification (RNI module: Replacement, Novation, Innovation)
 - [PASS] Every one of 47 transitions gets exactly one result: replacement, novation, innovation or unclassified
   - replacement 29 (of which actively reproduced 1), novation 15, innovation 3, unclassified 0
-- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_C05_2, TR_C02_2, TR_TRT_K04_1
+- [PASS] Every innovation rests on a recorded change in possibilities, not on a new category alone: TR_TRT_K04_1, TR_C02_2, TR_C05_2
 - [PASS] Reasoning over the classified transitions finds no contradiction
 - [PASS] The record rules accept the classified transitions (the rule and the RNI module's record rules agree)
 - [PASS] Edge cases: back over several versions and merged states (OK25 to OK27, OK29); a new category with no new possibility is left unclassified (OK30); a change in knowledge is left unclassified (OK31); a state already listed but opened between the observations is an innovation (OK32); a refinement of dead is not a move out of it (OK37); a local opening counts only in its area (OK38, OK39); maintenance whose period overlaps the interval counts (OK40): {'OK25': ['0000068'], 'OK26': ['0000068'], 'OK27': ['0000069'], 'OK29': ['0000068'], 'OK30': ['0000131'], 'OK31': ['0000131'], 'OK32': ['0000070'], 'OK37': ['0000068'], 'OK38': ['0000070'], 'OK39': ['0000131'], 'OK40': ['0000068', '0000133']}
@@ -296,13 +296,13 @@ Expected years in stable disease, standard care (R201) rests on PR010, calculate
 - [PASS] Example page types/resource-use-process.html: shows the class URI, the definition, the link to https://healtheconomics.wiki/concept/resource-use, the 'Type definition' category and a noindex robots tag
 - [PASS] Example page types/cost-record.html: shows the class URI, the definition, the link to https://healtheconomics.wiki/concept/cost, the 'Type definition' category and a noindex robots tag
 - [PASS] No robots.txt in the package (noindex is not implemented by blocking crawlers)
-- [PASS] All 136 published RHEO types: none uses a concept URI; each has a definition, one parent, a BFO path and top category, real relationships, an example, a /types/ address, and either live, justified, non-exact links to HEO concept pages matching the mapping file or the note 'no HEO concept yet'
+- [PASS] All 135 published RHEO types: none uses a concept URI; each has a definition, one parent, a BFO path and top category, real relationships, an example, a /types/ address, and either live, justified, non-exact links to HEO concept pages matching the mapping file or the note 'no HEO concept yet'
 - [PASS] Every type record gives its class IRI as an OBO PURL: []
 - [PASS] Every live RHEO class has a type record, and every record is a live RHEO class: []
 - [PASS] No class in the ontology uses a HEO concept URI
 - [PASS] Page addresses are unique
 - [PASS] Changed labels keep their class IRIs and record the old label as an alternative label
-  - 136 type records in types/rheo-types.json and types/rheo-types.csv; 136 link HEO concepts, 0 say 'no HEO concept yet'; concepts checked against the catalog export catalog-2026-12-10 (concepts.csv and dictionary.csv, status PUBLISHED)
+  - 135 type records in types/rheo-types.json and types/rheo-types.csv; 135 link HEO concepts, 0 say 'no HEO concept yet'; concepts checked against the catalog export catalog-2026-12-27 (concepts.csv and dictionary.csv, status PUBLISHED)
 
 ## 10. Worked evaluation (worked_evaluation.py)
 - [PASS] The clean records pass every check (record rules, module rules, OWL 2 RL, RNI rule): []

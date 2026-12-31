@@ -9,7 +9,7 @@ SELECT DISTINCT ?entity ?property ?value WHERE {
   FILTER (STRSTARTS(STR(?entity), "http://purl.obolibrary.org/obo/RHEO_"))
   FILTER NOT EXISTS { ?entity owl:deprecated true }
   FILTER (?entity NOT IN (
-    <http://purl.obolibrary.org/obo/RHEO_0000060>, <http://purl.obolibrary.org/obo/RHEO_0000174>,
+    <http://purl.obolibrary.org/obo/RHEO_0000060>,
     <http://purl.obolibrary.org/obo/RHEO_0000150>,
     <http://purl.obolibrary.org/obo/RHEO_0000151>, <http://purl.obolibrary.org/obo/RHEO_0000178>,
     <http://purl.obolibrary.org/obo/RHEO_0000153>, <http://purl.obolibrary.org/obo/RHEO_0000154>,
