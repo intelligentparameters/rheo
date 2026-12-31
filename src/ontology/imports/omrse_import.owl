@@ -34,7 +34,6 @@ Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000030>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000074>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000075>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000076>))
-Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000089>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000095>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000166>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000172>))
@@ -167,13 +166,6 @@ AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000076> "
 EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000076> ObjectIntersectionOf(ObjectUnionOf(<http://purl.obolibrary.org/obo/NCBITaxon_9606> <http://purl.obolibrary.org/obo/OMRSE_00000023>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000056> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000015> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000055> <http://purl.obolibrary.org/obo/OMRSE_00000075>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>)))))
 SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000076> <http://purl.obolibrary.org/obo/BFO_0000040>)
 SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000076> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000056> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000015> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000055> <http://purl.obolibrary.org/obo/OMRSE_00000075>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000066> <http://purl.obolibrary.org/obo/OMRSE_00000074>))))
-
-# Class: <http://purl.obolibrary.org/obo/OMRSE_00000089> (contract)
-
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000089> "A document that records a legally binding agreement between two or more parties."@en)
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000116> <http://purl.obolibrary.org/obo/OMRSE_00000089> "A contract is a document that is the specified output of a legally binding document act and records a legally binding agreement between two or more parties."@en)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000089> "contract"@en)
-SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000089> <http://purl.obolibrary.org/obo/IAO_0000310>)
 
 # Class: <http://purl.obolibrary.org/obo/OMRSE_00000095> (payer role)
 

@@ -18,8 +18,8 @@ In scope:
 - Descriptions of uncertainty about estimates and assumed values, and of the dependence between uncertain quantities, as used in probabilistic sensitivity analysis (the uncertainty component, included in rheo.owl).
 - Health-related behaviour (RHEO_0000061), as the process that interventions such as behavioural support sessions aim to change, whose change is counted as an outcome.
 - Infection transmission (RHEO_0000060), as the process that transmission models count when the effects of vaccination and other public health programmes are modelled.
-- Death (RHEO_0000063), as the boundary that ends time in a model or a record and from which years of life lost are counted. RHEO keeps this class only until obo-discuss confirms whether an OBO ontology should hold it.
-- Clinical events (RHEO_0000170), such as a stroke or an admission, as occurrences to which probability and rate estimates refer. Since audit round 3 (10 December 2026) the terms for those estimates and for the kinds of occurrence they concern (clinical event type specification and its relations) name clinical events, state changes such as disease progression, and death side by side, because clinical event leaves out the last two since 0.5.1.
+- Death, as the boundary that ends time in a model or a record and from which years of life lost are counted. RHEO uses life-death temporal boundary (UBERON_0035944) for it and has no term of its own. UBERON issue 3488 discusses the future of that term, and RHEO follows it.
+- Clinical events (RHEO_0000170), such as a stroke or an admission, as occurrences to which probability and rate estimates refer. Since audit round 3 (10 December 2026) the terms for those estimates and for the kinds of occurrence they concern (health event type specification and its relations) name clinical events, state changes such as disease progression, and death side by side, because clinical event leaves out the last two since 0.5.1.
 
 Out of scope:
 
@@ -35,20 +35,20 @@ Intended users are health technology assessment analysts, health economists who 
 
 RHEO uses BFO 2020 (ISO/IEC 21838-2) as its upper level for two reasons that come from what RHEO has to do.
 
-1. **Reuse by identifier.** RHEO takes encounters from OGMS, roles, income and financial transactions from OMRSE, information entities from IAO, data transformations and study designs from OBI, planned processes from COB, statistical estimates from STATO and transmission from TRANS. All of these are built on BFO. A term can be reused by its own IRI, as a parent, only if the reusing ontology shares that upper level. Without BFO, RHEO would have to copy or map these terms instead of using them.
+1. **Reuse by identifier.** RHEO takes encounters from OGMS, roles, income and financial transactions from OMRSE, information entities from IAO, data transformations and study designs from OBI, planned processes from COB, prevalence and distribution parameters from STATO and transmission from TRANS. All of these are built on BFO. A term can be reused by its own IRI, as a parent, only if the reusing ontology shares that upper level. Without BFO, RHEO would have to copy or map these terms instead of using them.
 2. **The thing and the information about it.** Health economic evidence depends on keeping apart what happens (a hospital stay, a payment, a person's change of health) from the records, estimates and models that describe it. BFO separates processes, which occur, from generically dependent continuants such as information content entities, which are about something. This is the split RHEO needs between a care process and its record, between a payment process and a payment record, and between a model state and the state of a real person. It is also what lets RHEO describe a source that is later corrected or retracted, or a model result about events that have not happened, without treating the document or the result as the event.
 
-Every RHEO class sits under a BFO 2020 class, either directly or through a parent from IAO, OBI, COB, OGMS, OMRSE, STATO or TRANS. The table shows the direct parents of the 136 live classes, counted from the edit files after the audit round 2 fix of 22 November 2026. A class with two parents is counted once for each parent from another ontology; classes whose only parents are RHEO classes are not counted. The table is generated from the edit files by a script, not counted by hand.
+Every RHEO class sits under a BFO 2020 class, either directly or through a parent from IAO, OBI, COB, OGMS, OMRSE, STATO or TRANS. The table shows the direct parents of the 135 live classes, counted from the edit files on 31 December 2026. A class with two parents is counted once for each parent from another ontology; classes whose only parents are RHEO classes are not counted. The table is generated from the edit files by a script, not counted by hand.
 
 | Direct parent from | Live RHEO classes | Parents used (number of classes) |
 |---|---|---|
-| IAO | 59 | data entity (19), directive information entity (16), information content entity (14), measurement datum (5), document (3), data collection (1), plan specification (1) |
-| BFO | 16 | process (8), object aggregate (3), site (2), material entity (1), process boundary (1), role (1) |
+| IAO | 60 | data entity (20), directive information entity (16), information content entity (14), measurement datum (5), document (3), data collection (1), plan specification (1) |
+| BFO | 15 | process (8), object aggregate (3), site (2), material entity (1), role (1) |
 | OBI | 10 | data transformation (9), study arm design (1) |
 | COB | 9 | planned process (8), completely executed planned process (1) |
-| OMRSE | 7 | categorization scheme (2), caregiver role (1), contract (1), financial transaction (1), financial valuation process (1), payer role (1) |
+| OMRSE | 6 | categorization scheme (2), caregiver role (1), financial transaction (1), financial valuation process (1), payer role (1) |
 | OGMS | 5 | health care encounter (2), health care process (2), health care process assay (1) |
-| STATO | 2 | point estimate (1), probability distribution parameter (1) |
+| STATO | 1 | probability distribution parameter (1) |
 | TRANS | 1 | transmission process (1) |
 
 ## Modelling principles
@@ -71,11 +71,11 @@ A model state is a state description inside an economic model, such as "progress
 
 ### Estimate and assumption
 
-An economic evaluation estimate is a point estimate (under STATO) of a quantity used in an economic evaluation. A modelling assumption is a value or condition adopted without direct estimation from data, with its justification. The two classes are disjoint. A parameter assignment records that, in a given model version, an economic model parameter takes the value of one estimate or one assumption.
+An economic evaluation estimate is a data entity that gives a single value for a quantity used as an input to an economic evaluation. It may be a statistical estimate, a published price or a forecast. A modelling assumption is a value or condition adopted without direct estimation from data, with its justification. The two classes are disjoint. A parameter assignment records that, in a given model version, an economic model parameter takes the value of one estimate or one assumption.
 
 ### One asserted parent
 
-Each RHEO class aims to have one asserted parent. A second asserted parent is allowed only when it comes from an OBO ontology, and every class with two parents is listed with its reason in [`src/ontology/multiple-parents.tsv`](https://github.com/intelligentparameters/rheo/blob/main/src/ontology/multiple-parents.tsv). No class has three. In 0.5.1 the list has 8 classes, and every class with two asserted parents is on it. The ODK build checks the rule with the SPARQL check src/sparql/rheo-multiple-parents-violation.sparql, whose list of allowed classes is kept in step with multiple-parents.tsv.
+Each RHEO class aims to have one asserted parent. A second asserted parent is allowed only when it comes from an OBO ontology, and every class with two parents is listed with its reason in [`src/ontology/multiple-parents.tsv`](https://github.com/intelligentparameters/rheo/blob/main/src/ontology/multiple-parents.tsv). No class has three. In 0.5.1 the list has 7 classes, and every class with two asserted parents is on it. The ODK build checks the rule with the SPARQL check src/sparql/rheo-multiple-parents-violation.sparql, whose list of allowed classes is kept in step with multiple-parents.tsv.
 
 ### Reuse before new terms
 
@@ -83,7 +83,7 @@ RHEO uses terms of other ontologies by their own IRIs and does not redefine them
 
 ### Definitions
 
-Each definition is written as genus and differentia ("A [parent] that [difference]") and cites, with IAO_0000119, a published source, with an editor note that records what was read. In 0.5.1 all 239 live terms have such a note. 20 record that a cited source was read as an abstract only, 30 cite a term of another ontology, the 4 RNI transition record classes rest on Baines 2008, not yet read on record, and 11 terms wait for a curator to read a source. CONTRIBUTING.md gives the rules and the details.
+Each definition is written as genus and differentia ("A [parent] that [difference]") and cites, with IAO_0000119, a published source, with an editor note that records what was read. In 0.5.1 all 238 live terms have such a note. 20 record that a cited source was read as an abstract only, 29 cite a term of another ontology, the 4 RNI transition record classes rest on Baines 2008, read on 31 December 2026, and 12 terms wait for a curator to read a source. CONTRIBUTING.md gives the rules and the details.
 
 ## Application profile
 
@@ -112,8 +112,8 @@ Each row names a term of another ontology that is close to a RHEO term, what RHE
 | OMRSE_00000095 payer role | RHEO_0000040 health care payer role | Subclasses | The OMRSE term has no textual definition. RHEO's role is realised in paying for health care, social care or the insurance that covers it. RHEO_0000040 was labelled payer role until 0.5.0 and was relabelled to avoid a duplicate label. | ISSUE LINK TO ADD (OMRSE issue A) |
 | OMRSE_00000095 payer role, OMRSE_00000257 insurance company, OMRSE_00000096 party to an insurance policy | RHEO_0000163 third-party payer role (under RHEO_0000040, itself under OMRSE_00000095) | Subclasses (through RHEO_0000040). Not mapped to OMRSE_00000257 or OMRSE_00000096 | RHEO_0000163 adds one level under health care payer role: a payer role borne by an organisation other than the provider, realised in paying for care that other people receive. OMRSE_00000257 is an organisation (an insurance organization), not a role, so it can bear this role but is not the role. OMRSE_00000096 is a role under party to a legal agreement and has no definition; a third-party payer need not be party to an insurance policy (a public body or an employer can bear the role). | ISSUE LINK TO ADD (OMRSE issue A, second point) |
 | OMRSE_00000225 health care claim data set, OMRSE_00000226 health care billing data set | RHEO_0000162 health care claim | Maps (relatedMatch, a row in `mappings/rheo-obo.sssom.tsv` since 21 November 2026). The editor note names OMRSE_00000225 | No class for a single claim was found in the imported ontologies. OMRSE_00000225 is a data set whose members are adjudicated claims, and OMRSE_00000226 a data set of billing data. RHEO_0000162 is one claim, from the moment it is submitted, whether it is later denied, paid in part or paid in full. RHEO would use an OMRSE term for a single claim if OMRSE prefers to hold one. | ISSUE LINK TO ADD (OMRSE issue B, point 5) |
-| OMRSE_00000089 contract | RHEO_0000174 price agreement | Subclasses (second parent beside IAO directive information entity, listed in multiple-parents.tsv) | OMRSE defines contract as a document recording a legally binding agreement, and not every price agreement is legally binding. RHEO asks whether contract is the right parent. | ISSUE LINK TO ADD (OMRSE issue B, point 1) |
-| OMRSE_00000238 financial transaction | RHEO_0000059 payment process | Subclasses | The 0.5.1 definition (money transferred from a payer to a payee) is close to the OMRSE parent. RHEO plans either to restrict it to payments for health care, social care or the insurance that covers them, or to request a payment term in OMRSE and retire its own, as OMRSE prefers. | ISSUE LINK TO ADD (OMRSE issue B, point 2) |
+| OMRSE_00000089 contract | RHEO_0000174 price agreement | Maps (relatedMatch). It was a second parent until 31 December 2026 | OMRSE defines contract as a document recording a legally binding agreement, and not every price agreement is legally binding. | not needed |
+| OMRSE_00000238 financial transaction | RHEO_0000059 payment process | Subclasses | The RHEO class covers only payments for health care, for social care or for insurance that covers them (narrowed on 31 December 2026). If OMRSE would rather hold it, RHEO will use the OMRSE term. | ISSUE LINK TO ADD (OMRSE issue B, point 2) |
 | OMRSE_00000929 household income | RHEO_0000159 household income record (retired) | Reuses: the RHEO term was retired and `iri-map.tsv` names the OMRSE term as its replacement | The RHEO term duplicated the OMRSE term and was withdrawn. | information only (OMRSE issue B, point 3) |
 | OMRSE_00002059 caregiver role | RHEO_0000041 informal carer role | Subclasses | RHEO's role is narrower: it is borne by a person and realised in providing unpaid care because of illness, disability or frailty. The OMRSE definition does not mention payment. | ISSUE LINK TO ADD (OMRSE issue B, point 4) |
 | OMRSE_00000240 financial valuation process | RHEO_0000073 costing process | Subclasses | RHEO's costing process values resource use, care processes and lost paid work time from a stated perspective and produces cost records. | not planned |
@@ -139,7 +139,7 @@ Each row names a term of another ontology that is close to a RHEO term, what RHE
 
 | Nearby term | RHEO term | What RHEO does | Why a RHEO term is kept | Issue |
 |---|---|---|---|---|
-| STATO_0000599 point estimate | RHEO_0000011 economic evaluation estimate | Subclasses | The RHEO class is a point estimate of a quantity used in an economic evaluation. | not planned |
+| STATO_0000599 point estimate | RHEO_0000011 economic evaluation estimate | Maps (relatedMatch). It was the parent until 31 December 2026 | STATO defines a point estimate by the population parameter it evaluates. RHEO also counts published prices, exchange rates and forecasts, which evaluate none. | not planned |
 | STATO_0000742 probability distribution parameter | RHEO_0000140 distribution parameter specification | Subclasses | The RHEO class gives one named parameter and its value. | not planned |
 | STATO_0000225 probability distribution, STATO_0000562 standard error of estimate | RHEO_0000019 uncertainty specification | Maps (relatedMatch). The application profile writes distributions and standard errors as STATO-typed parts | The RHEO class can state a distribution, a standard error or an interval. | STATO issue to draft |
 | STATO_0000142 correlation coefficient, STATO_0000301 covariance, STATO_0000525 covariance matrix | RHEO_0000142 correlation specification, RHEO_0000141 joint uncertainty specification | Maps (relatedMatch). The profile writes coefficients and covariances as STATO-typed parts | The RHEO classes state which quantities a correlation or joint distribution covers, not only its value. | STATO issue to draft |
@@ -160,7 +160,21 @@ IAO supplies the general information entity types under which most RHEO records 
 
 ### Other ontologies RHEO reuses
 
-STATO supplies the parents of RHEO's estimates (RHEO_0000011 economic evaluation estimate under point estimate) and prevalence (STATO_0000412), which RHEO uses as it is. COB supplies planned process, the parent of RHEO processes that are not health care processes in the OGMS sense, such as RHEO_0000051 patient transport, RHEO_0000054 social care process and RHEO_0000169 health or social care referral. TRANS supplies the second parent of RHEO_0000060 infection transmission. PDRO supplies drug dispensing process (PDRO_0000100), which RHEO uses in place of its former medicine dispensing (RHEO_0000050). DRON drug product (DRON_00000074) and GEO geographical region (GEO_000000372) are close to RHEO_0000044 medicinal product and RHEO_0000116 geographic area and are mapped (relatedMatch), not reused, because DRON drug product requires a therapeutic or psychoactive effect and GEO geographical region is a material entity while RHEO geographic area is a site. BCIO health-related behaviour (BCIO_050437), which ADDICTO imports, is broader than RHEO_0000061 health-related behaviour, because it also covers behaviour that affects the health of others, and is mapped (broadMatch); BCIO is not an OBO library ontology. The open questions for STATO, COB and TRANS are smaller and are not yet drafted as issues.
+STATO supplies prevalence (STATO_0000412), which RHEO uses as it is, and the parent of RHEO_0000140 distribution parameter specification. UBERON supplies life-death temporal boundary (UBERON_0035944), which RHEO uses in place of its former death (RHEO_0000063). COB supplies planned process, the parent of RHEO processes that are not health care processes in the OGMS sense, such as RHEO_0000051 patient transport, RHEO_0000054 social care process and RHEO_0000169 health or social care referral. TRANS supplies the second parent of RHEO_0000060 infection transmission. PDRO supplies drug dispensing process (PDRO_0000100), which RHEO uses in place of its former medicine dispensing (RHEO_0000050). DRON drug product (DRON_00000074) and GEO geographical region (GEO_000000372) are close to RHEO_0000044 medicinal product and RHEO_0000116 geographic area and are mapped (relatedMatch), not reused, because DRON drug product requires a therapeutic or psychoactive effect and GEO geographical region is a material entity while RHEO geographic area is a site. BCIO health-related behaviour (BCIO_050437), which ADDICTO imports, is broader than RHEO_0000061 health-related behaviour, because it also covers behaviour that affects the health of others, and is mapped (broadMatch); BCIO is not an OBO library ontology. The open questions for STATO, COB and TRANS are smaller and are not yet drafted as issues.
+
+### Close terms in ontologies RHEO does not import
+
+These ontologies hold terms near the subject of RHEO. RHEO does not import them. The links are rows in `mappings/rheo-obo.sssom.tsv` unless the table says otherwise.
+
+| Ontology | Closest terms | RHEO terms | Why a RHEO term is kept |
+|---|---|---|---|
+| OPMI | electronic health cost record, medical episode, outpatient visit, emergency room visit | RHEO_0000172 cost record, RHEO_0000052 care episode, RHEO_0000048 health care consultation, RHEO_0000171 emergency department attendance | OPMI describes health records and the tables of the OMOP data model. RHEO adds the perspective, price year and costing process behind a cost, and the units of care that costing schedules count. |
+| SCDO | Quality-Adjusted Life Year (QALY) | RHEO_0000092 quality-adjusted life year record | SCDO names the measure. RHEO records the QALYs accrued by a person or a group. |
+| CMEO | clinical event record, is record of | RHEO_0000170 clinical event, RHEO_1000041 records process | CMEO describes the records of clinical studies. RHEO holds the event itself, and will suggest one shared relation to RO. |
+| GSSO | health personnel | RHEO_0000097 health workforce | GSSO names the persons, RHEO the group they form. |
+| MAXO | diagnostic procedure | RHEO_0000049 diagnostic testing process | The meanings are close. RHEO places the class under an OGMS parent, beside the other care processes it costs. |
+| APOLLO_SV | simulation terms | RHEO_0000031 model run | APOLLO_SV describes epidemic simulators. RHEO covers any economic model. |
+| NCIT | about twenty concepts, such as Out of Pocket Payment | RHEO_0000160 out-of-pocket payment and others | NCIT is a terminology and is used for mappings only. |
 
 ### Sibling ontologies by the same authors
 

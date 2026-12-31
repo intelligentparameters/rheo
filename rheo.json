@@ -2118,19 +2118,6 @@
         } ]
       }
     }, {
-      "id" : "http://purl.obolibrary.org/obo/OMRSE_00000089",
-      "lbl" : "contract",
-      "type" : "CLASS",
-      "meta" : {
-        "definition" : {
-          "val" : "A document that records a legally binding agreement between two or more parties."
-        },
-        "basicPropertyValues" : [ {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "A contract is a document that is the specified output of a legally binding document act and records a legally binding agreement between two or more parties."
-        } ]
-      }
-    }, {
       "id" : "http://purl.obolibrary.org/obo/OMRSE_00000095",
       "lbl" : "payer role",
       "type" : "CLASS"
@@ -2364,15 +2351,15 @@
       }
     }, {
       "id" : "http://purl.obolibrary.org/obo/RHEO_0000005",
-      "lbl" : "clinical event type specification",
+      "lbl" : "health event type specification",
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "An information content entity that identifies the kind of occurrence that estimates refer to, which is a kind of clinical event such as stroke, a kind of state change such as disease progression, or death, optionally with a code from a clinical terminology."
+          "val" : "An information content entity that identifies the kind of occurrence that an estimate or an assumption is about, which is a kind of clinical event, a kind of state change or death."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (Open access full text via Europe PMC, PMC7426391 (Key Points and Introduction))."
@@ -2381,13 +2368,16 @@
           "val" : "Estimates are about kinds of event, not one particular occurrence, so they point to this specification rather than to an individual clinical event."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The label is kept from 0.4.0 until the curators decide whether to relabel the term (decision D-2 of audit round 3, 10 December 2026). The term also covers kinds of state change and death, which are not clinical events in the 0.5.1 sense."
+          "val" : "Relabelled on 31 December 2026. The label was clinical event type specification, which did not fit, because the term also covers kinds of state change and death. The meaning and the ID are unchanged."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0009-0006-0231-3731"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000118",
+          "val" : "clinical event type specification"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
           "val" : "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, section 4 and Table 2 (author copy arXiv 2001.07824v4)"
@@ -2433,7 +2423,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A point estimate of a quantity used in an economic evaluation, such as a utility, a cost, a probability or a relative effect."
+          "val" : "A data entity that gives a single value for a quantity used as an input to an economic evaluation, such as a utility, a cost, a probability or a relative effect."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -2441,6 +2431,9 @@
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Earlier reading, superseded by the reading of 22 November 2026, which stands where the two differ. Definition source checked on 21 November 2026 (Abstract only, Europe PMC record PMID 22999133 (full text at Value in Health was blocked). Examples of parameters (costs, utilities, transition probabilities) are also in Alarid-Escudero et al. 2023, arXiv 2001.07824v4 section 2)."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Parent changed on 31 December 2026 from STATO point estimate (STATO_0000599) to IAO data entity (IAO_0000027). STATO defines a point estimate by the population parameter it evaluates, and some kinds of economic evaluation estimate, such as published prices, exchange rates and uptake forecasts, evaluate none. A value that is a statistical estimate can be given the STATO type as well."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Which estimate a model uses is recorded separately, in a parameter assignment, so that one estimate can serve several models and a model can change its choice without changing the estimate. The context a usable estimate must carry is set by the record rules."
@@ -2577,7 +2570,7 @@
           "val" : "A probability over a time interval always needs that interval: the same rate gives different probabilities over different intervals."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source read 2026-11-22, Gidwani and Russell 2020 (open full text, PMC7426391), section Converting Probabilities to the Model's Cycle Length, paragraph 1, 'a probability is the number of events in a time period divided by the total number of people followed for that time period'. The same paragraph and the Appendix support the note that one rate gives different probabilities over different intervals, as does Alarid-Escudero et al. 2023, section 2.1 (arXiv 2001.07824v4). The source does not cover a probability per event, and no open source read on that date does, so that clause still needs a read source. It stays in the definition, because dropping it would narrow the class and so need a new ID. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."
@@ -2611,7 +2604,7 @@
           "val" : "1.8 emergency admissions per patient-year among adults with moderate Merrow's disease (fictional)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source read 2026-11-22, Gidwani and Russell 2020 (PMC7426391), section Converting Probabilities to the Model's Cycle Length, paragraph 1, 'A rate is the number of events divided by the total time at risk experienced by all people followed', and the Discussion, which gives the example of ten events per 100 person-years. Alarid-Escudero et al. 2023, section 2.1 (arXiv 2001.07824v4), agrees. Briggs, Claxton and Sculpher 2006, cited before as the definition source, was not read, so it is no longer cited. A curator who reads the book may add it back as a second citation if it agrees with the definition (curator decision, 22 November 2026)."
@@ -3287,7 +3280,7 @@
           "val" : "The definition text was not changed in the audit round 2 fix (item F13). An international source was read on 10 December 2026, Directive 2001/83/EC, Article 1(2), in the consolidated text of 1 January 2022 on EUR-Lex. It defines a medicinal product as a substance or combination of substances presented as having properties for treating or preventing disease in human beings, or used to restore, correct or modify physiological functions or to make a medical diagnosis. It supports the general wording, and the class leaves the manual lookup list. Both the Directive and the Human Medicines Regulations 2012, regulation 2(1), limit the definition to human beings, and both also cover substances used to restore, correct or modify physiological functions by a pharmacological, immunological or metabolic action. The RHEO definition names neither, and it was not changed, because either change would alter its meaning (both texts reread on 10 December 2026 on legislation.gov.uk, in the copy of Article 1(2) of the Directive and in regulation 2(1) of the Regulations)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The physical product. The product as a marketed type (what a price agreement or a marketing authorisation is about) is an evaluated intervention specification. Candidate for replacement by DRON clinical drug product."
+          "val" : "The physical product. An option compared in an economic evaluation, which may name a medicinal product, is an evaluated intervention specification (RHEO_0000026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -3604,11 +3597,14 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A financial transaction in which money is transferred from a payer to a payee, such as a reimbursement to a hospital, an insurance premium, a capitation payment or a payment made out of pocket by a household."
+          "val" : "A financial transaction in which money is transferred from a payer to a payee for health care, for social care or for insurance that covers them, such as a reimbursement to a hospital, an insurance premium, a capitation payment or a payment made out of pocket by a household."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "A payment is a flow of money between agents. It is not the cost of care: a tariff payment and the cost of the resources used can differ."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Definition narrowed on 31 December 2026 to payments for health care, for social care or for insurance that covers them, so that it differs from its OMRSE parent (OMRSE_00000238), which covers every financial transaction. The examples, and the uses in the RHEO example data, are payments of this kind. The cited source supports the general meaning of a payment, and the limit to care is set by the curators."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (SNA 2008 PDF (UN Statistics Division), paragraph 3.55 and glossary; OMRSE definition via EBI OLS)."
@@ -3711,34 +3707,6 @@
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
           "val" : "NICE 2022. NICE health technology evaluations: the manual (PMG36). https://www.nice.org.uk/process/pmg36"
-        }, {
-          "pred" : "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
-          "val" : "http://purl.obolibrary.org/obo/rheo.owl"
-        } ]
-      }
-    }, {
-      "id" : "http://purl.obolibrary.org/obo/RHEO_0000063",
-      "lbl" : "death",
-      "type" : "CLASS",
-      "meta" : {
-        "definition" : {
-          "val" : "A process boundary at which the life of an organism ends."
-        },
-        "basicPropertyValues" : [ {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Definition source checked on 21 November 2026 (UN Statistics Division PDF, Part one, Chapter I, paragraph 2)."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Modelling pattern: BFO 2020 process boundary (BFO_0000035)."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
-          "val" : "https://orcid.org/0000-0001-9502-4678"
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
-          "val" : "https://orcid.org/0009-0006-0231-3731"
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
-          "val" : "United Nations 2014. Principles and Recommendations for a Vital Statistics System, Revision 3, paragraph 2. https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/CRVS/M19Rev3-E.pdf"
         }, {
           "pred" : "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
           "val" : "http://purl.obolibrary.org/obo/rheo.owl"
@@ -3859,7 +3827,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A transition record of a replacement, the kind of change in the replacement, novation and innovation typology in which the entity moves to a similar token of the same type."
+          "val" : "A transition record in which the entity's later state is of the same type as its earlier state and the same in its concrete features."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -3869,6 +3837,9 @@
           "val" : "Baines 2008 separates the three by type and token. Innovation moves to a different type, novation to a different token of the same type, and replacement to a similar token of the same type. RHEO tests recorded transitions instead, by state persistence, an already open state, or a state recorded as opened between the observations. These tests are RHEO's reading of Baines 2008, kept by decision of the curators (14 November 2026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Definition source read on 31 December 2026 (Baines 2008, whole article, in a copy supplied by its author). The section headed Innovation, novation and replacement sets out the three as levels of change and uses the type and token distinction of C. S. Peirce. Replacement is a change to something with the same concrete features, such as one HB pencil for another. Novation is a change to a different token of the same type, such as a pencil for a pen. Innovation is a change of type, such as a pen for a typewriter. The article applies them to community pharmacy, and says that the result depends on how the types are drawn. RHEO applies them to recorded states. The definition was reworded on that date, because the earlier wording pointed back to the typology. The meaning is unchanged. The tests that classify a transition record are RHEO's own reading and are given as a RHEO rule in a separate note."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "RHEO rule for classifying a transition record, RHEO's own reading of the typology and not taken from Baines 2008 (decision of the curators, 14 November 2026). A transition record is a replacement when the entity is recorded in the same state at both observations, the two states being compared at the coarser of the two schemes' levels of detail."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -3876,9 +3847,6 @@
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "The coarser level is reached through the recorded refinements, renamings and mergers between the two scheme versions, and a replacement transition record shows that the state persists."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The source gives the terms replacement, novation and innovation and their three-level typology, and the definition uses its type and token wording as the curators recorded it on 14 November 2026. The tests that classify a transition record are RHEO's own reading of that typology and are given as a RHEO rule in a separate note (audit item B3). The source is by an RHEO creator, and only its bibliographic record could be found online on 21 November 2026. The Baines 2008 citation is kept and waits on Darrin Baines reading and recording its supporting passage (curator decision, 22 November 2026). The planned RNI paper will be cited when it is citable."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -3902,7 +3870,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A transition record of a novation, the kind of change in the replacement, novation and innovation typology in which the entity moves to a different token of the same type."
+          "val" : "A transition record in which the entity's later state is of the same type as its earlier state and differs from it in its concrete features."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -3912,13 +3880,13 @@
           "val" : "Baines 2008 separates the three by type and token. Innovation moves to a different type, novation to a different token of the same type, and replacement to a similar token of the same type. RHEO tests recorded transitions instead, by state persistence, an already open state, or a state recorded as opened between the observations. These tests are RHEO's reading of Baines 2008, kept by decision of the curators (14 November 2026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Definition source read on 31 December 2026 (Baines 2008, whole article, in a copy supplied by its author). The section headed Innovation, novation and replacement sets out the three as levels of change and uses the type and token distinction of C. S. Peirce. Replacement is a change to something with the same concrete features, such as one HB pencil for another. Novation is a change to a different token of the same type, such as a pencil for a pen. Innovation is a change of type, such as a pen for a typewriter. The article applies them to community pharmacy, and says that the result depends on how the types are drawn. RHEO applies them to recorded states. The definition was reworded on that date, because the earlier wording pointed back to the typology. The meaning is unchanged. The tests that classify a transition record are RHEO's own reading and are given as a RHEO rule in a separate note."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "RHEO rule for classifying a transition record, RHEO's own reading of the typology and not taken from Baines 2008 (decision of the curators, 14 November 2026). A transition record is a novation when the entity moved to a different state that was already open to it at the earlier observation, that is a state of the classification scheme version then in use, a state that refines one, or a state recorded as opened on or before that date."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "RNI: Novation. RNI classifies changes in the entity (state change process, RHEO_0000111), judged against the states open to it, not revisions of the classification or changes in what observers know."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The source gives the terms replacement, novation and innovation and their three-level typology, and the definition uses its type and token wording as the curators recorded it on 14 November 2026. The tests that classify a transition record are RHEO's own reading of that typology and are given as a RHEO rule in a separate note (audit item B3). The source is by an RHEO creator, and only its bibliographic record could be found online on 21 November 2026. The Baines 2008 citation is kept and waits on Darrin Baines reading and recording its supporting passage (curator decision, 22 November 2026). The planned RNI paper will be cited when it is citable."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -3942,7 +3910,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A transition record of an innovation, the kind of change in the replacement, novation and innovation typology in which the entity moves to a different type."
+          "val" : "A transition record in which the entity's later state is of a different type from its earlier state."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -3955,13 +3923,13 @@
           "val" : "Baines 2008 separates the three by type and token. Innovation moves to a different type, novation to a different token of the same type, and replacement to a similar token of the same type. RHEO tests recorded transitions instead, by state persistence, an already open state, or a state recorded as opened between the observations. These tests are RHEO's reading of Baines 2008, kept by decision of the curators (14 November 2026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Definition source read on 31 December 2026 (Baines 2008, whole article, in a copy supplied by its author). The section headed Innovation, novation and replacement sets out the three as levels of change and uses the type and token distinction of C. S. Peirce. Replacement is a change to something with the same concrete features, such as one HB pencil for another. Novation is a change to a different token of the same type, such as a pencil for a pen. Innovation is a change of type, such as a pen for a typewriter. The article applies them to community pharmacy, and says that the result depends on how the types are drawn. RHEO applies them to recorded states. The definition was reworded on that date, because the earlier wording pointed back to the typology. The meaning is unchanged. The tests that classify a transition record are RHEO's own reading and are given as a RHEO rule in a separate note."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "RHEO rule for classifying a transition record, RHEO's own reading of the typology and not taken from Baines 2008 (decision of the curators, 14 November 2026). A transition record is an innovation when the entity moved into a state that a public health programme or directive opened after the earlier observation and no later than the later observation. The opening of the state is recorded with opens state (RHEO_1000122)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "RNI: Innovation. RNI classifies changes in the entity (state change process, RHEO_0000111), judged against the states open to it, not revisions of the classification or changes in what observers know. A new category in a classification scheme does not by itself make a transition an innovation: a category can be added for a condition that existed long before. The evidence is a recorded institutional act that opened the state (opens state), that is a public health programme, a marketing authorisation, a health technology assessment recommendation, a funding rule, a benefit package specification or a price agreement. Conversely a state the classification already listed can be the target of an innovation if it became open only later."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The source gives the terms replacement, novation and innovation and their three-level typology, and the definition uses its type and token wording as the curators recorded it on 14 November 2026. The tests that classify a transition record are RHEO's own reading of that typology and are given as a RHEO rule in a separate note (audit item B3). The source is by an RHEO creator, and only its bibliographic record could be found online on 21 November 2026. The Baines 2008 citation is kept and waits on Darrin Baines reading and recording its supporting passage (curator decision, 22 November 2026). The planned RNI paper will be cited when it is citable."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -5379,7 +5347,7 @@
           "val" : "A further source on the RNI typology is in preparation and not yet citable."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Definition source checked on 21 November 2026 (Feinstein: abstract only, PubMed 4000199 via NCBI E-utilities (NEJM full text paywalled). Harrison: open access full text via Europe PMC, PMC8577172, section on implications for statistics. Baines 2008 (Pharmaceutical Journal 281, 629-630) could not be read: only a bibliographic record was found). The definition was reworded on that date so that it says only what the source supports."
+          "val" : "Definition source checked on 21 November 2026 (Feinstein: abstract only, PubMed 4000199 via NCBI E-utilities (NEJM full text paywalled). Harrison: open access full text via Europe PMC, PMC8577172, section on implications for statistics. Baines 2008 could not be read on that date, and was read on 31 December 2026; it does not describe this case). The definition was reworded on that date so that it says only what the source supports."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "The reason is given with the application profile field rheop:rniExclusionReason, which replaces the former data property RHEO_2000080. Recording the missing evidence (a record of the opened state) lets the rule classify it."
@@ -5412,7 +5380,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A replacement transition record of a replacement in which care, processes or resources actively maintained the entity's state between the two observations."
+          "val" : "A replacement transition record in which care, processes or resources actively maintained the entity's state between the two observations."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -5422,6 +5390,9 @@
           "val" : "Baines 2008 separates the three by type and token. Innovation moves to a different type, novation to a different token of the same type, and replacement to a similar token of the same type. RHEO tests recorded transitions instead, by state persistence, an already open state, or a state recorded as opened between the observations. These tests are RHEO's reading of Baines 2008, kept by decision of the curators (14 November 2026)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Definition source read on 31 December 2026 (Baines 2008, whole article, in a copy supplied by its author). The section headed Innovation, novation and replacement sets out the three as levels of change and uses the type and token distinction of C. S. Peirce. Replacement is a change to something with the same concrete features, such as one HB pencil for another. Novation is a change to a different token of the same type, such as a pencil for a pen. Innovation is a change of type, such as a pen for a typewriter. The article applies them to community pharmacy, and says that the result depends on how the types are drawn. RHEO applies them to recorded states. Active maintenance of the state, and the test for it, are RHEO's own and are given as a RHEO rule in a separate note. The definition was reworded on that date and its meaning is unchanged."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Optional. Two patients can stay in the same recorded state while one needs intensive treatment and the other none: both transitions are replacements, and only the one with linked maintenance evidence is an actively reproduced replacement. Two observations alone cannot establish active reproduction."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
@@ -5429,9 +5400,6 @@
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "The link is made with has state maintenance resource use (RHEO_1000110), a relation of the core."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "The source gives the terms replacement, novation and innovation and their three-level typology. Active maintenance of the state, and the test that classes a record as an actively reproduced replacement, are RHEO's own and are given as a RHEO rule in a separate note (audit item B3). The source is by an RHEO creator, and only its bibliographic record could be found online on 21 November 2026. The Baines 2008 citation is kept and waits on Darrin Baines reading and recording its supporting passage (curator decision, 22 November 2026). The planned RNI paper will be cited when it is citable."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -6165,23 +6133,17 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A process in the health course of a living person that is a clinically relevant occurrence at a point in time or over a time interval, other than death, such as a stroke, a fracture or a hospital admission."
+          "val" : "A process that takes place in a living person, affects or reflects that person's health and is counted as one occurrence, such as a stroke, a fracture or a hospital admission."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clinical event covers discrete events only, such as a stroke, a fracture or an admission. Death is a process boundary (RHEO_0000063) and remission is a state change (state change process, RHEO_0000111), so neither is a clinical event (decision of the curators, 14 November 2026)."
+          "val" : "Death is not a clinical event, because it is the boundary at which a life ends and not a process. RHEO uses life-death temporal boundary (UBERON_0035944) for it. A death is recorded with a state observation (RHEO_0000066) or a transition record (RHEO_0000067) to the dead state, and counted with a flow measurement (RHEO_0000080) or a projected count (RHEO_0000112)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Definition source read 2026-11-22, EBI OLS4 entry for CMEO_0000010 (CMEO release 2026-11-04, version IRI http://purl.obolibrary.org/obo/cmeo/releases/2026-11-04/cmeo.owl), definition and editor note. CMEO defines the record of a clinical event, not the event. Its definition describes the event as the occurrence of a clinically relevant event for a patient at a point in time or over a time interval, and says that the record is about the corresponding real-world process; its editor note says that the occurrence itself is not minted in CMEO. RHEO's class is that real-world process. The definition follows CMEO in allowing a point in time or a time interval, because in BFO an instantaneous occurrent is a process boundary, not a process (audit item B15). Disease progression and remission stay outside the class, as the notes above say."
+          "val" : "Definition reworded on 31 December 2026. The earlier wording allowed an occurrence at a point in time, which a BFO process cannot be, and rested on CMEO_0000010, which defines the record of an event and not the event. Source read on 31 December 2026, Corro Ramos et al. 2020 (open full text, PMC7401182), where a health economic model follows each patient through events that are counted and costed, and 'the events included in the model were exacerbations, pneumonias, and death'. The paper uses the term and does not define it, and it counts death as an event, which RHEO does not. Karnon et al. 2012 (https://doi.org/10.1177/0272989X12455462), the ISPOR-SMDM report on discrete event simulation, may hold a definition and waits for a curator to read it, since the full text could not be opened."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Disease progression is recorded as a state change process (RHEO_0000111), not as a clinical event. Clinical events are discrete processes, such as a stroke or an admission, that may bring a state change about."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Earlier reading, superseded by the reading of 22 November 2026, which stands where the two differ. Definition source checked on 21 November 2026 (EBI OLS4 entry for CMEO_0000010 (CMEO release 2026-11-04). Anderson et al. 2016 also checked on PubMed Central (PMC6491180): it uses 'clinical event outcomes including mortality and hospital admissions' but gives no definition). It replaces Anderson et al. 2016. Exercise-based cardiac rehabilitation for coronary heart disease. https://doi.org/10.1002/14651858.cd001800.pub3 as the definition source, which does not define the class. The definition was reworded on that date so that it says only what the source supports."
-        }, {
-          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "RHEO adopts the clinical event of CMEO (the event that CMEO's clinical event record CMEO_0000010 records) but narrows it by leaving death out, although CMEO lists death among its examples (decision of the curators, 21 November 2026). Death is held in RHEO as death (RHEO_0000063), a BFO process boundary (BFO_0000035), not a process. A death is recorded with a state observation (RHEO_0000066) or a transition record (RHEO_0000067) to the dead state, and counted with a flow measurement (RHEO_0000080) or a projected count (RHEO_0000112). The definition says 'other than death' to make the narrowing explicit."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -6190,7 +6152,7 @@
           "val" : "https://orcid.org/0009-0006-0231-3731"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
-          "val" : "CMEO 2026. Clinical Metadata Exploration Ontology (release 2026-11-04), class clinical event record (CMEO_0000010). http://purl.obolibrary.org/obo/CMEO_0000010"
+          "val" : "Corro Ramos et al. 2020. How to address uncertainty in health economic discrete-event simulation models: an illustration for chronic obstructive pulmonary disease. https://doi.org/10.1177/0272989X20932145, section Description of the COPD Model"
         }, {
           "pred" : "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
           "val" : "http://purl.obolibrary.org/obo/rheo.owl"
@@ -6302,10 +6264,13 @@
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "A list price is not an agreement and is recorded as a list price (RHEO_0000158). Under OMRSE contract (OMRSE_00000089) since version 0.5.0, because every price agreement is an agreement between parties."
+          "val" : "A list price is not an agreement and is recorded as a list price (RHEO_0000158)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation (section 4.4.4); Klemp et al. 2011 abstract only, Europe PMC PMID 21262072)."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "The second parent, OMRSE contract (OMRSE_00000089), was removed on 31 December 2026, because OMRSE defines a contract as a document that records a legally binding agreement and not every price agreement is legally binding. An agreement that is legally binding can be given the OMRSE type as well."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -7565,6 +7530,43 @@
         } ]
       }
     }, {
+      "id" : "http://purl.obolibrary.org/obo/UBERON_0035943",
+      "lbl" : "life cycle temporal boundary",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "A temporal boundary connecting two life cycle stages that follow in immediate succession. A temporal boundary is an abstract, instantaneous entity.",
+          "xrefs" : [ "https://orcid.org/0000-0002-6601-2165" ]
+        }
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/UBERON_0035944",
+      "lbl" : "life-death temporal boundary",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "A life cycle temporal boundary that marks the end of the life cycle of the organism.",
+          "xrefs" : [ "https://github.com/obophenotype/uberon/issues/1172", "https://orcid.org/0000-0002-6601-2165" ]
+        },
+        "synonyms" : [ {
+          "pred" : "hasExactSynonym",
+          "val" : "end of life cycle"
+        }, {
+          "pred" : "hasExactSynonym",
+          "val" : "moment of death"
+        }, {
+          "pred" : "hasExactSynonym",
+          "val" : "time of death"
+        }, {
+          "synonymType" : "http://purl.obolibrary.org/obo/uberon/core#INCONSISTENT",
+          "pred" : "hasRelatedSynonym",
+          "val" : "death"
+        }, {
+          "pred" : "hasRelatedSynonym",
+          "val" : "end of life"
+        } ]
+      }
+    }, {
       "id" : "http://purl.obolibrary.org/obo/BFO_0000050",
       "lbl" : "part of",
       "type" : "PROPERTY",
@@ -8014,25 +8016,31 @@
       }
     }, {
       "id" : "http://purl.obolibrary.org/obo/RHEO_1000003",
-      "lbl" : "concerns event type",
+      "lbl" : "concerns health event type",
       "type" : "PROPERTY",
       "propertyType" : "OBJECT",
       "meta" : {
         "definition" : {
-          "val" : "Relates a probability, rate or relative effect estimate, or an assumption, to the clinical event type specification that identifies the kind of clinical event, state change or death that the estimate or assumption is about."
+          "val" : "Relates a probability, rate or relative effect estimate, or an assumption, to the health event type specification that identifies the kind of clinical event, state change or death that the estimate or assumption is about."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (EBI OLS4 entry for IAO_0000136; Open author copy arXiv:2001.07824v4 (https://arxiv.org/pdf/2001.07824v4), cSTM components section and Sick-Sicker case study (parameter table))."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "Relabelled on 31 December 2026 with the class it points to (RHEO_0000005). The label was concerns event type. The meaning and the ID are unchanged."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0009-0006-0231-3731"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000118",
+          "val" : "concerns event type"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
           "val" : "Alarid-Escudero et al. 2023. An introductory tutorial on cohort state-transition models in R using a cost-effectiveness analysis example. https://doi.org/10.1177/0272989X221103163, section 4 and Table 2 (author copy arXiv 2001.07824v4)"
@@ -8921,6 +8929,9 @@
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "CMEO is record of (CMEO_0000084) has a close meaning and is mapped (closeMatch), read in OLS on 31 December 2026. One shared relation will be suggested to the Relation Ontology."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (Franklin and Thorn 2019 open copy (White Rose eprints), Background; IAO_0000136 via EBI OLS4)."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
@@ -9441,11 +9452,14 @@
       "propertyType" : "OBJECT",
       "meta" : {
         "definition" : {
-          "val" : "Relates a price agreement or a recommendation to the evaluated intervention specification it concerns."
+          "val" : "Relates a price agreement or a recommendation to the health technology, or the specification of a health technology, that it concerns."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (https://www.legislation.gov.uk/uksi/2013/259/regulation/7; https://pmc.ncbi.nlm.nih.gov/articles/PMC7698033/ Introduction)."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "The range, evaluated intervention specification (RHEO_0000026), was removed on 31 December 2026, because it implied that every priced or recommended technology is an option compared in an economic evaluation. In data that describe an evaluation, the RHEO application profile still asks for that class."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -9707,11 +9721,14 @@
       "propertyType" : "OBJECT",
       "meta" : {
         "definition" : {
-          "val" : "Relates a marketing authorisation to the evaluated intervention specification it permits."
+          "val" : "Relates a marketing authorisation to the medicinal product, or the specification of a medicinal product, that it permits."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02001L0083-20220101 Article 6(1); https://www.legislation.gov.uk/uksi/2012/1916/regulation/46)."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
+          "val" : "The range, evaluated intervention specification (RHEO_0000026), was removed on 31 December 2026, because it implied that every authorised medicine is an option compared in an economic evaluation. In data that describe an evaluation, the RHEO application profile still asks for that class."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
           "val" : "https://orcid.org/0000-0001-9502-4678"
@@ -9876,11 +9893,11 @@
       "propertyType" : "OBJECT",
       "meta" : {
         "definition" : {
-          "val" : "Relates a clinical event type specification to the state from which the specified clinical event, state change or death starts."
+          "val" : "Relates a health event type specification to the state from which the specified clinical event, state change or death starts."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9742144/ section 3)."
@@ -9908,11 +9925,11 @@
       "propertyType" : "OBJECT",
       "meta" : {
         "definition" : {
-          "val" : "Relates a clinical event type specification to the state to which the specified clinical event, state change or death leads."
+          "val" : "Relates a health event type specification to the state to which the specified clinical event, state change or death leads."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
-          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death, a process boundary (RHEO_0000063), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
+          "val" : "Clarified in audit round 3, 10 December 2026. Since 0.5.1 clinical event (RHEO_0000170) leaves out death (life-death temporal boundary, UBERON_0035944), and state changes such as disease progression (state change process, RHEO_0000111). In 0.4.0 clinical event included them, so this term named them through it. The definition now names clinical events, state changes and death side by side, so that the term keeps its 0.4.0 referents and its ID. Sources read on 10 December 2026: Gidwani and Russell 2020 (open full text, PMC7426391), Introduction, where transition probabilities describe moves from Cancer-Free to Local Cancer, from Local to Regional, from Regional to Metastatic 'and from any of those states to Death', and section Converting Probabilities to the Model's Cycle Length, where probabilities and rates are given 'for the same event'; Alarid-Escudero et al. 2023 (author copy arXiv 2001.07824v4, HTML), section 4, where sick individuals 'are at risk of further progressing to a more severe disease stage' and individuals who die 'transition to the absorbing Dead state', and Table 2, which gives rates for disease onset (H to S1) and disease progression (S1 to S2) and hazard ratios of death. Both treat progression between disease states and death as events that probabilities and rates refer to."
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000116",
           "val" : "Definition source checked on 21 November 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9742144/ sections 3 and 4)."
@@ -12921,10 +12938,6 @@
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/BFO_0000040"
     }, {
-      "sub" : "http://purl.obolibrary.org/obo/OMRSE_00000089",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/IAO_0000310"
-    }, {
       "sub" : "http://purl.obolibrary.org/obo/OMRSE_00000095",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/OMRSE_00002072"
@@ -13007,7 +13020,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/RHEO_0000011",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/STATO_0000599"
+      "obj" : "http://purl.obolibrary.org/obo/IAO_0000027"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/RHEO_0000012",
       "pred" : "is_a",
@@ -13248,10 +13261,6 @@
       "sub" : "http://purl.obolibrary.org/obo/RHEO_0000062",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/COB_0000082"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/RHEO_0000063",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/BFO_0000035"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/RHEO_0000064",
       "pred" : "is_a",
@@ -13801,10 +13810,6 @@
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/IAO_0000033"
     }, {
-      "sub" : "http://purl.obolibrary.org/obo/RHEO_0000174",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/OMRSE_00000089"
-    }, {
       "sub" : "http://purl.obolibrary.org/obo/RHEO_0000175",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/IAO_0000027"
@@ -14192,6 +14197,18 @@
       "sub" : "http://purl.obolibrary.org/obo/UBERON_0000477",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/UBERON_0000465"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/UBERON_0035943",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/BFO_0000001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/UBERON_0035944",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/BFO_0000003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/UBERON_0035944",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/UBERON_0035943"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/BFO_0000050",
       "pred" : "subPropertyOf",
@@ -14934,8 +14951,7 @@
       "domainClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000077" ]
     }, {
       "predicateId" : "http://purl.obolibrary.org/obo/RHEO_1000075",
-      "domainClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000108" ],
-      "rangeClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000026" ]
+      "domainClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000108" ]
     }, {
       "predicateId" : "http://purl.obolibrary.org/obo/RHEO_1000076",
       "domainClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000109" ]
@@ -15120,9 +15136,6 @@
     }, {
       "predicateId" : "http://purl.obolibrary.org/obo/RHEO_1000056",
       "rangeClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000173" ]
-    }, {
-      "predicateId" : "http://purl.obolibrary.org/obo/RHEO_1000059",
-      "rangeClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000026" ]
     }, {
       "predicateId" : "http://purl.obolibrary.org/obo/RHEO_1000106",
       "rangeClassIds" : [ "http://purl.obolibrary.org/obo/RHEO_0000020" ]

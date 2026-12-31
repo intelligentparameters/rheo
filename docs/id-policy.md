@@ -22,7 +22,7 @@ RHEO_0000000 and the numbers 4000000 to 8999999 are not allocated. A new block n
 
 ## Rules
 
-1. **Never reused.** An identifier, once issued, always means the same term. It is never given to another term, including after the term is made obsolete. From the first release with OBO PURLs, obsolete terms keep their identifiers and are kept in every release (see "Versioning and deprecation" in README.md). The 103 terms withdrawn before that release are not in it, and their numbers are reserved (listed below).
+1. **Never reused.** An identifier, once issued, always means the same term. It is never given to another term, including after the term is made obsolete. From the first release with OBO PURLs, obsolete terms keep their identifiers and are kept in every release (see "Versioning and deprecation" in README.md). The 104 terms withdrawn before that release are not in it, and their numbers are reserved (listed below).
 2. **Gaps are reserved.** Numbers inside a block that are below the highest number in use but have no term are reserved and are not issued. In 0.5.1 there are 25 such numbers in the class block, 18 in the object property block and 15 in the data property block. The 25th, RHEO_0000177, was set aside in the audit round 2 fix for a new entity change process that was not made, because that class became obsolete instead. They were not found in any local file from 0.1.1 to 0.5.0, nor in the 0.4.0 files of the healtheconomics-ontologies repository, which four auditors checked on 22 November 2026 (audit round 2); all 292 IDs of 0.4.0 are listed in `iri-map.tsv`. The Zenodo copy of 0.4.0 was not compared separately.
 3. **New terms take the next number** above the highest number in use in their block, counting obsolete and retired terms.
 4. **Who allocates.** Identifiers are allocated only by the two curators, Darrin Baines (ORCID 0000-0001-9502-4678) and Michelle Ashley (ORCID 0009-0006-0231-3731). A contributor who proposes a term in an issue or a pull request does not choose its number; a curator allocates it before the change is merged.
@@ -38,9 +38,9 @@ Reserved numbers in 0.5.1 (unused inside the blocks):
 - Object properties: RHEO_1000032 to 1000039, 1000064 to 1000069, 1000078, 1000079, 1000108, 1000109.
 - Data properties: RHEO_2000038, 2000039, 2000049, 2000052 to 2000059, 2000061, 2000075, 2000078, 2000079.
 
-Numbers of terms retired before the first release with OBO PURLs (103, never to be reused; `iri-map.tsv` says what each one was and what to use instead):
+Numbers of terms retired before the first release with OBO PURLs (104, never to be reused; `iri-map.tsv` says what each one was and what to use instead):
 
-- Classes (18): RHEO_0000001, 0000003, 0000006, 0000045 to 0000047, 0000050, 0000074, 0000076, 0000078, 0000081, 0000107, 0000124, 0000125, 0000128, 0000152, 0000155, 0000159.
+- Classes (19): RHEO_0000001, 0000003, 0000006, 0000045 to 0000047, 0000050, 0000063, 0000074, 0000076, 0000078, 0000081, 0000107, 0000124, 0000125, 0000128, 0000152, 0000155, 0000159.
 - Object properties (2): RHEO_1000091, 1000116.
 - Data properties (77): RHEO_2000001 to 2000037, 2000040 to 2000048, 2000050, 2000051, 2000060, 2000062 to 2000074, 2000076, 2000077, 2000080 to 2000092.
 - Datatypes (5): RHEO_3000001 to 3000005.
