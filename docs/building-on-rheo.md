@@ -41,6 +41,22 @@ Validate records without inference, with the ontology added to the data graph, a
 
 The profile checks every `dcterms:issued` value in the data graph, including values on resources of your own ontology. A full date must be typed `xsd:date`. Since audit round 3 a year and month may be typed `xsd:gYearMonth` and a year `xsd:gYear`. An untyped value such as "1997" fails the check, and so does a date that does not exist. The profile's own date fields still need a full `xsd:date`.
 
+## Record a prevalence
+
+RHEO uses the STATO term prevalence (STATO_0000412) and has none of its own. When an evaluation uses a prevalence as an input, give the record both types, so that it says what the number is and also meets the RHEO rules for an estimate.
+
+```turtle
+ex:prevalence_1 a obo:STATO_0000412 , obo:RHEO_0000011 ;
+    rdfs:label "Share of adults with symptoms who have the condition"@en ;
+    obo:OBI_0001938 [ a obo:OBI_0001931 ; obo:OBI_0001937 0.20 ] ;
+    rheop:unitLabel "proportion of people" ;
+    obo:RHEO_1000001 ex:adults_with_symptoms ;
+    rheop:jurisdictionCode "GB" ;
+    obo:RHEO_1000025 ex:source_1 ;
+    rheop:sourceLocation "Table 1" ;
+    rheop:estimationMethod "Share of people with a positive reference test" .
+```
+
 ## Do not declare RHEO terms again
 
 Use RHEO terms and the terms RHEO imports by their own IRIs, and do not add your own labels, definitions or other annotations to them in your file. A second declaration with different annotations gives a term two labels or two definitions when the files are merged. Ask on the RHEO issue tracker for a change instead.

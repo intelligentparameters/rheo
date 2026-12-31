@@ -3404,6 +3404,16 @@ property_value: IAO:0000117 "Tom Nichols" xsd:string
 property_value: IAO:0000119 "STATO" xsd:string
 
 [Term]
+id: STATO:0000412
+name: prevalence
+def: "A proportion in which the numerator represents all events of interest (for example, both new and preexisting cases of a disease) in the population, which is represented by the denominator." []
+is_a: STATO:0000607 ! proportion
+property_value: IAO:0000112 "disease prevalence is a ratio formed by the number of subjects diagnosed with a disease divided by the total population size." xsd:string
+property_value: IAO:0000117 "Brian S. Alper, Muhammad Afzal, Joanne Dehnbostel, Janice Tufte, Kenneth Wilkins, Harold Lehmann" xsd:string
+property_value: IAO:0000117 "Philippe Rocca-Serra" xsd:string
+property_value: IAO:0000119 "adapted from: https://www.health.ny.gov/diseases/chronic/basicstat.htm" xsd:string
+
+[Term]
 id: STATO:0000435
 name: probability distribution scale parameter
 def: "a probability distribution scale parameter is a measure of variation which is set by the operator when selecting a parametric probability distribution and which defines how spread the distribution is. The larger  the value of the scale parameter is, the more spread out the distribution." []
@@ -3476,6 +3486,13 @@ property_value: IAO:0000117 "Hanna Cwiek" xsd:string
 property_value: IAO:0000117 "Philippe Rocca-Serra" xsd:string
 property_value: IAO:0000117 "Tom Nichols" xsd:string
 property_value: IAO:0000119 "" xsd:string
+
+[Term]
+id: STATO:0000607
+name: proportion
+def: "a proportion is a ratio which corresponds to the fraction of the total presenting a particular feature" []
+is_a: STATO:0000184 ! ratio
+property_value: IAO:0000119 "COKA group" xsd:string
 
 [Term]
 id: STATO:0000642

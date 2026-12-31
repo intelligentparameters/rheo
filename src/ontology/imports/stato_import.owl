@@ -55,6 +55,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000266>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000289>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000328>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000329>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000412>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000435>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000436>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000466>))
@@ -62,6 +63,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000471>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000472>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000500>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000599>))
+Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000607>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000642>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000700>))
 Declaration(Class(<http://purl.obolibrary.org/obo/STATO_0000722>))
@@ -639,6 +641,16 @@ EquivalentClasses(<http://purl.obolibrary.org/obo/STATO_0000329> ObjectSomeValue
 SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000329> <http://purl.obolibrary.org/obo/STATO_0000225>)
 SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000329> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/STATO_0000205> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/STATO_0000068> DataHasValue(<http://purl.obolibrary.org/obo/STATO_0000129> "0"^^xsd:integer))))
 
+# Class: <http://purl.obolibrary.org/obo/STATO_0000412> (prevalence)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000412> "disease prevalence is a ratio formed by the number of subjects diagnosed with a disease divided by the total population size.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000412> "A proportion in which the numerator represents all events of interest (for example, both new and preexisting cases of a disease) in the population, which is represented by the denominator."@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000412> "Brian S. Alper, Muhammad Afzal, Joanne Dehnbostel, Janice Tufte, Kenneth Wilkins, Harold Lehmann")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.obolibrary.org/obo/STATO_0000412> "Philippe Rocca-Serra"@en)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000412> "adapted from: https://www.health.ny.gov/diseases/chronic/basicstat.htm"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000412> "prevalence"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000412> <http://purl.obolibrary.org/obo/STATO_0000607>)
+
 # Class: <http://purl.obolibrary.org/obo/STATO_0000435> (probability distribution scale parameter)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000112> <http://purl.obolibrary.org/obo/STATO_0000435> ""@en)
@@ -725,6 +737,13 @@ AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000117> <http://purl.ob
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000599> ""@en)
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000599> "point estimate"@en)
 SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000599> <http://purl.obolibrary.org/obo/STATO_0000471>)
+
+# Class: <http://purl.obolibrary.org/obo/STATO_0000607> (proportion)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/STATO_0000607> "a proportion is a ratio which corresponds to the fraction of the total presenting a particular feature")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000119> <http://purl.obolibrary.org/obo/STATO_0000607> "COKA group")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/STATO_0000607> "proportion")
+SubClassOf(<http://purl.obolibrary.org/obo/STATO_0000607> <http://purl.obolibrary.org/obo/STATO_0000184>)
 
 # Class: <http://purl.obolibrary.org/obo/STATO_0000642> (matrix)
 

@@ -7223,6 +7223,28 @@
         } ]
       }
     }, {
+      "id" : "http://purl.obolibrary.org/obo/STATO_0000412",
+      "lbl" : "prevalence",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "A proportion in which the numerator represents all events of interest (for example, both new and preexisting cases of a disease) in the population, which is represented by the denominator."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000112",
+          "val" : "disease prevalence is a ratio formed by the number of subjects diagnosed with a disease divided by the total population size."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
+          "val" : "Brian S. Alper, Muhammad Afzal, Joanne Dehnbostel, Janice Tufte, Kenneth Wilkins, Harold Lehmann"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000117",
+          "val" : "Philippe Rocca-Serra"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
+          "val" : "adapted from: https://www.health.ny.gov/diseases/chronic/basicstat.htm"
+        } ]
+      }
+    }, {
       "id" : "http://purl.obolibrary.org/obo/STATO_0000435",
       "lbl" : "probability distribution scale parameter",
       "type" : "CLASS",
@@ -7372,6 +7394,19 @@
           "val" : "Tom Nichols"
         }, {
           "pred" : "http://purl.obolibrary.org/obo/IAO_0000119"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/STATO_0000607",
+      "lbl" : "proportion",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "a proportion is a ratio which corresponds to the fraction of the total presenting a particular feature"
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/IAO_0000119",
+          "val" : "COKA group"
         } ]
       }
     }, {
@@ -14070,6 +14105,10 @@
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/STATO_0000225"
     }, {
+      "sub" : "http://purl.obolibrary.org/obo/STATO_0000412",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/STATO_0000607"
+    }, {
       "sub" : "http://purl.obolibrary.org/obo/STATO_0000435",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/STATO_0000028"
@@ -14113,6 +14152,10 @@
       "sub" : "http://purl.obolibrary.org/obo/STATO_0000599",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/STATO_0000471"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/STATO_0000607",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/STATO_0000184"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/STATO_0000642",
       "pred" : "is_a",
